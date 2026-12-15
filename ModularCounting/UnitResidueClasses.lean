@@ -15,7 +15,7 @@ label of any point congruent to `u*(c₀,d₀)` modulo `M`. Samples with
 different labels are therefore disjoint, and the number of labels is
 Euler's totient `M.totient`.
 
-Source: Levent Alpöge, Anonymous and Claude, project-10, P.M83299,
+Source: published archive, project-10, P.M83299,
 lines 8–47 (`w261420`). The reversible reading is
 `Edition/P/Consequences/U/UnitMultipleResidueClassCounting.lean`,
 lines 13–52 (`ArithmeticResults.exists_large_finset_in_unit_multiple_classes`).

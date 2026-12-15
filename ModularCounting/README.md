@@ -7,7 +7,6 @@ one decoder proves that the samples chosen from distinct unit labels
 are disjoint. There are `M.totient` such labels, and each sample has
 at least `n` points, so the union has at least `M.totient * n` points.
 
-Original mathematics: Levent Alpöge, Anonymous and Claude, project 10.
 
 | Archive | Reversible Edition | Adapted theorem |
 |---|---|---|
@@ -63,3 +62,5 @@ isolation check.
 [archive]: https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-10/src/P/M83299.lean#L8-L47
 [reading]: https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/93f76d34bb4f1cde821dca2ea7c4c8725b888bcd/Edition/P/Consequences/U/UnitMultipleResidueClassCounting.lean#L13-L52
 [application]: https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-10/src/P/M84243.lean#L28
+
+The [pinned Lean 4.34.1 replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49506278184) passed exact comparisons, standard axioms only, and the proof dependency audit.
