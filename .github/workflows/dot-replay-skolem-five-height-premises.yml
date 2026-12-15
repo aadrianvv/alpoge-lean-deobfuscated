@@ -1,0 +1,77 @@
+name: Replay the five supplied Skolem height premises
+on:
+  push:
+    branches: [dot-replay-skolem-five-height-premises]
+    paths:
+      - 'SkolemZero/**'
+      - 'Integration/ExponentialZeroArithmetic/**'
+      - 'Notes/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-replay-skolem-five-height-premises.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-replay-skolem-five-height-premises
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-replay-skolem-five-height-premises-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Compare the exact one-premise specialization
+        shell: bash
+        run: |
+          set -euo pipefail
+          (
+            set -e
+            build=$(mktemp -d)
+            trap 'rm -rf -- "$build"' EXIT
+            lake build +P.Roth.R.RecurrenceBoundFromPowerSumEstimates \
+              +P.Roth.E.ExplicitHeightGapForNontorsionElements +P.Roth.I.IntegerEvaluationHeightBound \
+              +P.Roth.S.SingleCoordinateHeightBound +P.Roth.L.LogarithmicSelfBoundInversion \
+              +P.Roth.B.BasicHeightLowerBounds
+            modules=()
+            for name in StatementData FinitePlaceIntegrality CommonAlgebraicDenominator \
+              ScaledGeneratorEmbeddingBound; do
+              modules+=("Notes/CubicDiscriminantBound/$name")
+            done
+            modules+=("Notes/NontorsionHeightGap/BoundedPolynomialPool" "Notes/NontorsionHeightGap/Proof")
+            modules+=("Notes/ExponentialZeroArithmetic/BasicHeightBounds")
+            for name in ExponentialZeroHeightBound IntegerPolynomialEvaluationHeight CoordinateFormHeight \
+              AbsorbLogarithmicSelfBound ExponentialZeroBoundWithThreeInputs; do
+              modules+=("SkolemZero/$name")
+            done
+            modules+=("Integration/ExponentialZeroArithmetic/Proof")
+            lake env bash -ec '
+              dir=$1
+              shift
+              export LEAN_PATH="$dir${LEAN_PATH:+:$LEAN_PATH}"
+              for source do
+                mkdir -p "$dir/$(dirname "$source")"
+                lean -R . -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 \
+                  -o "$dir/$source.olean" "$source.lean"
+              done
+              lean -R . -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 \
+                Integration/ExponentialZeroArithmetic/Check.lean
+            ' bash "$build" "${modules[@]}"
+          )
+          python3 scripts/check.py
