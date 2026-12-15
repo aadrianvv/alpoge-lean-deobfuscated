@@ -1,0 +1,143 @@
+name: Copy-entropy companion pinned replay (fork only)
+
+on:
+  push:
+    branches:
+      - dot-copy-entropy-companion-verify
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: ${{ github.repository == 'aadrianvv/alpoge-lean-deobfuscated' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      TINY_SHA: 64a1a2d8529dd40acf082ee55f5091ae7c6ac52b
+      SOURCE_SHA: 74a6f843c01dc055c75c39905219de56e86d581f
+      WORKFLOW_SHA: ${{ github.sha }}
+    steps:
+      - name: Set runner paths and reject a mutable proof ref
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$WORKFLOW_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$WORKFLOW_SHA" = "$GITHUB_SHA"
+          {
+            printf 'RECEIPT_DIR=%s/copy-entropy-companion-receipt\n' "$RUNNER_TEMP"
+            printf 'MEMBER_DIR=%s/copy-entropy-companion-members\n' "$RUNNER_TEMP"
+            printf 'MEMBER_SUMS=%s/copy-entropy-companion-members.sha256\n' "$RUNNER_TEMP"
+          } >> "$GITHUB_ENV"
+
+      - name: Check out verification-only recipe
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: verify-branch
+          persist-credentials: false
+          sparse-checkout: verification/copy-entropy-companion
+
+      - name: Check out exact companion commit and history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: chapter
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the recipe, proof head, and frozen tiny ancestor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C verify-branch rev-parse HEAD)" = "$WORKFLOW_SHA"
+          test "$(git -C chapter rev-parse HEAD)" = "$SOURCE_SHA"
+          git -C chapter merge-base --is-ancestor "$TINY_SHA" "$SOURCE_SHA"
+          printf '%s  %s\n' 4f8c665e81993627a67b51959108b45d266ff7c64f4c334b7231d41ae069d8a3 \
+            verify-branch/verification/copy-entropy-companion/run-copy-entropy-companion-native.sh \
+            | sha256sum --strict -c -
+
+      - name: Acquire and authenticate the twelve original member files
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          mkdir -p "$MEMBER_DIR"
+          cat > "$MEMBER_SUMS" <<'MEMBERS'
+          0825b58945cb4d8fbe2797f03f4ff7c6d8cfefe96bd5764e53018594b45d33ea  M07443.lean
+          2c7c7422547a991d0aa54b31dedb5246dbeee435f62273c98c0c77f0f3ede7a0  M10633.lean
+          6ecd46a6861edb5948ef4b5fa6cbc23558fad087e9406fb000d7cbbdf055d576  M16015.lean
+          351362b3bfc473eaf3cc5aa9d87f46414940fb8b59506db0cd0ab179b2042f93  M46938.lean
+          268e0c07d211e5aa6b1c61229592b5b50b908d73ed983ec5e710faf0c781e3c6  M58859.lean
+          ce792d3140973cac7c3d2fb4272a1f83c533e86da64f85f9f8e7f6a095586e71  M63642.lean
+          335eebb5eff4b57d4763d36ae6a2bd7bb720368451b1c0bf9024e16635ba188e  M64160.lean
+          4655ee3a895a70274976fc3a9da4575315f8fea467c67a23d3d2f2163f33f062  M77800.lean
+          56d46ea9e3b47454c74a716f5509f956c94ab2998aeba5fd0379809567b62d02  M79585.lean
+          784c09bcefee729069030b5f4a528bb41e618ae10cc4b5163f3a551f837640ec  M81364.lean
+          5e01c577a486f6bf146c5e457ced82d41305a285c8d69d6b183ac815ef4d3b86  M90936.lean
+          fd8a904c3472d9791dd3a091aa198838a349222dab8311e3c6c633a9497eafc7  M96991.lean
+          MEMBERS
+          mirror=https://raw.githubusercontent.com/Deicyde/alpoge-dec14/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-03/src/P
+          while read -r digest member; do
+            [[ "$digest" =~ ^[0-9a-f]{64}$ && "$member" =~ ^M[0-9]{5}\.lean$ ]]
+            staged="verify-branch/verification/copy-entropy-companion/members/$member"
+            if [ -f "$staged" ]; then
+              cp -- "$staged" "$MEMBER_DIR/$member"
+            else
+              curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' --tlsv1.2 \
+                --retry 3 --retry-all-errors --connect-timeout 10 --max-time 45 \
+                --output "$MEMBER_DIR/$member" "$mirror/$member"
+            fi
+          done < "$MEMBER_SUMS"
+          test "$(wc -l < "$MEMBER_SUMS")" -eq 12
+          (cd "$MEMBER_DIR" && sha256sum --strict -c "$MEMBER_SUMS")
+
+      - name: Set up locked Lean and official Mathlib cache, no default build
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: chapter
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+
+      - name: Run the one pinned companion comparison
+        id: native
+        working-directory: chapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ../verify-branch/verification/copy-entropy-companion/run-copy-entropy-companion-native.sh
+          cd "$RECEIPT_DIR"
+          printf 'Pinned companion and source checks passed for %s on frozen tiny parent %s.\n' \
+            "$SOURCE_SHA" "$TINY_SHA" | cmp - SUCCESS.txt
+          sha256sum --strict -c checksums.sha256
+          test ! -e github-execution.txt
+          printf 'repository=%s\nworkflow_sha=%s\nproof_sha=%s\nfrozen_tiny_sha=%s\nrun_id=%s\nattempt=%s\n' \
+            "$GITHUB_REPOSITORY" "$WORKFLOW_SHA" "$SOURCE_SHA" "$TINY_SHA" \
+            "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > github-execution.txt
+          sha256sum github-execution.txt >> checksums.sha256
+          sha256sum --strict -c checksums.sha256
+
+      - name: Upload the completed source-bound receipt
+        if: ${{ success() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: copy-entropy-companion-pinned-${{ env.SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.RECEIPT_DIR }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain native failure logs only
+        if: ${{ failure() && steps.native.outcome == 'failure' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: copy-entropy-companion-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.RECEIPT_DIR }}/*.log
+            ${{ env.RECEIPT_DIR }}/FAILURE.txt
+          if-no-files-found: warn
+          retention-days: 14
