@@ -1,0 +1,43 @@
+name: Replay exact complex outer kernel integrability
+on:
+  push:
+    branches: [dot-record-complex-outer-kernel]
+    paths:
+      - 'Notes/ComplexOuterKernelIntegrability/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-record-complex-outer-kernel.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-record-complex-outer-kernel
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/skolem-mathlib-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+        - name: Compare both exact original theorem types
+        run: |
+          python3 scripts/check_examples.py Notes/ComplexOuterKernelIntegrability --plan
+          lake env python3 scripts/check_examples.py Notes/ComplexOuterKernelIntegrability --record
+          grep -F 'Notes/ComplexOuterKernelIntegrability' data/example-checks.tsv
+          python3 scripts/check.py
