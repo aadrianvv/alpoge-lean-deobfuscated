@@ -62,5 +62,6 @@ The checker compares the full types by `rfl`, requires exactly `propext`,
 dependency on the original Edition module. The standalone proof and the
 verbatim closed theorem blocks from both the archive and Edition passed
 local Lean 4.35.0 / Mathlib `56a0058` checks. That smoke test did not build
-the full source module. The pinned Lean 4.34.1 / Mathlib `d13f23b7` replay
-of the full comparison remains pending.
+the full source module.
+
+The [pinned Lean 4.34.1 replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49505473222) passed the exact type, standard-axiom and proof-dependency checks.
