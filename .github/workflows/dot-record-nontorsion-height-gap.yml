@@ -1,14 +1,15 @@
-name: Replay the complete cubic generator discriminant bound
+name: Replay the exact non-torsion height gap
 on:
   push:
-    branches: [dot-record-cubic-discriminant]
+    branches: [dot-record-nontorsion-height-gap]
     paths:
+      - 'Notes/NontorsionHeightGap/**'
       - 'Notes/CubicDiscriminantBound/**'
       - 'lakefile.toml'
-      - '.github/workflows/dot-record-cubic-discriminant.yml'
+      - '.github/workflows/dot-record-nontorsion-height-gap.yml'
   workflow_dispatch:
 concurrency:
-  group: dot-record-cubic-discriminant
+  group: dot-record-nontorsion-height-gap
   cancel-in-progress: true
 permissions:
   contents: read
@@ -30,19 +31,18 @@ jobs:
           echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
       - name: Restore pinned Mathlib build objects
         run: |
-          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-record-cubic-discriminant-cache"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-record-nontorsion-height-gap-cache"
           lean --version
           lake exe cache get Mathlib
           rm -rf -- "$MATHLIB_CACHE_DIR"
           df -h .
-      - name: Check the exact archived statement and record the proof inputs
+      - name: Replay the exact finite counting and local domination proof
         shell: bash
         run: |
           set -euo pipefail
-          lake env lean --version
-          python3 scripts/check_examples.py Notes/CubicDiscriminantBound --plan
-          lake env python3 scripts/check_examples.py Notes/CubicDiscriminantBound --record
+          python3 scripts/check_examples.py Notes/NontorsionHeightGap --plan
+          lake env python3 scripts/check_examples.py Notes/NontorsionHeightGap --record
           python3 scripts/check.py
           echo RECEIPTS_BEGIN
-          grep -E '^Notes/CubicDiscriminantBound[[:space:]]' data/example-checks.tsv
+          grep -E '^Notes/NontorsionHeightGap[[:space:]]' data/example-checks.tsv
           echo RECEIPTS_END
