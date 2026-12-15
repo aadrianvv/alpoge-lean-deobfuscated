@@ -48,13 +48,16 @@ theorem radicalSquareLeSmallPrimeCorrection {K m : ℕ} (mPositive : 0 < m)
         Nat.pow_le_pow_right prime.pos twoLeExponent
 
   have correctionProduct : (∏ p ∈ m.primeFactors, correction p) = smallPrimeRadical K m := by
-    change (∏ p ∈ m.primeFactors, if p < K then p else 1) = _
-    rw [← Finset.prod_filter, smallPrimeRadical]
+    change (∏ p ∈ m.primeFactors, if p < K then p else 1) =
+      ∏ p ∈ m.primeFactors.filter (· < K), p
+    rw [Finset.prod_filter]
   have factorizationProduct : (∏ p ∈ m.primeFactors, p ^ m.factorization p) = m := by
     rw [← Nat.prod_factorization_eq_prod_primeFactors]
     exact Nat.prod_factorization_pow_eq_self mPositive.ne'
   calc
-    abcRadical m ^ 2 = ∏ p ∈ m.primeFactors, p ^ 2 := by rw [abcRadical, Finset.prod_pow]
+    abcRadical m ^ 2 = ∏ p ∈ m.primeFactors, p ^ 2 := by
+      change (∏ p ∈ m.primeFactors, p) ^ 2 = ∏ p ∈ m.primeFactors, p ^ 2
+      exact (Finset.prod_pow _ _ _).symm
     _ ≤ ∏ p ∈ m.primeFactors, correction p * p ^ m.factorization p :=
       Finset.prod_le_prod squareLeCorrectedPower
     _ = smallPrimeRadical K m * m := by
