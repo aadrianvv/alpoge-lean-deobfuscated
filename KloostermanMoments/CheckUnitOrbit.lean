@@ -1,7 +1,8 @@
 module
 
 import all UnitOrbit
-import ReciprocalSumQuadruples
+import all FourthMoment
+import all ReciprocalSumQuadruples
 import all P.AdditionalResults.P.PrimeKloostermanThreeQuarterBound
 meta import Lean
 
