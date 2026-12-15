@@ -54,3 +54,5 @@ or any transitive dependency on a declaration from the
 [original proof module](../Edition/P/Roth/P/PowerPeriodicityModuloSmallInteger.lean).
 The teaching file only imports the shared specification. The replay does not
 change the default Lake target or the Edition build records.
+
+The [pinned Lean 4.34.1 replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49505142868) passed the exact type, standard-axiom and proof-dependency checks.
