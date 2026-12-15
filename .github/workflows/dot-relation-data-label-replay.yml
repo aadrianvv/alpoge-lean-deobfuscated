@@ -1,0 +1,75 @@
+name: Replay exact relation-data label correction
+on:
+  push:
+    branches: [dot-relation-data-label-replay]
+    paths:
+      - '.github/workflows/dot-relation-data-label-replay.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-relation-data-label-replay
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-relation-data-label-replay-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Check reversible patch and compile the affected module
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/edition.py --restore project-03 P.M12375 > "$RUNNER_TEMP/archived-before.lean"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("Edition/P/Arithmetic/B/BoundedRelationDataConstruction.lean")
+          index = Path("Edition/Index/Arithmetic.tsv")
+          local = {
+              "w128421": ("hDenominatorBound", "productPowerCoeffMatrix"),
+              "w537118": ("hZetaSpec", "toRatSubalgebra"),
+              "w859674": ("hBezoutBound", "hLogBound44"),
+              "w163472": ("hBezoutAuxBound", "hLogHouseLe7"),
+          }
+          labels = {"hNumeratorBound":"quarterMin", "hDifferenceBound":"hDistLe6", "hXiSpec":"hbStep"}
+          s = source.read_text()
+          for a,b in labels.items():
+              s, n = re.subn(r"(?m)^( +)" + a + r"( :=)", lambda m:m[1]+b+m[2], s)
+              assert n == 1, (a,n)
+          data = index.read_text().splitlines(keepends=True)
+          rows = [i for i,line in enumerate(data) if "\tP.M12375\tP.Arithmetic.B.BoundedRelationDataConstruction\t" in line]
+          assert len(rows)==1, rows
+          for code,(a,b) in local.items():
+              assert data[rows[0]].count(code+":"+a)==1, a
+              data[rows[0]]=data[rows[0]].replace(code+":"+a,code+":"+b)
+              s,n = re.subn(r"\b"+a+r"\b",b,s)
+              assert n >= 2, (a,n)
+          source.write_text(s)
+          index.write_text("".join(data))
+          PY
+          python3 scripts/edition.py --restore project-03 P.M12375 > "$RUNNER_TEMP/archived-after.lean"
+          cmp "$RUNNER_TEMP/archived-before.lean" "$RUNNER_TEMP/archived-after.lean"
+          echo "4612ec05e7839ed8d847f156be9954c55fa6131af4732d638c7df45de5a52067  $RUNNER_TEMP/archived-after.lean" | sha256sum -c
+          lake build +P.Arithmetic.B.BoundedRelationDataConstruction
+          python3 scripts/check.py
+          echo 'PATCH_BEGIN'
+          git diff -- Edition/P/Arithmetic/B/BoundedRelationDataConstruction.lean Edition/Index/Arithmetic.tsv
+          echo 'PATCH_END'
