@@ -34,6 +34,7 @@ Use the name in the first column in place of `Doubling`.
 | `GridSpacing` | [How much precision is lost when the grid size is rounded?](GridSpacing/README.md) |
 | `LogGrowth` | [When does a positive power beat a logarithmic factor?](LogGrowth/README.md) |
 | `ProgressionBounds` | [Which half-open window contains enough points?](ProgressionBounds/README.md) |
+| `Notes/ProgressionRadicals` | [How do thirty selected progression terms give two radical bounds?](Notes/ProgressionRadicals/README.md) |
 | `FourTermEquation` | [Why does splitting one summand preserve nondegeneracy?](FourTermEquation/README.md) |
 | `AdicRootLifting` | [Why does one Newton step square the error ideal?](AdicRootLifting/README.md) |
 | `KloostermanMoments` | [How many pairs have the same sum and the same reciprocal sum?](KloostermanMoments/README.md) |
