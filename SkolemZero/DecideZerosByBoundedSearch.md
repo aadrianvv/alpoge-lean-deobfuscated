@@ -67,3 +67,5 @@ definitions. It checks endpoint examples and the call into the merged
 evaluator, and rejects nonstandard axioms and any transitive dependency on
 a declaration from the
 [original proof module](../Edition/P/Roth/S/SkolemDecidabilityByBoundedSearch.lean).
+
+The [pinned Lean 4.34.1 replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49512634033) passed exact comparisons, standard axioms only, and the proof dependency audit.
