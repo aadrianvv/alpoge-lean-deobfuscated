@@ -1,0 +1,67 @@
+import P.Hyperbolicity.M.MonicRootLocationBounds
+import Notes.ComplexFibreLimits.Proof
+import Lean
+
+/-! Authored shell for the temporary, authenticated P.M21594 cut. -/
+
+namespace ComplexFibreLimitsArchiveReplay
+open Filter Topology Polynomial
+
+variable {k A : Type*} [Field k] [Algebra k ℂ] [CommRing A] [domainA : IsDomain A] [Algebra k A] {s : ℕ}
+  [Algebra (MvPolynomial (Fin s) k) A] [IsScalarTower k (MvPolynomial (Fin s) k) A]
+
+local notation "w623733" => ArithmeticCore.Hyperbolic2.ComplexPointApproximation.norm_root_le_one_add_coeff_sum2
+
+-- INSERT P.M21594:18-36
+
+include domainA in
+theorem archivedLateApproximant [IsDomain (MvPolynomial (Fin s) k)]
+    [IsIntegrallyClosed (MvPolynomial (Fin s) k)]
+    [Algebra.IsIntegral (MvPolynomial (Fin s) k) A]
+    {ι : Type*} [Finite ι] (z : A →ₐ[k] ℂ) (u : A)
+    (hu : ∀ w : A →ₐ[k] ℂ,
+      (w : A →+* ℂ).comp (algebraMap (MvPolynomial (Fin s) k) A) =
+      (z : A →+* ℂ).comp (algebraMap (MvPolynomial (Fin s) k) A) →
+      w u = z u → w = z)
+    (h : A) (N : MvPolynomial (Fin s) k) (w807147 : h ∣ algebraMap _ A N)
+    (a : ι → A) {ε : ℝ} (hε : 0 < ε)
+    (y : ℕ → Fin s → ℂ) (r : ℕ → ℂ) (w : ℕ → A →ₐ[k] ℂ)
+    (hyT : Tendsto y atTop
+      (𝓝 (fun i => z (algebraMap (MvPolynomial (Fin s) k) A (MvPolynomial.X i)))))
+    (w287887 : Tendsto r atTop (𝓝 (z u)))
+    (hw : ∀ m, (w m : A →+* ℂ).comp (algebraMap (MvPolynomial (Fin s) k) A) = w021680 (y m))
+    (hwu : ∀ m, w m u = r m)
+    (w328037 : ∀ m, MvPolynomial.eval (y m) (N.map (algebraMap k ℂ)) ≠ 0) :
+    ∃ z' : A →ₐ[k] ℂ, z' h ≠ 0 ∧ ∀ i, ‖z' (a i) - z (a i)‖ < ε := by
+  classical
+  let c : Fin s → ℂ := fun i => z (algebraMap (MvPolynomial (Fin s) k) A (MvPolynomial.X i))
+  let U := Ultrafilter.of (atTop : Filter ℕ)
+  have tailRefinement : (U : Filter ℕ) ≤ atTop := Ultrafilter.of_le (atTop : Filter ℕ)
+  have hU := tailRefinement
+-- INSERT P.M21594:93-148
+
+end ComplexFibreLimitsArchiveReplay
+
+universe u v w
+
+example : (type_of% @ComplexFibreLimitsTeaching.nearbyLiftFromSeparatedFibre.{u,v,w}) =
+    (type_of% @ComplexFibreLimitsArchiveReplay.archivedLateApproximant.{u,v,w}) := rfl
+
+open Lean Elab Command
+
+private def cutBinderModes : Expr → List BinderInfo
+  | .forallE _ _ body mode => mode :: cutBinderModes body
+  | _ => []
+
+run_cmd do
+  let old ← getConstInfo ``ComplexFibreLimitsArchiveReplay.archivedLateApproximant
+  let new ← getConstInfo ``ComplexFibreLimitsTeaching.nearbyLiftFromSeparatedFibre
+  unless old.isTheorem && new.isTheorem && old.levelParams.length == new.levelParams.length &&
+      cutBinderModes old.type == cutBinderModes new.type do
+    throwError "Mismatch in the exact archived late-cut binders"
+  let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for declaration in [old.name, new.name] do
+    let axioms ← collectAxioms declaration
+    unless axioms.all allowed.contains do
+      throwError "Unexpected axioms in {declaration}: {axioms}"
+  logInfo "Exact original late-cut type, original binders, and standard axioms."
