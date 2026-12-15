@@ -1,4 +1,4 @@
--- Project 06 · P.M78138 · lines 13–54 · adapted
+-- Project 04 · P.M78138 · lines 42–54 · adapted
 import ReciprocalSumQuadruples
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Tactic.Ring

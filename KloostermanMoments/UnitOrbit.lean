@@ -1,4 +1,4 @@
--- Project 06 · P.M88689 · lines 11–65 · adapted
+-- Project 04 · P.M88689 · lines 11–65 · adapted
 module
 
 public import FourthMoment
