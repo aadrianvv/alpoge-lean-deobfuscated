@@ -1,0 +1,55 @@
+name: Modular unit labels teaching replay
+on:
+  push:
+    branches: [dot-modular-unit-labels]
+    paths:
+      - 'ModularCounting/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-modular-unit-labels.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-modular-unit-labels
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/modular-unit-mathlib-cache"
+          lean --version
+          lake exe cache get Mathlib.FieldTheory.Finite.Basic Mathlib.Data.Nat.Totient Mathlib.Data.ZMod.Basic Mathlib.RingTheory.Coprime.Lemmas Mathlib.Tactic.Choose
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Verify the residue decoder and exact original type
+        shell: bash
+        run: |
+          # Skip the cache command if these Mathlib oleans are already present.
+          lake build '+P.Consequences.U.UnitMultipleResidueClassCounting:olean'
+          
+          lake env bash <<'SH'
+          set -eu
+          out=$(mktemp -d)
+          trap 'rm -rf -- "$out"' EXIT
+          mkdir -p "$out/ModularCounting"
+          export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
+          lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true \
+            -o "$out/ModularCounting/UnitResidueClasses.olean" \
+            ModularCounting/UnitResidueClasses.lean
+          lean -DwarningAsError=true ModularCounting/CheckUnitResidueClasses.lean
+          SH
+          python3 scripts/check.py
