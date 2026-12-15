@@ -1,0 +1,50 @@
+name: Complex-line Hessian teaching replay
+on:
+  push:
+    branches: [dot-complex-line-hessian]
+    paths:
+      - 'ComplexLineHessian/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-complex-line-hessian.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-complex-line-hessian
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-complex-line-hessian-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Replay the teaching proof packet and exact type checker
+        shell: bash
+        run: |
+          lake build +P.Hypersurfaces.C.ComplexLineHessianEstimates
+          tmp="$(mktemp -d)"
+          mkdir -p "$tmp/ComplexLineHessian"
+          lake env sh -ec '
+            export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
+            run_lean() { lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 "$@"; }
+            run_lean -o "$1/ComplexLineHessian/TwoDirections.olean" ComplexLineHessian/TwoDirections.lean
+            run_lean ComplexLineHessian/Check.lean
+          ' sh "$tmp"
+          python3 scripts/check.py
