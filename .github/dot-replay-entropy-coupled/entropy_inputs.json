@@ -1,0 +1,46 @@
+{
+  "schema": "alpoge-entropy-coupled-fork-receipt-v1",
+  "environment": {
+    "lean": "leanprover/lean4:v4.34.1",
+    "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "python": "3.11+"
+  },
+  "focused": {
+    "coupled": {
+      "source": "P.M44599",
+      "stack": "After P.M48111 and merged first marginal",
+      "driver": "ErdosSzemeredi/Replay/check_coupled_separation.py",
+      "repo_sha256": {
+        "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+        "lake-manifest.json": "932b1e1b38c4c6f70a8d2135c10d98be81866d733a1f13f4f6e6021d78f38314",
+        "Edition/P/Consequences/E/EntropySumProductStateDefinitions.lean": "957a117a0abdd72137857ce87e4ddb119c0475f0620b7ab76d3690a81417d80e",
+        "Edition/P/Consequences/N/NumberFieldSumProductStatements.lean": "b40398b529562a54341b08d607bf03a741ec73e98147cd7c4a8c0d9e37d83b09",
+        "Edition/P/Vojta/E/EffectiveGrowthAndPolynomialPredicates.lean": "7e4b301bf175574c823f085daccf900679bad1faa1c02d21733339db65dbd87f",
+        "Edition/P/Consequences/C/ConditionalCopyFibreCounting.lean": "5574a38a55f9b37495c40de474f07341c87f9c18c0b991d4e98e3fe39f43e660",
+        "Edition/P/Consequences/E/EntropyLawsAndCouplingMarginals.lean": "2a45c148e721d7bace583349d47f5458624363bcc113b61607b5cff08f0048d4",
+        "Edition/P/Consequences/V/ValuationSubgroupsAndResidues.lean": "0af2a471921aa96fadc3e9030a4e7ccf85e3da9d13e504c07527f3ebe5620bb5",
+        "Edition/P/Consequences/C/CoupledSeparationWithLargeProductFibres.lean": "4e51f4f23879ed8cedb17bae082b364fb673db2787fc3a0967a3278be890f6cb",
+        "Edition/P/Consequences/R/ResiduePredictionCopyBound.lean": "71f01d32944827cac8aea9104d4a992659531fdc83baae5fa9d5674703fca92a",
+        "ErdosSzemeredi/ConditionalCopyMarginals.lean": "f5b92124821f5da47ce89221575d13af1ff015c3504a5bcb03d21136f736142e",
+        "lakefile.toml": "db8221e6596ec93739c10f8dcbe3ccb70598fee5c180e66c081de0f4429b7613",
+        "ErdosSzemeredi/ConditionalCopyHalfDensity.lean": "b3ec7ab2a27fbeb618d5ed200d455cd32a75b96b4234ff66bf05a918f86ad379",
+        "ErdosSzemeredi/CoupledSeparation.lean": "a0b55b3201f6666bf9a11e697372363513af22ec0907fab1c602571cb69985f5",
+        "ErdosSzemeredi/CoupledSeparation.md": "b9f5691428b4efe68b59e6af823bc4ae555c3c1571345bf15c8edc9e85360c22",
+        "ErdosSzemeredi/Replay/CheckCoupledSeparation.lean": "26dcb3dfb503e3eec4491feaef871c07c63abd37010862203b9d2ea4860949e5",
+        "ErdosSzemeredi/Replay/check_coupled_separation.py": "fa8381e784cc752619137a7f41f26bf2984c3067d85b8ffbc77bc745045d2638"
+      },
+      "projected_sha256": {
+        "P/Consequences/R/ResiduePredictionCopyBound.lean": "64ce31f7d92ae1f60d6851b9bf1a7af063be265b41e2004e0c9e435b89f6cee0",
+        "P/Consequences/C/CoupledSeparationWithLargeProductFibres.lean": "46568dc62065f22435b2aa597e8992d19caf275883019663c1ad9c1482ece456"
+      },
+      "project": [
+        [
+          "ErdosSzemeredi/Replay/check_coupled_separation.py",
+          "project_sources"
+        ]
+      ],
+      "real_edition_count": 6
+    }
+  }
+}

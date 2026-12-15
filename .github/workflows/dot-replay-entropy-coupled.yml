@@ -1,0 +1,44 @@
+name: Entropy conditional-copy bridge pinned replay
+on:
+  push:
+    branches: [dot-replay-entropy-coupled]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      UPSTREAM_BASE: 9a5cb33b7e8d804e950a75da17bc9e7239bcc093
+      EXPECTED_ERDOS_INPUTS: 511ba06f04857e6dbfc1d7579e4681ab8b78f86bd69eb31b6cba129b41b847a3
+      EXPECTED_FOCUSED_INPUTS: 6e5257d9abbb9246114e7bd69670e5752f4c92803969febf2178a9a5aabf5db3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/entropy-coupled-receipt"
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.34.1'
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          set -euo pipefail
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/entropy-coupled-mathlib-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+      - name: Record stock scope, replay bridge, check source tree
+        run: bash .github/dot-replay-entropy-coupled/replay.sh
+      - name: Upload precise replay receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: entropy-coupled-${{ github.sha }}
+          path: ${{ runner.temp }}/entropy-coupled-receipt/
+          if-no-files-found: warn
+          retention-days: 30
