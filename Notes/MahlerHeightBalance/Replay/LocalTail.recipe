@@ -1,0 +1,104 @@
+module
+
+import P.Consequences.N.NumberFieldHeightNonnegativity
+import P.Consequences.D.DiscriminantBoundFromMahlerMeasure
+import Notes.MahlerHeightBalance.Proof
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+meta import Lean
+
+/-!
+Authored shell for the optional, temporary comparison. The two markers
+stand for exact authenticated lines of P.M92478, not tracked proof text.
+-/
+
+namespace MahlerHeightBalanceArchiveReplay
+
+open NumberField Module Polynomial IntermediateField
+open StatementData (ht)
+
+local notation "w047952" => ArithmeticResults.height_nonneg23
+local notation "w603515" => ArithmeticResults.PolynomialGrowth3.log_discr_le_mahler_bound
+
+-- INSERT P.M92478:33-49
+
+private theorem archivedClosingCut
+    (r : ℕ) (f : ℤ[X]) (c : ℤ) (β : ℂ) [NumberField ℚ⟮β⟯] (G G' : ℕ → ℕ)
+    (fNotZero : f ≠ 0) (w795580 : f.natDegree ≤ r)
+    (hdn : finrank ℚ ℚ⟮β⟯ ≤ f.natDegree) (hc : c ≠ 0) (hdisc : f.discr ≠ 0)
+    (w652731 : c ∣ (r.factorial : ℤ)) :
+    let J := 6 * (r * ((r + 1) * r ^ 2)) + 6
+    let N := (r + 1) * r ^ 2 * (r.factorial + r ^ 2 + G (J + r))
+    let p := f.map (Int.castRingHom ℂ)
+    let x := AdjoinSimple.gen ℚ β
+    Real.log |(NumberField.discr ℚ⟮β⟯ : ℝ)| ≤
+        finrank ℚ ℚ⟮β⟯ * ((finrank ℚ ℚ⟮β⟯ : ℝ) - 1) * Real.log (2 * p.mahlerMeasure) →
+    ((J : ℝ) / 2 - 2) * ht x ≤
+        Real.log |((c * f.leadingCoeff * f.discr : ℤ) : ℝ)| +
+          Real.log |(NumberField.discr ℚ⟮β⟯ : ℝ)| / finrank ℚ ℚ⟮β⟯ + G (J + r) →
+    Real.log p.mahlerMeasure ≤ ((r : ℝ) + 1) * (r : ℝ) ^ 2 * ht x →
+    (3 : ℕ) ^ N ≤ G' r →
+    p.mahlerMeasure ≤ G' r := by
+  intro J N p x hF hH w998525 w729139
+  -- Supply the context that had already been proved above the two source passages.
+  have hp : p = f.map (Int.castRingHom ℂ) := rfl
+  have w513829 : J = 6 * (r * ((r + 1) * r ^ 2)) + 6 := rfl
+  have hN : N = (r + 1) * r ^ 2 * (r.factorial + r ^ 2 + G (J + r)) := rfl
+  have w110546 : 1 ≤ finrank ℚ ℚ⟮β⟯ := finrank_pos
+  have coefficientNonzero : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 fNotZero
+  have nonzeroComplexImage : p ≠ 0 :=
+    (Polynomial.map_ne_zero_iff (Int.castRingHom ℂ).injective_int).mpr fNotZero
+  have w646646 : 0 < p.mahlerMeasure := mahlerMeasure_pos_of_ne_zero nonzeroComplexImage
+  have leadingMapped : p.leadingCoeff = (f.leadingCoeff : ℂ) :=
+    leadingCoeff_map_of_injective (Int.castRingHom ℂ).injective_int f
+  have w849331 : ‖p.leadingCoeff‖ = |(f.leadingCoeff : ℝ)| :=
+    (congrArg (fun z : ℂ => ‖z‖) leadingMapped).trans (Complex.norm_intCast _)
+  have hM1 : 1 ≤ p.mahlerMeasure := by
+    calc
+      1 ≤ |(f.leadingCoeff : ℝ)| := by exact_mod_cast Int.one_le_abs coefficientNonzero
+      _ = ‖p.leadingCoeff‖ := w849331.symm
+      _ ≤ p.mahlerMeasure := leadingCoeff_le_mahlerMeasure p
+-- INSERT P.M92478:165-202
+
+open Lean
+meta section
+
+private def binderModes : Expr → List BinderInfo
+  | .forallE _ _ body mode => mode :: binderModes body
+  | .letE _ _ _ body _ => binderModes body
+  | _ => []
+
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let oldScalar := ``w513871
+  let oldCut := ``archivedClosingCut
+  let newScalar := ``MahlerHeightBalanceTeaching.absorbMahlerHeightFeedback
+  let newCut := ``MahlerHeightBalanceTeaching.finishMahlerHeightBalance
+  let pairs := [(oldScalar, newScalar), (oldCut, newCut)]
+  let allowedAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for (old, new) in pairs do
+    let some (.thmInfo a) := env.checked.get.find? old
+      | throwError "Missing the ephemeral archive proof {old}"
+    let some (.thmInfo b) := env.checked.get.find? new
+      | throwError "Missing teaching proof {new}"
+    let same ← Lean.Elab.Command.liftTermElabM (Lean.Meta.isDefEq a.type b.type)
+    unless same && a.levelParams == b.levelParams && binderModes a.type == binderModes b.type do
+      throwError "The ephemeral comparison type differs: {old} vs. {new}"
+    for declaration in [old, new] do
+      let axioms ← collectAxioms declaration
+      unless axioms.all allowedAxioms.contains do
+        throwError "Unexpected axioms in {declaration}: {axioms}"
+    logInfo m!"Exact authenticated comparison and standard axioms: {old} ↔ {new}"
+  let needs := [
+    (oldCut, [oldScalar, ``ArithmeticResults.PolynomialGrowth3.log_discr_le_mahler_bound]),
+    (newCut, [newScalar, ``MahlerDiscriminantTeaching.integerLogDiscriminantLeMahler])]
+  for (proof, required) in needs do
+    let some (.thmInfo info) := env.checked.get.find? proof
+      | throwError "Could not inspect proof {proof}"
+    let used := info.value.getUsedConstantsAsSet
+    unless required.all used.contains do
+      throwError "Comparison does not use all intended proof inputs: {proof}"
+
+end
+end MahlerHeightBalanceArchiveReplay
