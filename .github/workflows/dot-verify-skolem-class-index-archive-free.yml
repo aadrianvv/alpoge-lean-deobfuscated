@@ -1,0 +1,66 @@
+name: Replay the Skolem residue-class cutoff
+on:
+  push:
+    branches: [dot-verify-skolem-class-index-archive-free]
+    paths:
+      - 'Notes/SkolemClassIndexCutoff/**'
+      - 'Notes/CubicDiscriminantBound/StatementData.lean'
+      - 'scripts/check_examples.py'
+      - 'scripts/inventory.py'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/dot-verify-skolem-class-index-archive-free.yml'
+concurrency:
+  group: dot-verify-skolem-class-index-archive-free
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore only the focused Mathlib dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-verify-skolem-class-index-archive-free-cache"
+          plan=$(python3 Notes/SkolemClassIndexCutoff/Replay/verify_archive.py --plan)
+          printf '%s\n' "$plan"
+          if grep -Eq '^(Mathlib$|P\.|Q\.|R\.|Statements\.)' <<< "$plan"; then
+            echo "Unexpected broad import in the focused example" >&2
+            exit 1
+          fi
+          mapfile -t targets < <(grep -E '^Mathlib\.' <<< "$plan")
+          test "${#targets[@]}" -gt 0
+          lake exe cache get "${targets[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Run the focused native comparison and record the proof inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.34.1
+          lake env lean --version
+          before=$(grep '^SkolemZero[[:space:]]' data/example-checks.tsv)
+          lake env python3 scripts/check_examples.py Notes/SkolemClassIndexCutoff --record
+          test "$(grep '^SkolemZero[[:space:]]' data/example-checks.tsv)" = "$before"
+          lake env python3 Notes/SkolemClassIndexCutoff/Replay/verify_archive.py --fetch
+          test ! -f Notes/SkolemClassIndexCutoff/Replay/OriginalPassages.lean
+          python3 scripts/check.py
+          echo RECEIPTS_BEGIN
+          grep -E '^Notes/SkolemClassIndexCutoff[[:space:]]' data/example-checks.tsv
+          echo RECEIPTS_END
