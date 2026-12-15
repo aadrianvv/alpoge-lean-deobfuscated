@@ -1,14 +1,14 @@
-name: Stable nonnegativity on the connected ray
+name: Torus nonnegativity from its eliminant exact comparison
 on:
   push:
-    branches: [dot-skolem-stable-nonnegativity]
+    branches: [dot-skolem-torus-eliminant]
     paths:
       - 'SkolemPositivity/**'
       - 'lakefile.toml'
-      - '.github/workflows/dot-skolem-stable-nonnegativity.yml'
+      - '.github/workflows/dot-skolem-torus-eliminant.yml'
   workflow_dispatch:
 concurrency:
-  group: dot-skolem-stable-nonnegativity
+  group: dot-skolem-torus-eliminant
   cancel-in-progress: true
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
           echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
       - name: Restore pinned Mathlib build objects
         run: |
-          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-skolem-stable-nonnegativity-cache"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-skolem-torus-eliminant-cache"
           lean --version
           lake exe cache get Mathlib
           rm -rf -- "$MATHLIB_CACHE_DIR"
