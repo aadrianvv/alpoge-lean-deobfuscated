@@ -1,6 +1,7 @@
 module
 
 import all P.Consequences.G.GaloisDescentHeightBound
+import all Notes.NumberFieldHeightExtension.Proof
 import all Notes.GaloisHeightDescent.Proof
 meta import Lean
 
