@@ -39,7 +39,6 @@ jobs:
         shell: bash
         run: |
           # Skip the cache command if these Mathlib oleans are already present.
-            Mathlib.Data.Finset.Card Mathlib.Data.Fintype.Sum Mathlib.Logic.Function.Basic
           lake build '+Q.AdditionalResults.P.PermutationLiftsAndCountingEstimates:olean'
           
           lake env bash <<'SH'
