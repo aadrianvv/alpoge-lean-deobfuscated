@@ -212,88 +212,184 @@ private theorem windowCriteria {sequence : ℕ → ℤ} {period lower upper : �
     · intro eventuallyNonnegative m afterStart _
       exact certifyTail (Or.inr eventuallyNonnegative) m afterStart
 
--- Project 03 · P.M48845 · lines 62–147 · adapted
--- A local budget for elaborating the two packed computability witnesses.
-set_option maxHeartbeats 5000000 in
-/-- Build both decision procedures by applying the tail certificate to
-the computable bounds of each valid list input. -/
-theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by
-  rintro promise ⟨classStart, classEnd, startComputable, endComputable, dichotomy⟩
+-- Project 03 · P.M48845 · lines 62–85 · adapted
+private abbrev DecisionInput := List ℤ × List ℤ
 
-  -- Lines 62–85: translate class indices into original indices. No hypothesis
-  -- orders the two bounds, so the global test also covers the prefix up to L * K.
-  let orderOf (input : List ℤ × List ℤ) := input.1.length
-  let heightOf (input : List ℤ × List ℤ) := recurrenceInputMaxAbs input.1 input.2
-  let periodOf (input : List ℤ × List ℤ) := skolemResiduePeriod (orderOf input)
-  let firstOf (input : List ℤ × List ℤ) := classStart (orderOf input) (heightOf input)
-  let lastOf (input : List ℤ × List ℤ) := classEnd (orderOf input) (heightOf input)
-  let tailStart (input : List ℤ × List ℤ) := periodOf input * firstOf input
-  let tailEnd (input : List ℤ × List ℤ) := periodOf input * (lastOf input + 1)
-  let globalEnd (input : List ℤ × List ℤ) :=
-    periodOf input * max (firstOf input) (lastOf input + 1)
+private def decisionOrder (input : DecisionInput) : ℕ := input.1.length
 
-  have orderComputable : Computable orderOf := Computable.list_length.comp Computable.fst
-  have heightComputable : Computable heightOf := primrec_height_of.to_comp
-  -- Only the period is needed from this joint result; the auxiliary functions
-  -- for the other two bounds may both be zero.
-  have periodComputable : Computable periodOf :=
+private def decisionHeight (input : DecisionInput) : ℕ :=
+  recurrenceInputMaxAbs input.1 input.2
+
+private def decisionPeriod (input : DecisionInput) : ℕ :=
+  skolemResiduePeriod (decisionOrder input)
+
+private def classCutoffOf (cutoff : ℕ → ℕ → ℕ) (input : DecisionInput) : ℕ :=
+  cutoff (decisionOrder input) (decisionHeight input)
+
+private def pastClassCutoffOf (cutoff : ℕ → ℕ → ℕ) (input : DecisionInput) : ℕ :=
+  classCutoffOf cutoff input + 1
+
+private def tailWindowStart (classStart : ℕ → ℕ → ℕ) (input : DecisionInput) : ℕ :=
+  decisionPeriod input * classCutoffOf classStart input
+
+private def tailWindowEnd (classEnd : ℕ → ℕ → ℕ) (input : DecisionInput) : ℕ :=
+  decisionPeriod input * pastClassCutoffOf classEnd input
+
+-- Do not assume the class cutoffs are ordered. The global search must also
+-- cover the prefix that ends at the lower cutoff.
+private def globalWindowEnd (classStart classEnd : ℕ → ℕ → ℕ) (input : DecisionInput) : ℕ :=
+  decisionPeriod input * max (classCutoffOf classStart input) (pastClassCutoffOf classEnd input)
+
+private theorem computableDecisionOrder : Computable decisionOrder := by
+  change Computable (fun input : DecisionInput => input.1.length)
+  exact Computable.list_length.comp Computable.fst
+
+private theorem computableDecisionHeight : Computable decisionHeight := by
+  change Computable (fun input : DecisionInput => recurrenceInputMaxAbs input.1 input.2)
+  exact primrec_height_of.to_comp
+
+private theorem computableDecisionPeriod : Computable decisionPeriod := by
+  -- We need only the period from this joint result, so the two other
+  -- functions used to form zero bounds may both be zero.
+  have periodComputable : Computable skolemResiduePeriod :=
     (computable_skolem_period_and_bounds (fun _ _ _ => 0) (fun _ _ => 0)
-      (Computable.const 0) (Computable.const 0)).1.comp orderComputable
-  have firstOfComputable : Computable firstOf := startComputable.comp orderComputable heightComputable
-  have pastLastComputable : Computable fun input => lastOf input + 1 :=
-    Primrec.nat_add.to_comp.comp (endComputable.comp orderComputable heightComputable)
-      (Computable.const 1)
-  have tailStartComputable : Computable tailStart :=
-    Primrec.nat_mul.to_comp.comp periodComputable firstOfComputable
-  have tailEndComputable : Computable tailEnd :=
-    Primrec.nat_mul.to_comp.comp periodComputable pastLastComputable
-  have globalEndComputable : Computable globalEnd :=
-    Primrec.nat_mul.to_comp.comp periodComputable
-      (Primrec.nat_max.to_comp.comp firstOfComputable pastLastComputable)
-  have intervalComputable : Computable₂ fun (input : List ℤ × List ℤ) (bounds : ℕ × ℕ) =>
+      (Computable.const 0) (Computable.const 0)).1
+  change Computable (fun input : DecisionInput => skolemResiduePeriod (decisionOrder input))
+  exact periodComputable.comp computableDecisionOrder
+
+private theorem computableClassCutoffOf {cutoff : ℕ → ℕ → ℕ}
+    (cutoffComputable : Computable₂ cutoff) : Computable (classCutoffOf cutoff) := by
+  change Computable (fun input : DecisionInput => cutoff (decisionOrder input) (decisionHeight input))
+  exact cutoffComputable.comp computableDecisionOrder computableDecisionHeight
+
+private theorem computablePastClassCutoffOf {cutoff : ℕ → ℕ → ℕ}
+    (cutoffComputable : Computable₂ cutoff) : Computable (pastClassCutoffOf cutoff) := by
+  change Computable (fun input : DecisionInput => classCutoffOf cutoff input + 1)
+  exact Primrec.nat_add.to_comp.comp (computableClassCutoffOf cutoffComputable)
+    (Computable.const 1)
+
+private theorem computableTailWindowStart {classStart : ℕ → ℕ → ℕ}
+    (startComputable : Computable₂ classStart) : Computable (tailWindowStart classStart) := by
+  change Computable (fun input : DecisionInput => decisionPeriod input * classCutoffOf classStart input)
+  exact Primrec.nat_mul.to_comp.comp computableDecisionPeriod
+    (computableClassCutoffOf startComputable)
+
+private theorem computableTailWindowEnd {classEnd : ℕ → ℕ → ℕ}
+    (endComputable : Computable₂ classEnd) : Computable (tailWindowEnd classEnd) := by
+  change Computable (fun input : DecisionInput => decisionPeriod input * pastClassCutoffOf classEnd input)
+  exact Primrec.nat_mul.to_comp.comp computableDecisionPeriod
+    (computablePastClassCutoffOf endComputable)
+
+private theorem computableGlobalWindowEnd {classStart classEnd : ℕ → ℕ → ℕ}
+    (startComputable : Computable₂ classStart) (endComputable : Computable₂ classEnd) :
+    Computable (globalWindowEnd classStart classEnd) := by
+  change Computable (fun input : DecisionInput =>
+    decisionPeriod input * max (classCutoffOf classStart input) (pastClassCutoffOf classEnd input))
+  exact Primrec.nat_mul.to_comp.comp computableDecisionPeriod
+    (Primrec.nat_max.to_comp.comp (computableClassCutoffOf startComputable)
+      (computablePastClassCutoffOf endComputable))
+
+private theorem computableWindowCheck {lo hi : DecisionInput → ℕ}
+    (loComputable : Computable lo) (hiComputable : Computable hi) :
+    Computable (fun input => checkNonnegativeInterval input (lo input) (hi input)) := by
+  have intervalComputable : Computable₂ fun (input : DecisionInput) (bounds : ℕ × ℕ) =>
       checkNonnegativeInterval input bounds.1 bounds.2 :=
     primrec_check_nonnegative_interval.to_comp
-  have checkWithBoundsComputable (lo hi : List ℤ × List ℤ → ℕ)
-      (loComputable : Computable lo) (hiComputable : Computable hi) :
-      Computable fun input => checkNonnegativeInterval input (lo input) (hi input) :=
-    intervalComputable.comp Computable.id (loComputable.pair hiComputable)
-  let globalTest (input : List ℤ × List ℤ) := checkNonnegativeInterval input 0 (globalEnd input)
-  let ultimateTest (input : List ℤ × List ℤ) :=
-    checkNonnegativeInterval input (tailStart input) (tailEnd input)
-  have globalTestComputable : Computable globalTest :=
-    checkWithBoundsComputable (fun _ => 0) globalEnd (Computable.const 0) globalEndComputable
-  have ultimateTestComputable : Computable ultimateTest :=
-    checkWithBoundsComputable tailStart tailEnd tailStartComputable tailEndComputable
+  have pairedBounds : Computable (fun input => (lo input, hi input)) :=
+    loComputable.pair hiComputable
+  exact intervalComputable.comp Computable.id pairedBounds
 
-  have criteria (coefficients initial : List ℤ)
-      (validInput : ValidRecurrenceListInput coefficients initial)
-      (promised : AllNonemptyClassesSatisfy promise coefficients.length
-        (forwardListRecurrenceTerm coefficients initial)) :=
-    windowCriteria
-      (sequence := forwardListRecurrenceTerm coefficients initial)
-      (period := periodOf (coefficients, initial))
-      (lower := firstOf (coefficients, initial)) (upper := lastOf (coefficients, initial))
-      (Nat.factorial_pos _) (fun _ inRange =>
-        listRecurrenceSignDichotomy dichotomy validInput promised inRange)
-  have globalTestCorrect (coefficients initial : List ℤ)
-      (validInput : ValidRecurrenceListInput coefficients initial)
-      (promised : AllNonemptyClassesSatisfy promise coefficients.length
-        (forwardListRecurrenceTerm coefficients initial)) :
-      globalTest (coefficients, initial) = true ↔
-        ∀ m, 0 ≤ forwardListRecurrenceTerm coefficients initial m := by
-    dsimp only [globalTest]
-    rw [check_nonnegative_interval_iff]
-    exact (criteria coefficients initial validInput promised).1
-  have ultimateTestCorrect (coefficients initial : List ℤ)
-      (validInput : ValidRecurrenceListInput coefficients initial)
-      (promised : AllNonemptyClassesSatisfy promise coefficients.length
-        (forwardListRecurrenceTerm coefficients initial)) :
-      ultimateTest (coefficients, initial) = true ↔
-        ∀ᶠ m in Filter.atTop, 0 ≤ forwardListRecurrenceTerm coefficients initial m := by
-    dsimp only [ultimateTest]
-    rw [check_nonnegative_interval_iff]
-    exact (criteria coefficients initial validInput promised).2
-  exact ⟨⟨globalTest, globalTestComputable, globalTestCorrect⟩,
-    ⟨ultimateTest, ultimateTestComputable, ultimateTestCorrect⟩⟩
+-- Project 03 · P.M48845 · lines 87–147 · adapted
+private def globalWindowTest (classStart classEnd : ℕ → ℕ → ℕ) (input : DecisionInput) : Bool :=
+  checkNonnegativeInterval input 0 (globalWindowEnd classStart classEnd input)
+
+private def ultimateWindowTest (classStart classEnd : ℕ → ℕ → ℕ) (input : DecisionInput) : Bool :=
+  checkNonnegativeInterval input (tailWindowStart classStart input) (tailWindowEnd classEnd input)
+
+private theorem computableGlobalWindowTest {classStart classEnd : ℕ → ℕ → ℕ}
+    (startComputable : Computable₂ classStart) (endComputable : Computable₂ classEnd) :
+    Computable (globalWindowTest classStart classEnd) := by
+  change Computable (fun input : DecisionInput =>
+    checkNonnegativeInterval input 0 (globalWindowEnd classStart classEnd input))
+  exact computableWindowCheck (lo := fun _ => 0)
+    (Computable.const 0) (computableGlobalWindowEnd startComputable endComputable)
+
+private theorem computableUltimateWindowTest {classStart classEnd : ℕ → ℕ → ℕ}
+    (startComputable : Computable₂ classStart) (endComputable : Computable₂ classEnd) :
+    Computable (ultimateWindowTest classStart classEnd) := by
+  change Computable (fun input : DecisionInput =>
+    checkNonnegativeInterval input (tailWindowStart classStart input) (tailWindowEnd classEnd input))
+  exact computableWindowCheck (computableTailWindowStart startComputable)
+    (computableTailWindowEnd endComputable)
+
+private theorem listWindowCriteria
+    {promise : (s : ℕ) → (Fin s → ℂ) → (Fin s → ℂ[X]) → Prop}
+    {classStart classEnd : ℕ → ℕ → ℕ} (dichotomy : ClassDichotomyWith2 promise classStart classEnd)
+    {coefficients initial : List ℤ} (validInput : ValidRecurrenceListInput coefficients initial)
+    (promised : AllNonemptyClassesSatisfy promise coefficients.length
+      (forwardListRecurrenceTerm coefficients initial)) :
+    ((∀ m, 0 ≤ m → m ≤ globalWindowEnd classStart classEnd (coefficients, initial) →
+      0 ≤ forwardListRecurrenceTerm coefficients initial m) ↔
+      ∀ m, 0 ≤ forwardListRecurrenceTerm coefficients initial m) ∧
+    ((∀ m, tailWindowStart classStart (coefficients, initial) ≤ m →
+      m ≤ tailWindowEnd classEnd (coefficients, initial) →
+      0 ≤ forwardListRecurrenceTerm coefficients initial m) ↔
+      ∀ᶠ m in Filter.atTop, 0 ≤ forwardListRecurrenceTerm coefficients initial m) := by
+  have periodPositive : 0 < decisionPeriod (coefficients, initial) := Nat.factorial_pos _
+  have residueCases : SignCasesByResidue (forwardListRecurrenceTerm coefficients initial)
+      (decisionPeriod (coefficients, initial)) (classCutoffOf classStart (coefficients, initial))
+      (classCutoffOf classEnd (coefficients, initial)) := by
+    intro residue residueInRange
+    exact listRecurrenceSignDichotomy dichotomy validInput promised residueInRange
+  exact windowCriteria periodPositive residueCases
+
+private theorem globalWindowTestCorrect
+    {promise : (s : ℕ) → (Fin s → ℂ) → (Fin s → ℂ[X]) → Prop}
+    {classStart classEnd : ℕ → ℕ → ℕ} (dichotomy : ClassDichotomyWith2 promise classStart classEnd)
+    (coefficients initial : List ℤ) (validInput : ValidRecurrenceListInput coefficients initial)
+    (promised : AllNonemptyClassesSatisfy promise coefficients.length
+      (forwardListRecurrenceTerm coefficients initial)) :
+    globalWindowTest classStart classEnd (coefficients, initial) = true ↔
+      ∀ m, 0 ≤ forwardListRecurrenceTerm coefficients initial m :=
+  (check_nonnegative_interval_iff (coefficients, initial) 0
+    (globalWindowEnd classStart classEnd (coefficients, initial))).trans
+      (listWindowCriteria dichotomy validInput promised).1
+
+private theorem ultimateWindowTestCorrect
+    {promise : (s : ℕ) → (Fin s → ℂ) → (Fin s → ℂ[X]) → Prop}
+    {classStart classEnd : ℕ → ℕ → ℕ} (dichotomy : ClassDichotomyWith2 promise classStart classEnd)
+    (coefficients initial : List ℤ) (validInput : ValidRecurrenceListInput coefficients initial)
+    (promised : AllNonemptyClassesSatisfy promise coefficients.length
+      (forwardListRecurrenceTerm coefficients initial)) :
+    ultimateWindowTest classStart classEnd (coefficients, initial) = true ↔
+      ∀ᶠ m in Filter.atTop, 0 ≤ forwardListRecurrenceTerm coefficients initial m :=
+  (check_nonnegative_interval_iff (coefficients, initial)
+    (tailWindowStart classStart (coefficients, initial))
+    (tailWindowEnd classEnd (coefficients, initial))).trans
+      (listWindowCriteria dichotomy validInput promised).2
+
+private theorem globalDecisionFromWindow
+    {promise : (s : ℕ) → (Fin s → ℂ) → (Fin s → ℂ[X]) → Prop}
+    {classStart classEnd : ℕ → ℕ → ℕ}
+    (startComputable : Computable₂ classStart) (endComputable : Computable₂ classEnd)
+    (dichotomy : ClassDichotomyWith2 promise classStart classEnd) : PositivityDecisionOn2 promise :=
+  ⟨globalWindowTest classStart classEnd, computableGlobalWindowTest startComputable endComputable,
+    globalWindowTestCorrect dichotomy⟩
+
+private theorem ultimateDecisionFromWindow
+    {promise : (s : ℕ) → (Fin s → ℂ) → (Fin s → ℂ[X]) → Prop}
+    {classStart classEnd : ℕ → ℕ → ℕ}
+    (startComputable : Computable₂ classStart) (endComputable : Computable₂ classEnd)
+    (dichotomy : ClassDichotomyWith2 promise classStart classEnd) :
+    UltimatePositivityDecisionOn2 promise :=
+  ⟨ultimateWindowTest classStart classEnd,
+    computableUltimateWindowTest startComputable endComputable, ultimateWindowTestCorrect dichotomy⟩
+
+-- Project 03 · P.M48845 · lines 62–147 · adapted
+/-- Package the two computable checks with their distinct correctness guarantees. -/
+theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by
+  rintro promise ⟨classStart, classEnd, startComputable, endComputable, dichotomy⟩
+  exact And.intro (globalDecisionFromWindow startComputable endComputable dichotomy)
+    (ultimateDecisionFromWindow startComputable endComputable dichotomy)
 
 end SkolemPositivityTeaching
