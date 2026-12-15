@@ -1,4 +1,5 @@
-import P.Roth.E.EffectiveAlgebraicDataBound
+import SkolemPositivity.CoefficientIndependence
+import SkolemPositivity.EffectiveAlgebraicData
 
 /-!
 # Grouping characteristic roots on a residue class
@@ -222,7 +223,7 @@ theorem existsConjugationStableExpansion {k H : ℕ} {a : Fin k → ℤ} {u : �
   -- divide each coefficient polynomial by the same nonzero denominator.
   obtain ⟨K, _, _, σ, τ, n, α, μ, D, P, fieldDegree, embedsConjugation, distinct,
       nonzero, -, totalMultiplicity, -, rootPartners, denominatorNe, -, degreeBound, -,
-      scaledExpansion⟩ := exists_numberField_expPoly_repr recurrence
+      scaledExpansion⟩ := existsNumberFieldExpansion recurrence
   let γ (i : Fin n) := σ (α i)
   let R (i : Fin n) := C (σ D)⁻¹ * (P i).map σ
   have distinctRoots : Function.Injective γ := σ.injective.comp distinct
@@ -232,7 +233,7 @@ theorem existsConjugationStableExpansion {k H : ℕ} {a : Fin k → ℤ} {u : �
   have expansion (m : ℕ) : (u m : ℂ) = exponentialPolynomialValue γ R m := by
     have denominatorImageNe : σ D ≠ 0 := (map_ne_zero σ).mpr denominatorNe
     have embedded := congrArg σ (scaledExpansion m)
-    rw [map_mul, map_intCast, ringHom_map_expPolySum] at embedded
+    rw [map_mul, map_intCast, mapExponentialPolynomialValue] at embedded
     unfold exponentialPolynomialValue at embedded ⊢
     simp only [γ, R, eval_mul, eval_C, mul_assoc, ← Finset.mul_sum]
     rw [← embedded, ← mul_assoc, inv_mul_cancel₀ denominatorImageNe, one_mul]
@@ -259,7 +260,7 @@ theorem existsConjugationStableExpansion {k H : ℕ} {a : Fin k → ℤ} {u : �
   have conjugateExpansion (m : ℕ) :
       (u m : ℂ) = exponentialPolynomialValue γ (fun i => (R (π i)).map (starRingEnd ℂ)) m := by
     have conjugated := congrArg (starRingEnd ℂ) (expansion m)
-    rw [map_intCast, ringHom_map_expPolySum] at conjugated
+    rw [map_intCast, mapExponentialPolynomialValue] at conjugated
     rw [conjugated]
     unfold exponentialPolynomialValue
     refine Fintype.sum_equiv π _ _ fun i => ?_
@@ -284,7 +285,7 @@ theorem existsConjugationStableExpansion {k H : ℕ} {a : Fin k → ℤ} {u : �
     unfold exponentialPolynomialValue at original conjugated ⊢
     simp only [difference, eval_sub, sub_mul, Finset.sum_sub_distrib]
     rw [← original, ← conjugated, sub_self]
-  have differenceZero := exp_poly_initial_vanishing ℂ k n γ difference
+  have differenceZero := initialZerosForceAllCoefficientsZero ℂ k n γ difference
     distinctRoots nonzeroRoot differenceSize initialZeros
   have conjugatePolynomial (i : Fin n) : R (π i) = (R i).map (starRingEnd ℂ) := by
     have zero := differenceZero (π i)
@@ -301,7 +302,7 @@ theorem existsConjugationStableExpansion {k H : ℕ} {a : Fin k → ℤ} {u : �
     rw [map_pow, map_div₀, map_one]
     exact torsion
   have killedInField : (α i / α j) ^ skolemResiduePeriod k = 1 :=
-    root_of_unity_pow_skolemPeriod fieldDegree ⟨M, positiveM, torsionInField⟩
+    rootOfUnityKilledBySkolemPeriod fieldDegree ⟨M, positiveM, torsionInField⟩
   unfold γ
   rw [← map_div₀, ← map_pow, killedInField, map_one]
 

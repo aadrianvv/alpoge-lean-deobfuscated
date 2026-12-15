@@ -2,7 +2,14 @@ name: Skolem Positivity replay
 on:
   push:
     branches: [dot-skolem-positivity]
+    paths:
+      - 'SkolemPositivity/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-skolem-positivity.yml'
   workflow_dispatch:
+concurrency:
+  group: dot-skolem-teaching
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -28,8 +35,7 @@ jobs:
           lake exe cache get Mathlib
           rm -rf -- "$MATHLIB_CACHE_DIR"
           df -h .
-      - name: Build and verify both Skolem Positivity proofs
-        shell: bash
-        run: |
-          set -o pipefail
-          python3 -u scripts/verify_entry.py project-03 SkolemPositivity 2>&1 | tee skolem-positivity.log
+      - name: Check the classification assembly against its original type
+        run: lake build +SkolemPositivity.CheckClassificationAssembly
+      - name: Build and audit the complete teaching statement
+        run: lake build +SkolemPositivity.CheckPublishedStatement

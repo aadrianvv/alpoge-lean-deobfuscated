@@ -1,5 +1,6 @@
-import P.Roth.C.ClassFormDecompositionProof
 import P.Roth.P.PrimitiveRecursiveListRecurrences
+import SkolemPositivity.ClassFormDecomposition
+import SkolemPositivity.ListToBoundedRecurrence
 
 /-!
 # Deciding nonnegativity from finite residue-class windows
@@ -16,9 +17,10 @@ preliminary test. The tests use inclusive endpoints, as in the source.
 
 Adapted from project-03, P.M48845 (Alpöge–Anonymous–Claude). The reversible
 draft is `Edition/P/Roth/D/DecisionFromClassDichotomy.lean`. All three theorems
-retain their source types. We import the class decomposition, the list-to-recurrence
-proof, period and height computability, and the bounded Boolean test with its
-correctness proof. We do not import the source decision theorem.
+retain their source types. The class decomposition and list-to-recurrence proofs
+come from the teaching modules. Period and height computability and the bounded
+Boolean test with its correctness proof still come from the reading library.
+We do not import the source decision theorem.
 -/
 
 namespace SkolemPositivityTeaching
@@ -111,9 +113,9 @@ theorem listRecurrenceSignDichotomy
         (skolemResiduePeriod coefficients.length * q + residue) < 0) ∧
       ∀ start, ∃ q, start ≤ q ∧ forwardListRecurrenceTerm coefficients initial
         (skolemResiduePeriod coefficients.length * q + residue) < 0) := by
-  have recurrence := list_recurrence_and_height_bounds coefficients initial validInput
+  have recurrence := boundedRecurrenceFromValidLists coefficients initial validInput
   obtain ⟨size, bases, polynomials, form, _⟩ :=
-    class_form_decomposition_exists _ _ _ _ recurrence residue residueInRange
+    existsClassFormDecomposition _ _ _ _ recurrence residue residueInRange
   rcases Nat.eq_zero_or_pos size with rfl | nonempty
   · refine Or.inl ?_
     intro q _

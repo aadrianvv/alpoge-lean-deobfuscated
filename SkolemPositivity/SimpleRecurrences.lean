@@ -1,8 +1,9 @@
 import P.Roth.R.RecurrencePositivityResults
 import P.Roth.E.ExponentialPolynomialClassUniqueness
-import P.Roth.E.ExponentialSumCoefficientUniqueness
-import P.Roth.P.PrimitiveRecursiveListRecurrences
 import P.Roth.R.RecurrenceRootAndDeterminantHeights
+import SkolemPositivity.ClassFormUniqueness
+import SkolemPositivity.CoefficientIndependence
+import SkolemPositivity.ListToBoundedRecurrence
 
 /-!
 # Why simple recurrences satisfy the degree-zero promise
@@ -19,6 +20,8 @@ They prove correctness on simple inputs, not a way to compute the roots.
 Source: Levent Alpöge, Anonymous and Claude, project-03, P.M30657.
 This adaptation keeps all six theorem types. It separates the vanishing
 identity from coefficient uniqueness and spells out the change of exponent.
+The source-facing types use `polynomialAtBase`; the proofs use the same
+grouping under its teaching name `coefficientAtBase`.
 The reversible reading is `Edition/P/Roth/S/SimpleRecurrenceNonnegativityDeciders.lean`.
 -/
 
@@ -31,10 +34,11 @@ open ArithmeticCore.Roth2.Positivity2 ArithmeticCore.Roth2.Subspace2 Polynomial
 theorem groupedConstantsHaveNatDegreeZero {size : ℕ} (bases weights : Fin size → ℂ) (b : ℂ) :
     (polynomialAtBase bases (fun j => C (weights j)) b).natDegree = 0 := by
   classical
+  change (coefficientAtBase bases (fun j => C (weights j)) b).natDegree = 0
   have groupAsConstant :
-      polynomialAtBase bases (fun j => C (weights j)) b =
+      coefficientAtBase bases (fun j => C (weights j)) b =
         C (∑ j, if bases j = b then weights j else 0) := by
-    unfold polynomialAtBase
+    unfold coefficientAtBase
     rw [_root_.map_sum]
     refine Finset.sum_congr rfl ?_
     intro j _
@@ -53,6 +57,7 @@ theorem groupedPolynomialEqualsClassTerm {sequence : ℕ → ℤ} {stride residu
     (otherNonzero : ∀ j, otherBases j ≠ 0) (i : Fin size) :
     polynomialAtBase otherBases otherPolynomials (bases i) = polynomials i := by
   classical
+  change coefficientAtBase otherBases otherPolynomials (bases i) = polynomials i
   obtain ⟨distinct, classNonzero, _, classExpansion⟩ := classForm
   -- Compare the two expansions on a common finite set of nonzero bases.
   let support : Finset ℂ := Finset.univ.image bases ∪ Finset.univ.image otherBases
@@ -71,21 +76,21 @@ theorem groupedPolynomialEqualsClassTerm {sequence : ℕ → ℤ} {stride residu
   -- Subtract in the order "other minus class". Both sums give the same term of
   -- the sequence, so their difference vanishes at every natural number.
   let difference (b : ℂ) : ℂ[X] :=
-    polynomialAtBase otherBases otherPolynomials b - polynomialAtBase bases polynomials b
+    coefficientAtBase otherBases otherPolynomials b - coefficientAtBase bases polynomials b
   have vanishes (m : ℕ) : ∑ b ∈ support, (difference b).eval (m : ℂ) * b ^ m = 0 := by
     unfold difference
     simp_rw [Polynomial.eval_sub, sub_mul]
     rw [Finset.sum_sub_distrib,
-      sum_polynomial_at_base_eq_exp_sum otherBases otherPolynomials support containsOther,
-      sum_polynomial_at_base_eq_exp_sum bases polynomials support containsClass,
+      sumOverBases otherBases otherPolynomials support containsOther,
+      sumOverBases bases polynomials support containsClass,
       ← otherExpansion m, ← classExpansion m, sub_self]
   have equalAtBase : difference (bases i) = 0 :=
-    coefficients_zero_of_sum_zero exp_poly_coefficients_unique support excludesZero
+    zeroCoefficientsOfVanishingOnFinset complexExponentialPolynomialsIndependent support excludesZero
       difference vanishes (bases i) (containsClass i)
   calc
-    polynomialAtBase otherBases otherPolynomials (bases i) =
-        polynomialAtBase bases polynomials (bases i) := sub_eq_zero.mp equalAtBase
-    _ = polynomials i := polynomial_at_base_of_injective polynomials distinct i
+    coefficientAtBase otherBases otherPolynomials (bases i) =
+        coefficientAtBase bases polynomials (bases i) := sub_eq_zero.mp equalAtBase
+    _ = polynomials i := coefficientAtOwnBase polynomials distinct i
 
 -- Project 03 · P.M30657 · lines 46–64 · adapted
 /-- Every polynomial in a class form of a simple recurrence is constant.
@@ -132,7 +137,7 @@ theorem simpleInputGivesDegreeZeroPromise :
   obtain ⟨sameLength, separable, constantNonzero⟩ := simple
   have valid : ValidRecurrenceListInput coefficients initial := ⟨sameLength, constantNonzero⟩
   obtain ⟨recurrence, nonzero, coefficientsBounded, initialBounded⟩ :=
-    list_recurrence_and_height_bounds coefficients initial valid
+    boundedRecurrenceFromValidLists coefficients initial valid
   have simpleRecurrence : IsSimpleRecurrence2 coefficients.length
       (recurrenceInputMaxAbs coefficients initial) (fun i => coefficients.get i)
       (forwardListRecurrenceTerm coefficients initial) :=

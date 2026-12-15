@@ -1,4 +1,5 @@
 import P.Roth.M.MultiplicitySixEffectiveNegativity
+import SkolemPositivity.BoundedPhaseSearch
 
 /-!
 # A bounded search for a negative term at dominant count six
@@ -16,8 +17,8 @@ upper bound on `m` that depends only on `N`, the order and the height.
 
 The maximum of the two upper bounds is computable without first deciding which
 branch applies. This is a reduction: the normal-form bounds and the two
-cutoff results are hypotheses, and the proof uses the phase-search theorem
-from `P.M43685`.
+cutoff results are hypotheses. The proof uses `negativeIndexInCriticalPhaseWindow`,
+the teaching translation of the phase search in `P.M43685`.
 
 Source · project-03 · P.M38139 (Alpöge, Anonymous and Claude). This adaptation
 keeps the original interface and reworks the proofs around the two search
@@ -173,9 +174,9 @@ theorem computableNegativeWitnessOfCountSix
         · exact Or.inl ⟨Nat.succ_pos _, by rwa [castSuccessor]⟩
         · exact Or.inr zeroWithLargeSine
       obtain ⟨m, afterStart, beforeEnd, negativePhase⟩ :=
-        exists_negative_critical_index
-          (a := inverseSlope order height + 1) (g := inverseGap order height + 1)
-          (κ := separation order height + 1) rotationUnit targetUnit (Nat.succ_pos _)
+        negativeIndexInCriticalPhaseWindow
+          (inverseSlope := inverseSlope order height + 1) (inverseGap := inverseGap order height + 1)
+          (separation := separation order height + 1) rotationUnit targetUnit (Nat.succ_pos _)
           slopeForSearch slopeUpper sineUpper offsetUpper (Nat.succ_le_succ (Nat.zero_le _))
           torsionGapForSearch targetGapForSearch defectForSearch (phaseStart start order height)
       have withinPhaseUpper : m ≤ phaseUpper (start, order, height) := beforeEnd

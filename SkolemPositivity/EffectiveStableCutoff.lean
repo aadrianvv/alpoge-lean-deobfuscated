@@ -1,11 +1,12 @@
 import P.Roth.E.EffectiveCutoffComputability
 import P.Roth.C.ConjugateTorusParametrization
-import P.Roth.O.OscillatingNegativityWindows
-import P.Roth.E.EffectiveSignThreshold
-import P.Roth.E.EffectiveAlgebraicDataBound
-import P.Roth.E.ExponentialPolynomialClassUniqueness
-import P.Roth.C.ClassFormDecompositionProof
-import P.Roth.E.ExponentialSumCoefficientUniqueness
+import P.Roth.F.FormHeightOfBoundedAlgebraicIntegers
+import SkolemPositivity.OscillatingNegativityWindows
+import SkolemPositivity.EffectiveSignThreshold
+import SkolemPositivity.EffectiveAlgebraicData
+import SkolemPositivity.ClassFormUniqueness
+import SkolemPositivity.ClassFormDecomposition
+import SkolemPositivity.CoefficientIndependence
 
 /-!
 # A uniform nonnegativity cutoff for stable residue classes
@@ -60,7 +61,7 @@ theorem stableCutoffFromBounds
       basesHouse, coefficientsHouse, integralClassForm⟩ := boundedClass residue residueInRange
   have matchingTerm (i : Fin size) : ∃ j, σ (integralBases j) = bases i ∧
       C (σ denominator)⁻¹ * (integralPolynomials j).map σ = polynomials i := by
-    exact expPoly_terms_match_of_eq coefficientUniqueness classForm.1 classForm.2.1
+    exact matchExponentialPolynomialTerm coefficientUniqueness classForm.1 classForm.2.1
       classForm.2.2.1 integralClassForm.1 integralClassForm.2.1
       (fun m => (classForm.2.2.2 m).symm.trans (integralClassForm.2.2.2 m)) i
   choose liftIndex baseMatches polynomialMatches using matchingTerm
@@ -223,12 +224,12 @@ theorem stableCutoffFromBounds
 /-- The two input bounds are computable, so their combined stable cutoff is too. -/
 theorem existsComputableStableCutoff : StableThresholdEffective := by
   have canonicalClasses : ClassFormCanonical :=
-    transfer_class_form_bounds exp_poly_coefficients_unique class_form_decomposition_exists
-  obtain ⟨B, computableDataBound, dataBound⟩ := algebraic_data_bound_effective
+    classFormCanonicalOfUniqueness complexExponentialPolynomialsIndependent existsClassFormDecomposition
+  obtain ⟨B, computableDataBound, dataBound⟩ := effectiveAlgebraicClassDataBound
   obtain ⟨N, computableSignBound, signAgreement⟩ :=
-    sign_threshold_effective canonicalClasses algebraic_data_bound_effective
+    computableSignAgreement canonicalClasses effectiveAlgebraicClassDataBound
   refine ⟨effectiveCutoffBound B N,
     computable_effective_cutoff_bound computableDataBound computableSignBound, ?_⟩
-  exact stableCutoffFromBounds exp_poly_coefficients_unique canonicalClasses dataBound signAgreement
+  exact stableCutoffFromBounds complexExponentialPolynomialsIndependent canonicalClasses dataBound signAgreement
 
 end SkolemPositivityTeaching

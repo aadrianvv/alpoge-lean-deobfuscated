@@ -1,21 +1,22 @@
-import P.Roth.D.DominantTripleNormalForm
 import P.Roth.M.MultiplicitySixEffectiveNegativity
-import P.Roth.E.EffectiveAlgebraicDataBound
-import P.Roth.E.ExponentialPolynomialClassUniqueness
-import P.Roth.C.ClassFormDecompositionProof
-import P.Roth.R.RealDominantRootViaCesaro
-import P.Roth.C.ComplexDominantRootExistence
-import P.Roth.E.ExponentialSumCoefficientUniqueness
-import P.Roth.D.DominantModulusEventualDominance
+import SkolemPositivity.ClassFormDecomposition
+import SkolemPositivity.ClassFormUniqueness
+import SkolemPositivity.CoefficientIndependence
+import SkolemPositivity.ComplexDominantRoot
+import SkolemPositivity.CountSixNegativity
+import SkolemPositivity.CriticalClassNormalForm
+import SkolemPositivity.DominantRemainderEstimate
+import SkolemPositivity.EffectiveAlgebraicData
+import SkolemPositivity.RealDominantRoot
 
 /-!
 # Effective separation when the dominant count is six
 
 Here “six” counts degrees plus one, not six distinct bases: the dominant
 part has one real base and a conjugate pair, all with linear polynomials.
-`critical_class_normal_form` supplies the trigonometric expression and
+`criticalClassNormalForm` supplies the trigonometric expression and
 its qualitative sign alternatives. The work here is quantitative.
-For `M = algebraicDataBound k H + 1`, the bases and the coefficient
+For `M = algebraicClassDataBound k H + 1`, the bases and the coefficient
 numerators and denominator are algebraic integers with all conjugates
 bounded by `M`, in one field of degree at most `k!`.
 
@@ -27,9 +28,10 @@ degree; the offset uses `(5*M)^2`. The bound for `l^m - z` excludes exact
 hits. If the offset is zero, the source's alternative `7*A ≤ |B|` remains.
 
 Source · project-03 · P.M51448, Alpöge–Anonymous–Claude. The two main
-theorems retain their original types. The private estimates combine the
-preliminary lemmas for the needed common-bound cases. The reversible
-draft is `Edition/P/Roth/C/CriticalClassParameterBounds.lean`.
+theorems retain their original types, with the same bound defined as
+`algebraicClassDataBound` in the teaching proof. The private estimates
+combine the preliminary lemmas for the needed common-bound cases. The
+reversible draft is `Edition/P/Roth/C/CriticalClassParameterBounds.lean`.
 -/
 
 noncomputable section
@@ -81,7 +83,7 @@ private theorem nonzeroEmbeddingLower (σ : K →+* ℂ) {d : ℕ}
     (M ^ d)⁻¹ ≤ ‖σ x‖ := by
   have positive : 0 < M := zero_lt_one.trans_le oneLe
   exact (inv_anti₀ (pow_pos positive _) (pow_le_pow_right₀ oneLe degreeLe)).trans
-    (norm_lower_of_houseBound σ oneLe bounded nonzero)
+    (embeddingNormFromHouseBound σ oneLe bounded nonzero)
 
 private theorem quotientLower (σ : K →+* ℂ) {d : ℕ}
     (degreeLe : Module.finrank ℚ K ≤ d) {M : ℝ} (oneLe : 1 ≤ M)
@@ -133,53 +135,54 @@ theorem classFormAlgebraicCoordinates {k H : ℕ} {a : Fin k → ℤ} {u : ℕ �
     (classForm : ResidueClassExponentialForm u (skolemResiduePeriod k) r β Q) :
     ∃ (K : Type) (_ : Field K) (_ : NumberField K) (σ : K →+* ℂ) (D : K),
       Module.finrank ℚ K ≤ k.factorial ∧ D ≠ 0 ∧
-      IsIntegralWithHouseBound ((algebraicDataBound k H : ℝ) + 1) D ∧
-      ∀ i, ∃ t : K, σ t = β i ∧ IsIntegralWithHouseBound ((algebraicDataBound k H : ℝ) + 1) t ∧
-        ∀ n, ∃ y : K, IsIntegralWithHouseBound ((algebraicDataBound k H : ℝ) + 1) y ∧
+      IsIntegralWithHouseBound ((algebraicClassDataBound k H : ℝ) + 1) D ∧
+      ∀ i, ∃ t : K, σ t = β i ∧ IsIntegralWithHouseBound ((algebraicClassDataBound k H : ℝ) + 1) t ∧
+        ∀ n, ∃ y : K, IsIntegralWithHouseBound ((algebraicClassDataBound k H : ℝ) + 1) y ∧
           (Q i).coeff n = σ y / σ D := by
   obtain ⟨K, fieldK, numberFieldK, σ, -, degreeLe, -, allResidues⟩ :=
-    algebraicDataBound_spec k H a u recurrence
+    algebraicClassDataBoundSpecification k H a u recurrence
   obtain ⟨_, bases, integralPolynomials, D, denominatorNe, boundedDenominator, boundedBases,
       boundedCoefficients, referenceForm⟩ := allResidues r residue
-  have relaxBound : (algebraicDataBound k H : ℝ) ≤ (algebraicDataBound k H : ℝ) + 1 :=
+  have relaxBound : (algebraicClassDataBound k H : ℝ) ≤ (algebraicClassDataBound k H : ℝ) + 1 :=
     le_add_of_nonneg_right zero_le_one
   refine ⟨K, fieldK, numberFieldK, σ, D, degreeLe, denominatorNe,
-    houseBound_mono relaxBound boundedDenominator, ?_⟩
+    enlargeHouseBound relaxBound boundedDenominator, ?_⟩
   intro i
   obtain ⟨j, sameBase, samePolynomial⟩ :=
-    exists_matching_class_term exp_poly_coefficients_unique classForm referenceForm i
-  refine ⟨bases j, sameBase, houseBound_mono relaxBound (boundedBases j), ?_⟩
+    existsMatchingClassTerm complexExponentialPolynomialsIndependent classForm referenceForm i
+  refine ⟨bases j, sameBase, enlargeHouseBound relaxBound (boundedBases j), ?_⟩
   intro n
-  refine ⟨(integralPolynomials j).coeff n, houseBound_mono relaxBound (boundedCoefficients j n), ?_⟩
+  refine ⟨(integralPolynomials j).coeff n, enlargeHouseBound relaxBound (boundedCoefficients j n), ?_⟩
   rw [← samePolynomial, coeff_C_mul, coeff_map, inv_mul_eq_div]
 
 -- Project 03 · P.M51448 · lines 121–306 · adapted
 theorem effectiveMultiplicitySixParameters :
-    MultSixNormalFormBounds (fun k H => (algebraicDataBound k H + 1) ^ (k.factorial + 1))
-      (fun k H => 2 * (algebraicDataBound k H + 1) ^ (k.factorial + 1))
-      (fun k H => 2 * (algebraicDataBound k H + 1) ^ (k.factorial + 1))
-      (fun k H => (5 * (algebraicDataBound k H + 1)) ^ (2 * (k.factorial + 1)))
-      (fun k H => (3 * (algebraicDataBound k H + 1)) ^ (k.factorial + 1)) := by
+    MultSixNormalFormBounds (fun k H => (algebraicClassDataBound k H + 1) ^ (k.factorial + 1))
+      (fun k H => 2 * (algebraicClassDataBound k H + 1) ^ (k.factorial + 1))
+      (fun k H => 2 * (algebraicClassDataBound k H + 1) ^ (k.factorial + 1))
+      (fun k H => (5 * (algebraicClassDataBound k H + 1)) ^ (2 * (k.factorial + 1)))
+      (fun k H => (3 * (algebraicClassDataBound k H + 1)) ^ (k.factorial + 1)) := by
   intro k H a u recurrence r residue s β Q classForm countSix notCritical notStable notOscillating
   -- Lines 127–136. First pass from an arbitrary class form to its dominant triple.
-  have canonical := transfer_class_form_bounds exp_poly_coefficients_unique class_form_decomposition_exists
+  have canonical :=
+    classFormCanonicalOfUniqueness complexExponentialPolynomialsIndependent existsClassFormDecomposition
   obtain ⟨-, nondegenerate, paired⟩ := canonical k H a u recurrence r residue s β Q classForm
-  have nonempty : 0 < s := (pos_card_and_radius_of_mult_six classForm.2.1 countSix).1
+  have nonempty : 0 < s := (nonemptyWithPositiveRadiusOfCountSix classForm.2.1 countSix).1
   obtain ⟨i₀, realBase, realDegree⟩ :=
-    real_dominant_root_exists_holds k H a u recurrence r residue s β Q classForm nonempty notOscillating
+    realDominantRootExistsViaCesaro k H a u recurrence r residue s β Q classForm nonempty notOscillating
   obtain ⟨degreePos, j, dominant, otherBase, otherDegree⟩ :=
-    complex_dominant_root_exists_holds canonical k H a u recurrence r residue s β Q classForm
+    complexDominantRootExistsFromCanonicity canonical k H a u recurrence r residue s β Q classForm
       nonempty notStable notOscillating
   obtain ⟨j', -, pairedPolynomial, realPolynomial, leadNe, slopeTwiceNorm, unitRotation,
       rotationNontorsion, normalForm⟩ :=
-    critical_class_normal_form classForm.1 nondegenerate paired realBase realDegree dominant otherBase
+    criticalClassNormalForm classForm.1 nondegenerate paired realBase realDegree dominant otherBase
       otherDegree degreePos countSix notCritical notStable notOscillating
   obtain ⟨K, _, _, σ, D, degreeLe, denominatorNe, denominatorHouse, coordinates⟩ :=
     classFormAlgebraicCoordinates recurrence residue classForm
-  set M : ℝ := (algebraicDataBound k H : ℝ) + 1 with M_def
+  set M : ℝ := (algebraicClassDataBound k H : ℝ) + 1 with M_def
   have oneLeM : 1 ≤ M := by
     rw [M_def]
-    linarith [Nat.cast_nonneg (α := ℝ) (algebraicDataBound k H)]
+    linarith [Nat.cast_nonneg (α := ℝ) (algebraicClassDataBound k H)]
   have Mpos : 0 < M := zero_lt_one.trans_le oneLeM
 
   -- Lines 137–181. p and t lift the bases ρ and βⱼ. At the real index,
@@ -270,8 +273,8 @@ theorem effectiveMultiplicitySixParameters :
     have enlargedDenominator : M ^ q ≤ (3 * M) ^ q :=
       pow_le_pow_left₀ Mpos.le (by linarith) q
     have estimate := quotientLower σ degreeLe (one_le_pow₀ (by linarith : 1 ≤ 3 * M))
-      (houseBound_mono enlargedNumerator (boundedDifference (boundedPower tHouse q) (boundedPower pHouse q)))
-      numeratorNe (houseBound_mono enlargedDenominator (boundedPower pHouse q)) (pow_ne_zero q pNe)
+      (enlargeHouseBound enlargedNumerator (boundedDifference (boundedPower tHouse q) (boundedPower pHouse q)))
+      numeratorNe (enlargeHouseBound enlargedDenominator (boundedPower pHouse q)) (pow_ne_zero q pNe)
     have swapPowers :
         ((3 * M) ^ q) ^ (k.factorial + 1) = ((3 * M) ^ (k.factorial + 1)) ^ q := by
       rw [← pow_mul, ← pow_mul, mul_comm q]
@@ -304,8 +307,8 @@ theorem effectiveMultiplicitySixParameters :
       boundedSum (boundedProduct (boundedPower tHouse m) a₁House)
         (boundedProduct (boundedSum y₁House y₁House) (boundedPower pHouse m))
     have estimate := quotientLower σ degreeLe (one_le_pow₀ (by linarith : 1 ≤ 3 * M))
-      (houseBound_mono enlargedNumerator numeratorHouse) numeratorNe
-      (houseBound_mono enlargedDenominator (boundedProduct (boundedPower pHouse m) a₁House))
+      (enlargeHouseBound enlargedNumerator numeratorHouse) numeratorNe
+      (enlargeHouseBound enlargedDenominator (boundedProduct (boundedPower pHouse m) a₁House))
       (mul_ne_zero (pow_ne_zero m pNe) a₁Ne)
     have swapPowers :
         ((3 * M) ^ (m + 1)) ^ (k.factorial + 1) = ((3 * M) ^ (k.factorial + 1)) ^ (m + 1) := by
@@ -354,8 +357,8 @@ theorem effectiveMultiplicitySixParameters :
         nlinarith
       have enlargedDenominator : M * M ≤ (5 * M) ^ 2 := by nlinarith
       have estimate := quotientLower σ degreeLe (one_le_pow₀ (by linarith : 1 ≤ 5 * M))
-        (houseBound_mono enlargedNumerator numeratorHouse) numeratorNe
-        (houseBound_mono enlargedDenominator (boundedProduct denominatorHouse a₁House))
+        (enlargeHouseBound enlargedNumerator numeratorHouse) numeratorNe
+        (enlargeHouseBound enlargedDenominator (boundedProduct denominatorHouse a₁House))
         (mul_ne_zero denominatorNe a₁Ne)
       rw [← offsetImage, Complex.norm_real, Real.norm_eq_abs, abs_of_neg negative, ← pow_mul] at estimate
       calc
@@ -377,18 +380,18 @@ theorem effectiveMultiplicitySixParameters :
 /-- The parameter bounds are built from the input bound and factorial by
 computable arithmetic. No search for the normal-form witnesses is required here. -/
 theorem computableMultiplicitySixParameters : HasComputableMultSixBounds := by
-  let M (k H : ℕ) := algebraicDataBound k H + 1
+  let M (k H : ℕ) := algebraicClassDataBound k H + 1
   let d (k : ℕ) := k.factorial + 1
   have computableAdd {f g : ℕ × ℕ → ℕ} (hf : Computable f) (hg : Computable g) :
       Computable fun p => f p + g p := Primrec.nat_add.to_comp.comp hf hg
   have computableMul {f g : ℕ × ℕ → ℕ} (hf : Computable f) (hg : Computable g) :
       Computable fun p => f p * g p := Primrec.nat_mul.to_comp.comp hf hg
   have computablePow {f g : ℕ × ℕ → ℕ} (hf : Computable f) (hg : Computable g) :
-      Computable fun p => f p ^ g p := primrec_nat_pow4.to_comp.comp hf hg
+      Computable fun p => f p ^ g p := naturalPowerPrimitiveRecursive.to_comp.comp hf hg
   have Mcomputable : Computable fun p : ℕ × ℕ => M p.1 p.2 :=
-    computableAdd algebraicDataBound_computable (.const 1)
+    computableAdd computableAlgebraicClassDataBound (.const 1)
   have dComputable : Computable fun p : ℕ × ℕ => d p.1 :=
-    computableAdd (primrec_factorial.to_comp.comp Computable.fst) (.const 1)
+    computableAdd (factorialPrimitiveRecursive.to_comp.comp Computable.fst) (.const 1)
   have slopeLowerComputable : Computable fun p : ℕ × ℕ => M p.1 p.2 ^ d p.1 :=
     computablePow Mcomputable dComputable
   have upperComputable : Computable fun p : ℕ × ℕ => 2 * M p.1 p.2 ^ d p.1 :=

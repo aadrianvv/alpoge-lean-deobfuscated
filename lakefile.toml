@@ -52,3 +52,9 @@ name = "ReadingDefaults"
 srcDir = "Edition"
 roots = ["R", "Roots.project_zilber_pink"]
 globs = ["R.+", "Roots.project_zilber_pink.+"]
+
+# Optional teaching translation; the repository's default target is unchanged.
+[[lean_lib]]
+name = "SkolemPositivity"
+roots = ["SkolemPositivity.PublishedStatement", "SkolemPositivity.CheckClassificationAssembly", "SkolemPositivity.CheckPublishedStatement"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }

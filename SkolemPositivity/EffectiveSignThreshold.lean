@@ -1,7 +1,9 @@
 import P.Roth.D.DominantPartRepresentationInvariance
-import P.Roth.D.DominantModulusEventualDominance
 import P.Roth.S.SubspaceArithmeticCorollaries
 import P.Roth.S.SimpleRecurrenceStepData
+import SkolemPositivity.ClassFormUniqueness
+import SkolemPositivity.CoefficientIndependence
+import SkolemPositivity.DominantRemainderEstimate
 
 /-!
 # When does the dominant part determine the sign?
@@ -11,7 +13,7 @@ representation over a number field, write its value as `c * (T + R)`, where
 `c` is the inverse of the embedded common denominator. The numerator `T`
 uses the bases of maximal modulus, and `R` uses all remaining bases.
 
-The arithmetic estimate `dominant_sum_beats_rest` gives `‖R‖ < ‖T‖` beyond
+The arithmetic estimate `dominantNumeratorOutweighsRemainder` gives `‖R‖ < ‖T‖` beyond
 a cutoff on **m**. This alone does not compare the real parts: we need
 conjugation symmetry to show that **c * T** is real. Neither `c` nor `T`
 is assumed real separately. The conclusion is strict agreement of signs,
@@ -82,8 +84,8 @@ theorem signAgreementFromBounds
   rw [dominantPart_repr_invariant givenForm boundedForm]
   have embeddedDenominatorNonzero : σ denominator ≠ 0 :=
     (map_ne_zero σ).mpr denominatorNonzero
-  obtain ⟨matchingIndex, _⟩ :=
-    exists_matching_class_term exp_poly_coefficients_unique givenForm boundedForm ⟨0, nonempty⟩
+  obtain ⟨matchingIndex, _⟩ := existsMatchingClassTerm
+    complexExponentialPolynomialsIndependent givenForm boundedForm ⟨0, nonempty⟩
 
   -- Lines 23–35. Each term costs degree + 1 in the multiplicity bound. Neither
   -- embedding nor multiplication by a nonzero constant changes this cost.
@@ -148,7 +150,7 @@ theorem signAgreementFromBounds
   let remainder : ℂ := ∑ i ∈ Finset.univ.filter
       (fun i => ¬ ‖σ (base i)‖ = dominantModulus2 (fun j => σ (base j))), numeratorTerm i
   have smallerRemainder : ‖remainder‖ < ‖dominant‖ :=
-    dominant_sum_beats_rest sumEstimate discriminantEstimate σ conjugateLift liftSpec
+    dominantNumeratorOutweighsRemainder sumEstimate discriminantEstimate σ conjugateLift liftSpec
       base poly countBound fieldDegreeBound nondegenerate nonzeroPolynomials degreeBound
       baseBound coefficientBound modulusAttained modulusBound m pastCutoff
 

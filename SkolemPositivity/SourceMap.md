@@ -13,11 +13,13 @@ by a successful comparison and axiom replay.
 | Group equal powers of roots to construct each residue-class form | P.M35734 | [ClassFormDecomposition](ClassFormDecomposition.lean) |
 | Compare forms on the union of their bases and transfer the count to an arbitrary form | P.M15990 | [ClassFormUniqueness](ClassFormUniqueness.lean) |
 | Use Cesàro means to isolate a positive real dominant base | P.M12567 | [RealDominantRoot](RealDominantRoot.lean) |
+| Find a second maximal-degree dominant base in the nonstable, nonoscillating case | P.M96673 | [ComplexDominantRoot](ComplexDominantRoot.lean) |
 | Pair nonreal conjugate dominant bases; count degrees with multiplicity | P.M56468 | [DominantMultiplicityParity](DominantMultiplicityParity.lean) |
 | Show the dominant numerator outweighs the remainder | P.M05402 | [DominantRemainderEstimate](DominantRemainderEstimate.lean) |
 | Transfer this dominance to the sign of the recurrence | P.M05302 | [EffectiveSignThreshold](EffectiveSignThreshold.lean) |
 | Find a bounded negative window for an oscillating class | P.M53760 | [OscillatingNegativityWindows](OscillatingNegativityWindows.lean) |
 | Obtain an effective nonnegativity cutoff for stable classes | P.M74638 | [EffectiveStableCutoff](EffectiveStableCutoff.lean) |
+| Derive the critical normal form and its trigonometric sign alternatives | P.M70155 | [CriticalClassNormalForm](CriticalClassNormalForm.lean) |
 | Bound the algebraic parameters in the multiplicity-six case | P.M51448 | [CriticalClassParameterBounds](CriticalClassParameterBounds.lean) |
 | Find a bounded phase approximation in the noncritical case | P.M43685 | [BoundedPhaseSearch](BoundedPhaseSearch.lean) |
 | Transfer the negative witness to an index beyond the sign cutoff | P.M38139 | [CountSixNegativity](CountSixNegativity.lean) |

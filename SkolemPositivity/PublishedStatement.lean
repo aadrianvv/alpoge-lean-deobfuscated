@@ -14,13 +14,13 @@ import SkolemPositivity.DecisionsFromClassWindows
 import SkolemPositivity.ClassificationAssembly
 import SkolemPositivity.SimpleRecurrences
 import SkolemPositivity.ListToBoundedRecurrence
-import P.Roth.C.ComplexDominantRootExistence
+import SkolemPositivity.ComplexDominantRoot
 
 /-!
 # The ten conclusions of Skolem Positivity
 
 This adaptation follows project 03, P.M19548 lines 11–18, P.M40932 lines 11–31
-and Statements.SkolemPositivityProved lines 43–54. The last three conclusions
+and Statements.SkolemPositivityProved lines 55–65. The last three conclusions
 apply the dominant-degree-zero procedures to simple recurrence inputs. The
 retained proof-library calls are named where they enter.
 -/
@@ -40,7 +40,7 @@ theorem classificationFromTranslatedProofs :
   have classForms : ClassFormDecompositionExists := existsClassFormDecomposition
   have canonicalClasses : ClassFormCanonical :=
     classFormCanonicalOfUniqueness coefficientsIndependent classForms
-  -- P.M59894 supplies the bounded number-field representation and its effective bound.
+  -- P.M59894 constructs the bounded number-field representation and its effective bound.
   have boundedNumberFieldData : AlgebraicDataBoundEffective := effectiveAlgebraicClassDataBound
   have signAgreement : ComputableSignAgreementThreshold :=
     computableSignAgreement canonicalClasses boundedNumberFieldData
@@ -50,9 +50,9 @@ theorem classificationFromTranslatedProofs :
   have criticalNegativity : CriticalNegativeEffective :=
     computableNegativeWitnessOfCountSix signAgreement negativeLeadingWindow
       computableMultiplicitySixParameters
-  -- P.M96673 supplies the nonreal partner in a class that is neither stable nor oscillating.
+  -- P.M96673 finds a second top-degree base distinct from the positive real one.
   have complexDominantRoot : ComplexDominantRootExists :=
-    complex_dominant_root_exists_holds canonicalClasses
+    complexDominantRootExistsFromCanonicity canonicalClasses
   exact assemblePositivityClassification coefficientsIndependent classForms
     classFormCanonicalOfUniqueness realDominantRootExistsViaCesaro complexDominantRoot
     lowMultiplicityDichotomyFromCanonical signAgreement existsComputableStableCutoff

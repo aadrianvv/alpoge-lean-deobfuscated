@@ -6,6 +6,19 @@ are unchanged. The adaptation separates the mathematical steps and gives the
 assumptions, intermediate facts and dependent witnesses descriptive names.
 It does not prove a new positivity theorem.
 
+The [source map](SourceMap.md) follows the argument all the way to
+[the unchanged published proposition](PublishedStatement.lean), and
+[the input notes](RecurrenceInputNotes.md) explain the recurrence conventions.
+The full teaching target is under development; compiling one passage does
+not certify the end-to-end entry.
+
+The optional Lake target leaves the default repository build untouched.
+To check the teaching entry and its final axiom set, run:
+
+```sh
+lake build +SkolemPositivity.CheckPublishedStatement
+```
+
 ## First passage: from class estimates to decisions
 
 [ClassificationAssembly.lean](ClassificationAssembly.lean) translates all three
