@@ -8,7 +8,7 @@ on:
       - '.github/workflows/dot-skolem-positivity.yml'
   workflow_dispatch:
 concurrency:
-  group: dot-skolem-teaching-core
+  group: dot-skolem-teaching-refactored
   cancel-in-progress: true
 permissions:
   contents: read
