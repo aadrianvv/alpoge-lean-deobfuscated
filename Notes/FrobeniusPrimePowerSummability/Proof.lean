@@ -151,13 +151,14 @@ private theorem normTermLeProductMajorant (target : Gal(M/ℚ)) {s : ℂ} (hs : 
     (p j : ℕ) :
     ‖frobeniusPowerTerm (ZeroEstimates.frobeniusShare M) target s (p, j)‖ ≤
       productMajorant (Fintype.card Gal(M/ℚ)) s.re (p, j) := by
-  rw [frobeniusPowerTerm]
+  -- Open the data definition by definitional equality, without its generated equation theorem.
+  change ‖(if p.Prime ∧ 1 ≤ j then
+      ((Real.log p * powerFibreWeight target p j : ℝ) : ℂ) *
+        (p : ℂ) ^ (-((j : ℂ) * s)) else 0)‖ ≤ _
   split_ifs with support
   · have logNonnegative : 0 ≤ Real.log p := Real.log_natCast_nonneg p
     have fibreBounds := powerFibreWeightBounds target p j
     have primePowBound := primePowerDecay support.1.two_le hs.le support.2
-    change ‖((Real.log p * powerFibreWeight target p j : ℝ) : ℂ) *
-        (p : ℂ) ^ (-((j : ℂ) * s))‖ ≤ _
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (mul_nonneg logNonnegative fibreBounds.1),
       Complex.norm_natCast_cpow_of_pos support.1.pos,
       show (-((j : ℂ) * s)).re = -((j : ℝ) * s.re) by simp]
