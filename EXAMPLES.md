@@ -36,7 +36,7 @@ Use the name in the first column in place of `Doubling`.
 | `ProgressionBounds` | [Which half-open window contains enough points?](ProgressionBounds/README.md) |
 | `FourTermEquation` | [Why does splitting one summand preserve nondegeneracy?](FourTermEquation/README.md) |
 | `AdicRootLifting` | [Why does one Newton step square the error ideal?](AdicRootLifting/README.md) |
-| `KloostermanMoments` | [How many pairs have the same sum and the same reciprocal sum?](KloostermanMoments/README.md) |
+| `KloostermanMoments` | [Reciprocal-sum count](KloostermanMoments/README.md), [total fourth moment](KloostermanMoments/FourthMoment.md), and [pointwise bound by a unit orbit](KloostermanMoments/UnitOrbit.md) |
 | `ErdosSzemeredi` | [Why do conditional copies preserve the marginals, and how does prediction loss bound entropy?](ErdosSzemeredi/README.md) |
 | `PrimeIntervals` | [How does the Chebyshev estimate control the prime logarithms between x and 4x?](PrimeIntervals/README.md) |
 | `EulerDerivative` | [Where do the three terms in the logarithmic derivative come from?](EulerDerivative/README.md) |
