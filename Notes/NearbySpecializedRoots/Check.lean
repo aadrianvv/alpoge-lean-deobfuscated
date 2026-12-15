@@ -1,6 +1,6 @@
 import P.Hyperbolicity.M.MonicRootLocationBounds
 import P.Hyperbolicity.N.NonzeroPolynomialNearPoint
-import all Notes.NearbySpecializedRoots.Proof
+import Notes.NearbySpecializedRoots.Proof
 import Lean
 
 open Lean in
