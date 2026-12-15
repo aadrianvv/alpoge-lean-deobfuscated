@@ -1,7 +1,11 @@
 -- Project 04 · P.M78138 · lines 42–54 · adapted
-import ReciprocalSumQuadruples
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+module
+
+public import ReciprocalSumQuadruples
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Kloosterman fourth moment by pair correlations
