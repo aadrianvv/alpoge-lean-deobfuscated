@@ -218,8 +218,8 @@ theorem negativeIndexInCriticalPhaseWindow
       by_contra tooEarly
       have qAtLeastFour : (4 : ℝ) ≤ q := by exact_mod_cast (show 4 ≤ q by omega)
       have angleBelowPi : |θ| < π := smallAngle.trans_le (by
-        rw [div_le_iff₀ qPositiveReal]
-        nlinarith)
+        rw [div_le_iff₀ qPositiveReal, mul_comm (4 : ℝ) π]
+        exact mul_le_mul_of_nonneg_left qAtLeastFour Real.pi_pos.le)
       have angleNonzero : θ ≠ 0 := by
         intro angleZero
         rw [angleZero] at signedAngle

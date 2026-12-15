@@ -40,8 +40,8 @@ theorem coefficientAtOwnBase {size : ℕ} {bases : Fin size → ℂ}
   have differentBases (i : Fin size) (different : i ≠ j) : bases i ≠ bases j :=
     fun equalBases => different (distinct equalBases)
   unfold coefficientAtBase
-  rw [Finset.sum_eq_single j (fun i _ different => if_neg (differentBases i different))
-    (fun missing => (missing (Finset.mem_univ j)).elim), if_pos rfl]
+  rw [Finset.sum_eq_single j (fun i _ different => ite_eq_right (differentBases i different))
+    (fun missing => (missing (Finset.mem_univ j)).elim), ite_eq_left rfl]
 
 -- Project 03 · P.M15990 · lines 19–21 · adapted
 theorem coefficientAtMissingBase {size : ℕ} {bases : Fin size → ℂ}
@@ -50,7 +50,7 @@ theorem coefficientAtMissingBase {size : ℕ} {bases : Fin size → ℂ}
   unfold coefficientAtBase
   refine Finset.sum_eq_zero ?_
   intro i _
-  exact if_neg (fun sameBase => missing ⟨i, sameBase⟩)
+  exact ite_eq_right (fun sameBase => missing ⟨i, sameBase⟩)
 
 -- Project 03 · P.M15990 · lines 23–32 · adapted
 theorem sumOverBases {size : ℕ} (bases : Fin size → ℂ) (polynomials : Fin size → ℂ[X])
@@ -66,7 +66,7 @@ theorem sumOverBases {size : ℕ} (bases : Fin size → ℂ) (polynomials : Fin 
   intro i _
   -- Exactly b = bases i contributes, even if several indices have this base.
   simp_rw [apply_ite (Polynomial.eval (m : ℂ)), Polynomial.eval_zero, ite_mul, zero_mul]
-  rw [Finset.sum_ite_eq, if_pos (included i)]
+  rw [Finset.sum_ite_eq, ite_eq_left (included i)]
 
 -- Project 03 · P.M15990 · lines 34–47 · adapted
 theorem zeroCoefficientsOfVanishingOnFinset (independence : ExpPolyVanishingUnique)

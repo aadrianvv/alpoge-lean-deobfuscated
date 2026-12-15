@@ -36,6 +36,6 @@ jobs:
           rm -rf -- "$MATHLIB_CACHE_DIR"
           df -h .
       - name: Check the classification assembly against its original type
-        run: lake build +SkolemPositivity.CheckClassificationAssembly
+        run: python3 SkolemPositivity/replay.py --assembly
       - name: Build and audit the complete teaching statement
-        run: lake build +SkolemPositivity.CheckPublishedStatement
+        run: python3 SkolemPositivity/replay.py

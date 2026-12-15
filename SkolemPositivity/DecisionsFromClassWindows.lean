@@ -1,4 +1,5 @@
 import P.Roth.P.PrimitiveRecursiveListRecurrences
+import P.Roth.S.SkolemPeriodAndBoundComputability
 import SkolemPositivity.ClassFormDecomposition
 import SkolemPositivity.ListToBoundedRecurrence
 
@@ -132,6 +133,7 @@ theorem listRecurrenceSignDichotomy
       form nonempty classPromise
 
 -- Project 03 · P.M48845 · lines 62–147 · adapted
+set_option maxHeartbeats 400000 in
 /-- Build both decision procedures. We factor the shared division-with-remainder
 argument into `certifyTail`: either a successful window test or eventual
 nonnegativity suffices to certify every term from `L * K` onward. -/

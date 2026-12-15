@@ -12,11 +12,13 @@ The [source map](SourceMap.md) follows the argument all the way to
 The full teaching target is under development; compiling one passage does
 not certify the end-to-end entry.
 
-The optional Lake target leaves the default repository build untouched.
-To check the teaching entry and its final axiom set, run:
+The replay uses the ordinary reading-library targets without changing
+Lake configuration, the default build, or the upstream build records.
+With the pinned Lean and Mathlib installed, check the teaching entry and
+its final axiom set from the repository root:
 
 ```sh
-lake build +SkolemPositivity.CheckPublishedStatement
+python3 SkolemPositivity/replay.py
 ```
 
 ## First passage: from class estimates to decisions
@@ -44,14 +46,8 @@ all three complete declaration types with the reversible reading version and
 rejects additional axioms. This is a draft and is not counted as checked in
 the repository's progress tables.
 
-From the repository root, with the pinned toolchain and Mathlib installed:
+To check only the first passage:
 
 ```sh
-lake build +P.Roth.P.PositivityClassificationAssembly
-mkdir -p .lake/build/lib/lean/SkolemPositivity
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 \
-  -o .lake/build/lib/lean/SkolemPositivity/ClassificationAssembly.olean \
-  SkolemPositivity/ClassificationAssembly.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 \
-  SkolemPositivity/CheckClassificationAssembly.lean
+python3 SkolemPositivity/replay.py --assembly
 ```

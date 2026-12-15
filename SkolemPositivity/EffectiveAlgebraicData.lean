@@ -3,6 +3,7 @@ import P.Roth.R.RecurrenceSequenceIterationFacts
 import P.Roth.S.ShiftOperatorRecurrenceSolutions
 import P.Roth.E.ExponentialPolynomialInterpolationBounds
 import P.Roth.E.ExponentialPolynomialInitialVanishing
+import SkolemPositivity.CoefficientIndependence
 import P.Roth.R.RecurrenceRootIntegralityBound
 import P.Roth.E.ExponentialPolynomialProgressionBounds
 import P.Roth.S.SkolemPeriodAndBoundComputability
@@ -203,7 +204,7 @@ theorem existsNumberFieldExpansion {k H : ℕ} {a : Fin k → ℤ} {u : ℕ → 
   -- Lines 133–138. Interpolation matches the first k terms of D * u.
   -- If an interpolating polynomial is zero, use μ i > 0 to bound its natDegree.
   obtain ⟨D, P, denominatorNe, boundedDenominator, degreeBound, boundedPolynomials, matchesInitial⟩ :=
-    interpolation_bound_of_uniqueness exp_poly_initial_vanishing M k H _ α μ (fun i : Fin k => u i)
+    interpolation_bound_of_uniqueness initialZerosForceAllCoefficientsZero M k H _ α μ (fun i : Fin k => u i)
       distinct nonzeroRoot boundedRoots totalMultiplicity (fun i => boundedInitialValues i i.2)
   have natDegreeBound (i : Fin roots.card) : (P i).natDegree < μ i := by
     by_cases zero : P i = 0
