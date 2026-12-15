@@ -7,7 +7,6 @@ lift is the unique integer in `[0,a*b)` with the two prescribed
 remainders. The two filtered small boxes are therefore in bijection
 with the filtered large box; their counts multiply.
 
-Original mathematics: Levent Alpöge, Anonymous and Claude, project 05.
 
 | Archive | Reversible Edition | Adapted theorem |
 |---|---|---|
@@ -64,3 +63,5 @@ not the pinned Edition comparison or the module-level isolation audit.
 [archive]: https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-05/src/P/M19267.lean#L33-L61
 [reading]: https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/840127d24e7ca25c41272eaad29f31d4260c0ccc/Edition/P/Consequences/C/ChineseRemainderPowerFreeCubeCounts.lean#L38-L66
 [use]: https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-05/src/P/M19267.lean#L101
+
+The [pinned Lean 4.34.1 replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49507441845) passed exact comparisons, standard axioms only, and the proof dependency audit.

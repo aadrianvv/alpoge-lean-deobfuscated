@@ -16,7 +16,7 @@ using the canonical natural-number CRT representative below `a*b`.
 The filters on the two smaller boxes therefore become one product
 filter on the larger box.
 
-Source: Levent Alpöge, Anonymous and Claude, project-05, P.M19267,
+Source: published archive, project-05, P.M19267,
 lines 33–61 (`w288985`). The reversible reading is
 `Edition/P/Consequences/C/ChineseRemainderPowerFreeCubeCounts.lean`,
 lines 38–66 (`card_residue_cube_coprime_product`).
