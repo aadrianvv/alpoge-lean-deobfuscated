@@ -18,7 +18,7 @@ preliminary test. The tests use inclusive endpoints, as in the source.
 
 Adapted from project-03, P.M48845 (Alpöge–Anonymous–Claude). The reversible
 draft is `Edition/P/Roth/D/DecisionFromClassDichotomy.lean`. The three source
-theorems retain their types. A private lemma factors the index arithmetic
+theorems retain their types. Private lemmas factor the index arithmetic
 shared by the two decisions. The class decomposition and list-to-recurrence
 proofs come from the teaching modules. The period computation (P.M99389), height
 computation and bounded Boolean check (P.M34347) still come from the reading
@@ -133,16 +133,20 @@ theorem listRecurrenceSignDichotomy
     exact dichotomy _ _ _ _ recurrence residue residueInRange size bases polynomials
       form nonempty classPromise
 
--- Project 03 · P.M48845 · lines 92–114 and 119–147 · adapted
+-- Project 03 · P.M48845 · lines 92–114 · adapted
+-- Project 03 · P.M48845 · lines 119–147 · adapted
+private def SignCasesByResidue (sequence : ℕ → ℤ) (period lower upper : ℕ) : Prop :=
+  ∀ r, r < period →
+    (∀ q, lower ≤ q → 0 ≤ sequence (period * q + r)) ∨
+    ((∃ q, lower ≤ q ∧ q ≤ upper ∧ sequence (period * q + r) < 0) ∧
+      ∀ start, ∃ q, start ≤ q ∧ sequence (period * q + r) < 0)
+
 /-- The window and the eventual property each certify every term from
 `period * lower` onward. All the arithmetic here is on abstract indices;
 no estimate or computability argument is needed for this step. -/
 private theorem certifyNonnegativeTail {sequence : ℕ → ℤ} {period lower upper : ℕ}
     (periodPositive : 0 < period)
-    (casesByResidue : ∀ r, r < period →
-      (∀ q, lower ≤ q → 0 ≤ sequence (period * q + r)) ∨
-      ((∃ q, lower ≤ q ∧ q ≤ upper ∧ sequence (period * q + r) < 0) ∧
-        ∀ start, ∃ q, start ≤ q ∧ sequence (period * q + r) < 0))
+    (casesByResidue : SignCasesByResidue sequence period lower upper)
     (evidence :
       (∀ m, period * lower ≤ m → m ≤ period * (upper + 1) → 0 ≤ sequence m) ∨
       (∀ᶠ m in Filter.atTop, 0 ≤ sequence m)) :
@@ -177,6 +181,36 @@ private theorem certifyNonnegativeTail {sequence : ℕ → ℤ} {period lower up
         (beyondThreshold.trans (Nat.le_mul_of_pos_left q periodPositive)).trans
           (Nat.le_add_right _ _)
       exact (not_lt_of_ge (nonnegativeFrom _ late)) negative
+
+-- Project 03 · P.M48845 · lines 87–147 · adapted
+/-- The two index-range characterizations, independent of how the bounds are computed. -/
+private theorem windowCriteria {sequence : ℕ → ℤ} {period lower upper : ℕ}
+    (periodPositive : 0 < period)
+    (casesByResidue : SignCasesByResidue sequence period lower upper) :
+    ((∀ m, 0 ≤ m → m ≤ period * max lower (upper + 1) → 0 ≤ sequence m) ↔
+      ∀ m, 0 ≤ sequence m) ∧
+    ((∀ m, period * lower ≤ m → m ≤ period * (upper + 1) → 0 ≤ sequence m) ↔
+      ∀ᶠ m in Filter.atTop, 0 ≤ sequence m) := by
+  have certifyTail := certifyNonnegativeTail periodPositive casesByResidue
+  constructor
+  · -- The global window covers both the prefix and every possible bounded witness.
+    refine ⟨?_, fun nonnegative m _ _ => nonnegative m⟩
+    intro passed m
+    rcases lt_or_ge m (period * lower) with beforeStart | afterStart
+    · have coversPrefix : period * lower ≤ period * max lower (upper + 1) :=
+        Nat.mul_le_mul_left period (le_max_left lower (upper + 1))
+      exact passed m (Nat.zero_le _) (beforeStart.le.trans coversPrefix)
+    · have coversWindow : period * (upper + 1) ≤ period * max lower (upper + 1) :=
+        Nat.mul_le_mul_left period (le_max_right lower (upper + 1))
+      have window : ∀ n, period * lower ≤ n → n ≤ period * (upper + 1) → 0 ≤ sequence n :=
+        fun n _ beforeEnd => passed n (Nat.zero_le _) (beforeEnd.trans coversWindow)
+      exact certifyTail (Or.inl window) m afterStart
+  · -- The ultimate test needs only the witness window, not the prefix.
+    constructor
+    · intro passed
+      exact Filter.eventually_atTop.2 ⟨period * lower, certifyTail (Or.inl passed)⟩
+    · intro eventuallyNonnegative m afterStart _
+      exact certifyTail (Or.inr eventuallyNonnegative) m afterStart
 
 -- Project 03 · P.M48845 · lines 62–147 · adapted
 set_option maxHeartbeats 1000000 in
@@ -230,45 +264,35 @@ theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by
   have ultimateTestComputable : Computable ultimateTest :=
     checkWithBoundsComputable tailStart tailEnd tailStartComputable tailEndComputable
 
-  have certifyTail (coefficients initial : List ℤ)
+  have criteria (coefficients initial : List ℤ)
       (validInput : ValidRecurrenceListInput coefficients initial)
       (promised : AllNonemptyClassesSatisfy promise coefficients.length
         (forwardListRecurrenceTerm coefficients initial)) :=
-    certifyNonnegativeTail
+    windowCriteria
       (sequence := forwardListRecurrenceTerm coefficients initial)
       (period := periodOf (coefficients, initial))
       (lower := firstOf (coefficients, initial)) (upper := lastOf (coefficients, initial))
       (Nat.factorial_pos _) (fun _ inRange =>
         listRecurrenceSignDichotomy dichotomy validInput promised inRange)
-
-  constructor
-  · -- Lines 87–114: the global test includes both the prefix and the window.
-    refine ⟨globalTest, globalTestComputable, ?_⟩
-    intro coefficients initial validInput promised
+  have globalTestCorrect (coefficients initial : List ℤ)
+      (validInput : ValidRecurrenceListInput coefficients initial)
+      (promised : AllNonemptyClassesSatisfy promise coefficients.length
+        (forwardListRecurrenceTerm coefficients initial)) :
+      globalTest (coefficients, initial) = true ↔
+        ∀ m, 0 ≤ forwardListRecurrenceTerm coefficients initial m := by
     dsimp only [globalTest]
     rw [check_nonnegative_interval_iff]
-    refine ⟨?_, fun nonnegative m _ _ => nonnegative m⟩
-    intro passed m
-    rcases lt_or_ge m (tailStart (coefficients, initial)) with beforeStart | afterStart
-    · have coversPrefix : tailStart (coefficients, initial) ≤ globalEnd (coefficients, initial) :=
-        Nat.mul_le_mul_left _ (le_max_left _ _)
-      exact passed m (Nat.zero_le _) (beforeStart.le.trans coversPrefix)
-    · have coversWindow : tailEnd (coefficients, initial) ≤ globalEnd (coefficients, initial) :=
-        Nat.mul_le_mul_left _ (le_max_right _ _)
-      refine certifyTail coefficients initial validInput promised (Or.inl ?_) m afterStart
-      intro index _ beforeEnd
-      exact passed index (Nat.zero_le _) (beforeEnd.trans coversWindow)
-  · -- Lines 115–147: the window alone decides ultimate nonnegativity.
-    refine ⟨ultimateTest, ultimateTestComputable, ?_⟩
-    intro coefficients initial validInput promised
+    exact (criteria coefficients initial validInput promised).1
+  have ultimateTestCorrect (coefficients initial : List ℤ)
+      (validInput : ValidRecurrenceListInput coefficients initial)
+      (promised : AllNonemptyClassesSatisfy promise coefficients.length
+        (forwardListRecurrenceTerm coefficients initial)) :
+      ultimateTest (coefficients, initial) = true ↔
+        ∀ᶠ m in Filter.atTop, 0 ≤ forwardListRecurrenceTerm coefficients initial m := by
     dsimp only [ultimateTest]
     rw [check_nonnegative_interval_iff]
-    constructor
-    · intro passed
-      exact Filter.eventually_atTop.2 ⟨tailStart (coefficients, initial),
-        certifyTail coefficients initial validInput promised (Or.inl passed)⟩
-    · intro eventuallyNonnegative m afterStart _
-      exact certifyTail coefficients initial validInput promised (Or.inr eventuallyNonnegative)
-        m afterStart
+    exact (criteria coefficients initial validInput promised).2
+  exact ⟨⟨globalTest, globalTestComputable, globalTestCorrect⟩,
+    ⟨ultimateTest, ultimateTestComputable, ultimateTestCorrect⟩⟩
 
 end SkolemPositivityTeaching

@@ -238,9 +238,9 @@ theorem effectiveMultiplicitySixParameters :
       _ ≤ (M ^ (k.factorial + 1))⁻¹ := by
         simpa only [pow_one] using reciprocalSlack (pow_pos Mpos (k.factorial + 1)) 1
       _ ≤ ‖(Q j).coeff 1‖ := leadLower
-      _ ≤ A := by rw [A_def, slopeTwiceNorm]; linarith [norm_nonneg ((Q j).coeff 1)]
+      _ ≤ A := by rw [slopeTwiceNorm]; linarith [norm_nonneg ((Q j).coeff 1)]
   have slopeUpper : A ≤ 2 * M ^ (k.factorial + 1) := by
-    rw [A_def, slopeTwiceNorm]
+    rw [slopeTwiceNorm]
     exact mul_le_mul_of_nonneg_left leadUpper two_pos.le
   have phaseAdjustedConstantBound : ‖c‖ ≤ M ^ (k.factorial + 1) := by
     rw [c_def, norm_mul, unitPhase, mul_one, x₀Image]
