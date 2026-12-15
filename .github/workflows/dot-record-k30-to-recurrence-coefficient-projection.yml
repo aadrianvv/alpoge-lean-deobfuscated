@@ -1,4 +1,4 @@
-name: Compare five exact K30-to-recurrence coefficient statements
+name: Compare both exact recurrence tower frontiers
 on:
   push:
     branches: [dot-record-k30-to-recurrence-coefficient-projection]
@@ -37,3 +37,5 @@ jobs:
           df -h .
       - name: Compare authenticated original numeric types without a full Edition build
         run: lake env python3 Notes/RecurrenceCoefficientTowerTail/ReplayLegacy.py --legacy-only
+      - name: Compare the exact earlier two-budget frontier and its composition
+        run: lake env python3 Notes/RecurrenceCoefficientTowerTail/ReplayFrontier.py
