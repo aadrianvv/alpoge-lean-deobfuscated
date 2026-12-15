@@ -59,3 +59,5 @@ standard axioms on both sides, and rejects any teaching dependency on the
 Edition source. Local Lean 4.35.0 / Mathlib `56a0058` also checked the type
 against the original archived theorem. No archive or downstream checkout is
 needed for the pinned replay.
+
+The [pinned Lean 4.34.1 replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49507602603) passed exact comparisons, standard axioms only, and the proof dependency audit.
