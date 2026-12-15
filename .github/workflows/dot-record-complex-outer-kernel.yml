@@ -35,7 +35,7 @@ jobs:
           lake exe cache get Mathlib
           rm -rf -- "$MATHLIB_CACHE_DIR"
           df -h .
-        - name: Compare both exact original theorem types
+      - name: Compare both exact original theorem types
         run: |
           python3 scripts/check_examples.py Notes/ComplexOuterKernelIntegrability --plan
           lake env python3 scripts/check_examples.py Notes/ComplexOuterKernelIntegrability --record
