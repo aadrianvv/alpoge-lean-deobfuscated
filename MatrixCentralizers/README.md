@@ -58,3 +58,5 @@ axioms on both sides, and audits the proof and its four private helpers
 for Edition dependencies. Local Lean 4.35.0 / Mathlib `56a0058` also
 matched the type against the exact original theorem. The pinned replay
 does not need the tarball or any downstream module.
+
+The [pinned Lean 4.34.1 replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49509676362) passed exact comparisons, standard axioms only, and the proof dependency audit.
