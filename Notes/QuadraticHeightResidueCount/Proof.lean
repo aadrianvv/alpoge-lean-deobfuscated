@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.EuclideanDomain.Int
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Basic.Real.Basic
@@ -8,6 +9,8 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
@@ -36,6 +39,10 @@ theorem finiteResiduesModuloTorsion (M : Type) [AddCommGroup M] [Module.Finite �
     ∃ r' ≤ r, ∃ colour : M → Fin r' → ZMod n,
       ∀ a b, colour a = colour b → ∃ c, IsOfFinAddOrder (a - b - (n : ℤ) • c) := by
   let torsion := Submodule.torsion ℤ M
+  -- The quotient is finite by surjectivity and has no torsion by construction.
+  let _ : Module.Finite ℤ (M ⧸ torsion) := Module.Finite.of_surjective torsion.mkQ torsion.mkQ_surjective
+  let _ : Module.IsTorsionFree ℤ (M ⧸ torsion) := Submodule.QuotientTorsion.instIsTorsionFree
+  let _ : Module.Free ℤ (M ⧸ torsion) := Module.free_of_finite_type_torsion_free'
   let coordinates := (finBasis ℤ (M ⧸ torsion)).equivFun
   have dimensionBound : finrank ℤ (M ⧸ torsion) ≤ r :=
     finrank_le_of_rank_le ((rank_quotient_le torsion).trans rankBound)
