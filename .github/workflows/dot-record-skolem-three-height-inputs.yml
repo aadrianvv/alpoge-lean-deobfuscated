@@ -1,14 +1,14 @@
-name: Replay two height premises and the four-input Skolem bound
+name: Replay three height premises and the three-input Skolem bound
 on:
   push:
-    branches: [dot-record-skolem-height-premises]
+    branches: [dot-record-skolem-three-height-inputs]
     paths:
       - 'SkolemZero/**'
       - 'lakefile.toml'
-      - '.github/workflows/dot-record-skolem-height-premises.yml'
+      - '.github/workflows/dot-record-skolem-three-height-inputs.yml'
   workflow_dispatch:
 concurrency:
-  group: dot-record-skolem-height-premises
+  group: dot-record-skolem-three-height-inputs
   cancel-in-progress: true
 permissions:
   contents: read
@@ -30,12 +30,12 @@ jobs:
           echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
       - name: Restore pinned Mathlib build objects
         run: |
-          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-record-skolem-height-premises-cache"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-record-skolem-three-height-inputs-cache"
           lean --version
           lake exe cache get Mathlib
           rm -rf -- "$MATHLIB_CACHE_DIR"
           df -h .
-      - name: Replay the two premises and their exact specialization
+      - name: Replay the three premises and their exact specialization
         shell: bash
         run: |
           set -euo pipefail
