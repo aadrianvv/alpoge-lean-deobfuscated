@@ -51,3 +51,15 @@ This is a checkpoint on Adri's fork, not a proposed change to upstream. Base: up
 Opened upstream: [#290](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/290) resultant, [#291](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/291) local ODE uniqueness, [#292](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/292) Euler correction inputs, [#293](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/293) bounded additive models, and [#294](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/294) quadratic height counting. Do not duplicate these.
 
 `dot-record-final-handoff-lean` batches exact pinned replays for the remaining clean release branches: Gaussian Fourier factors, holomorphic area, automorphism orbits, Laurent integral closure, cyclotomic congruence, analytic Picard selection, rational prime norms/Dirichlet weights, and prime-to-p roots of unity. Confirm each exact topic and receipt separately; do not use a successful source-only job as native proof verification.
+
+The remaining eight prepared branches passed the [pinned batch replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49604706171) and were opened upstream:
+- [#297](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/297): `dot-real-and-complex-gaussian-fourier-release`
+- [#298](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/298): `dot-holomorphic-area-multiplicity-release`
+- [#299](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/299): `dot-laurent-series-integral-closure-release`
+- [#300](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/300): `dot-prime-to-p-unity-release`
+- [#301](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/301): `dot-analytic-picard-selection-release`
+- [#302](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/302): `dot-cyclotomic-frobenius-congruence-release`
+- [#304](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/304): `dot-prime-norms-and-weights-release`
+- [#305](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/305): `dot-complex-automorphism-orbits-release`
+
+The cached-only and incomplete work above remains on this fork. No upstream changes were merged by us.
