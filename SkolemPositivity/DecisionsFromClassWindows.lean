@@ -289,15 +289,26 @@ private theorem computableGlobalWindowEnd {classStart classEnd : ℕ → ℕ →
     (Primrec.nat_max.to_comp.comp (computableClassCutoffOf startComputable)
       (computablePastClassCutoffOf endComputable))
 
+-- Compose on the checker's actual, unary input type. Keeping the checker
+-- abstract here avoids expanding the interval loop while building its input.
+private theorem computablePairedCheck
+    (evaluate : DecisionInput × (ℕ × ℕ) → Bool) (evaluateComputable : Computable evaluate)
+    {lo hi : DecisionInput → ℕ} (loComputable : Computable lo) (hiComputable : Computable hi) :
+    Computable (fun input : DecisionInput => evaluate (input, (lo input, hi input))) := by
+  have boundsComputable : Computable (fun input : DecisionInput => (lo input, hi input)) :=
+    Computable.pair (f := lo) (g := hi) loComputable hiComputable
+  have queryComputable : Computable (fun input : DecisionInput => (input, (lo input, hi input))) :=
+    Computable.pair (f := (id : DecisionInput → DecisionInput))
+      (g := fun input : DecisionInput => (lo input, hi input)) Computable.id boundsComputable
+  exact Computable.comp (f := evaluate) (g := fun input => (input, (lo input, hi input)))
+    evaluateComputable queryComputable
+
 private theorem computableWindowCheck {lo hi : DecisionInput → ℕ}
     (loComputable : Computable lo) (hiComputable : Computable hi) :
-    Computable (fun input => checkNonnegativeInterval input (lo input) (hi input)) := by
-  have intervalComputable : Computable₂ fun (input : DecisionInput) (bounds : ℕ × ℕ) =>
-      checkNonnegativeInterval input bounds.1 bounds.2 :=
-    primrec_check_nonnegative_interval.to_comp
-  have pairedBounds : Computable (fun input => (lo input, hi input)) :=
-    loComputable.pair hiComputable
-  exact intervalComputable.comp Computable.id pairedBounds
+    Computable (fun input => checkNonnegativeInterval input (lo input) (hi input)) :=
+  computablePairedCheck
+    (fun query : DecisionInput × (ℕ × ℕ) => checkNonnegativeInterval query.1 query.2.1 query.2.2)
+    (Primrec.to_comp primrec_check_nonnegative_interval) loComputable hiComputable
 
 -- Project 03 · P.M48845 · lines 87–147 · adapted
 private def globalWindowTest (classStart classEnd : ℕ → ℕ → ℕ) (input : DecisionInput) : Bool :=
