@@ -1,6 +1,6 @@
 # P.M68606 octic polynomial and nodal criterion — exact WIP checkpoint
 
-**Incomplete. Do not stage or publish.** No remote changes, native run, recorded receipt, or completed checker. Main was `efefbbd2a8412928ebe6e649964f1e05a4f5bcb9`. All 42 open PR actual paths (193) and 11 issue claims through #289 were clear. More context: `/agent_notes/alpoge-p68606-octic-proof-plan.md`.
+**Incomplete. Do not stage or publish.** No remote changes, native run, recorded receipt, or completed checker. Main was `efefbbd2a8412928ebe6e649964f1e05a4f5bcb9`. All 42 open PR actual paths (193) and 11 issue claims through #289 were clear.
 
 ## Exact scope and provenance
 

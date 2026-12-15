@@ -45,3 +45,9 @@ This is a checkpoint on Adri's fork, not a proposed change to upstream. Base: up
 - P.M00911: authored Schur complement proof and exact repair steps in `handoff/wip/P00911`; cached run failed in Fin.cons/Fin.cases elaboration, before checking later goals. No final comparator.
 - P.M64554 (balanced element in an ideal), source scouting only: factor out a common size threshold (t), and use the normalized product inequality with the selected place. Verify the local norm/degree weights before replacing inequalities. No code committed for this.
 - P.M74499 (prime cutoff), source scouting only: resume with exact theorem interfaces and audit the separately retained inputs before drafting either inequality. Avoid #158 sibling adapters. No code committed for this.
+
+## Final PR batch
+
+Opened upstream: [#290](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/290) resultant, [#291](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/291) local ODE uniqueness, [#292](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/292) Euler correction inputs, [#293](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/293) bounded additive models, and [#294](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/294) quadratic height counting. Do not duplicate these.
+
+`dot-record-final-handoff-lean` batches exact pinned replays for the remaining clean release branches: Gaussian Fourier factors, holomorphic area, automorphism orbits, Laurent integral closure, cyclotomic congruence, analytic Picard selection, rational prime norms/Dirichlet weights, and prime-to-p roots of unity. Confirm each exact topic and receipt separately; do not use a successful source-only job as native proof verification.
