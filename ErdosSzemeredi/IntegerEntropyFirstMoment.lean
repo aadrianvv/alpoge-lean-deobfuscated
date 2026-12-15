@@ -8,7 +8,7 @@ with ratio `(M + 1) / (M + 2)` uses total mass at most one with the archive's
 normalizer. The cross-entropy bound, applied to a constant observation, bounds
 entropy by the resulting expected log loss.
 
-Adapted from the Alpöge–Anonymous–Claude archive, project-03, `P.M05842` 14–127.
+Adapted from the published archive, project-03, `P.M05842` 14–127.
 The main argument reuses the teaching cross-entropy theorem rather than
 repeating the sum of logarithmic tangent inequalities.
 -/

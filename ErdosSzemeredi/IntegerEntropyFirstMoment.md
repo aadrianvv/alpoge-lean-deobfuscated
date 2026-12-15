@@ -4,7 +4,7 @@ For an integer-valued variable `J` with first absolute moment `M`, the archive b
 
 ## Exact source and downstream use
 
-- Alpöge–Anonymous–Claude, project-03 `P.M05842` 58–127, `w701199`: `ErdosSzemerediTeaching.integerEntropyLeLogFirstMoment`. The two-sign geometric estimate at 14–36 (`w779051`) is an adapted private helper. The constant-observation identity is a new private step, not an original declaration.
+- Published archive, project-03 `P.M05842` 58–127, `w701199`: `ErdosSzemerediTeaching.integerEntropyLeLogFirstMoment`. The two-sign geometric estimate at 14–36 (`w779051`) is an adapted private helper. The constant-observation identity is a new private step, not an original declaration.
 - [MIT archive part 4](https://math.mit.edu/~drew/alpoge-anon-claude/source/Arithmetic_part4of14.tar.gz): `Arithmetic/project-03/src/P/M05842.lean`, SHA-256 `7bd50149149bf3416c15bb16b258fa60ec1d85829f9e9d14e5ca9736e0bd8fab`. The archive and member matched the pinned inventory. See the [reversible proof](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/70d2804839cd0eed0285de06e81f340d50ce419f/Edition/P/Consequences/I/IntegerEntropyFirstMomentBound.lean#L63-L132).
 - `P.M65215` 189–200 applies this bound to the integer quotient of a centered valuation by a positive scale. The moment estimate at 221 onward then controls the entropy of the associated residue label. This teaches the conversion from a moment to an entropy bound, not the surrounding residue estimates or the sum-product result.
 - The teaching file imports the prior `ErdosSzemeredi.ConditionalCrossEntropy` module, which uses the exact `P.M77800` definitions. The archive dependency closure of the teaching proof therefore remains `P.M77800`, `P.M81064`, and `P.M51105`. The original `P.M05842` mirror is needed only for statement comparison. The checker also requires a real dependency on the teaching cross-entropy theorem.
@@ -34,6 +34,8 @@ lake env sh -ec '
 )
 ```
 
-A focused replay passed on cached Lean `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. It used exact relevant definition bodies and unchanged comparison declarations with focused Mathlib imports. The complete type matched by `rfl`; the dependency check required the teaching cross-entropy theorem and rejected the original proof modules. Both the teaching and reversible theorems use exactly `propext`, `Classical.choice`, and `Quot.sound`. The pinned normal-import replay remains open.
+A focused replay passed on cached Lean `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. It used exact relevant definition bodies and unchanged comparison declarations with focused Mathlib imports. The complete type matched by `rfl`; the dependency check required the teaching cross-entropy theorem and rejected the original proof modules. Both the teaching and reversible theorems use exactly `propext`, `Classical.choice`, and `Quot.sound`. 
 
 Upstream main was `70d2804839cd0eed0285de06e81f340d50ce419f` when this continuation began. No matching passage claim, open PR, or checked teaching entry was found. This is a fragment, not a whole-module translation.
+
+The [pinned Lean 4.34.1 replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49507017756) passed exact comparisons, standard axioms only, and the proof dependency audit.
