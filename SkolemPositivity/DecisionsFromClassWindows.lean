@@ -19,9 +19,9 @@ preliminary test. The tests use inclusive endpoints, as in the source.
 Adapted from project-03, P.M48845 (Alpöge–Anonymous–Claude). The reversible
 draft is `Edition/P/Roth/D/DecisionFromClassDichotomy.lean`. All three theorems
 retain their source types. The class decomposition and list-to-recurrence proofs
-come from the teaching modules. Period and height computability and the bounded
-Boolean test with its correctness proof still come from the reading library.
-We do not import the source decision theorem.
+come from the teaching modules. The period computation (P.M99389), height
+computation and bounded Boolean check (P.M34347) still come from the reading
+library. We do not import the source decision theorem.
 -/
 
 namespace SkolemPositivityTeaching
@@ -173,6 +173,14 @@ theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by
   have intervalComputable : Computable₂ fun (input : List ℤ × List ℤ) (bounds : ℕ × ℕ) =>
       checkNonnegativeInterval input bounds.1 bounds.2 :=
     primrec_check_nonnegative_interval.to_comp
+  have checkWithBoundsComputable (lo hi : List ℤ × List ℤ → ℕ)
+      (loComputable : Computable lo) (hiComputable : Computable hi) :
+      Computable fun input => checkNonnegativeInterval input (lo input) (hi input) :=
+    intervalComputable.comp Computable.id (loComputable.pair hiComputable)
+  have globalTestComputable :=
+    checkWithBoundsComputable (fun _ => 0) globalEnd (Computable.const 0) globalEndComputable
+  have ultimateTestComputable :=
+    checkWithBoundsComputable tailStart tailEnd tailStartComputable tailEndComputable
 
   -- Lines 92–114 and 119–147 share the same residue analysis.
   have certifyTail (coefficients initial : List ℤ)
@@ -222,8 +230,7 @@ theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by
 
   constructor
   · -- Lines 87–114: the global test includes both the prefix and the window.
-    refine ⟨fun input => checkNonnegativeInterval input 0 (globalEnd input),
-      intervalComputable.comp Computable.id ((Computable.const 0).pair globalEndComputable), ?_⟩
+    refine ⟨_, globalTestComputable, ?_⟩
     intro coefficients initial validInput promised
     rw [check_nonnegative_interval_iff]
     refine ⟨?_, fun nonnegative m _ _ => nonnegative m⟩
@@ -238,8 +245,7 @@ theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by
       intro index _ beforeEnd
       exact passed index (Nat.zero_le _) (beforeEnd.trans coversWindow)
   · -- Lines 115–147: the window alone decides ultimate nonnegativity.
-    refine ⟨fun input => checkNonnegativeInterval input (tailStart input) (tailEnd input),
-      intervalComputable.comp Computable.id (tailStartComputable.pair tailEndComputable), ?_⟩
+    refine ⟨_, ultimateTestComputable, ?_⟩
     intro coefficients initial validInput promised
     rw [check_nonnegative_interval_iff]
     constructor

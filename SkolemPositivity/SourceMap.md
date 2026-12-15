@@ -22,7 +22,7 @@ by a successful comparison and axiom replay.
 | Derive the critical normal form and its trigonometric sign alternatives | P.M70155 | [CriticalClassNormalForm](CriticalClassNormalForm.lean) |
 | Bound the algebraic parameters in the multiplicity-six case | P.M51448 | [CriticalClassParameterBounds](CriticalClassParameterBounds.lean) |
 | Find a bounded phase approximation in the noncritical case | P.M43685 | [BoundedPhaseSearch](BoundedPhaseSearch.lean) |
-| Transfer the negative witness to an index beyond the sign cutoff | P.M38139 | [CountSixNegativity](CountSixNegativity.lean) |
+| Transfer the negative phase to the recurrence using sign agreement | P.M38139 | [CountSixNegativity](CountSixNegativity.lean) |
 | Convert uniform class windows to two finite Boolean tests | P.M48845 | [DecisionsFromClassWindows](DecisionsFromClassWindows.lean) |
 | Assemble the classification and the bounded-order result | P.M44675 | [ClassificationAssembly](ClassificationAssembly.lean) |
 | Turn a valid coefficient list into a recurrence with a uniform height bound | P.M34347 | [ListToBoundedRecurrence](ListToBoundedRecurrence.lean) |
@@ -30,7 +30,7 @@ by a successful comparison and axiom replay.
 | Assemble the ten conclusions at the published type | P.M19548, P.M40932, Statements.SkolemPositivityProved | [PublishedStatement](PublishedStatement.lean) |
 
 The two end products are different Boolean algorithms: the global test
-inspects from index zero, whereas the ultimate test starts after the uniform
+inspects from index zero, whereas the ultimate test starts at the uniform
 cutoff and only needs to cover the negative-witness window. An arbitrary
 cutoff calculated for one class does not on its own decide either question.
 The effective estimates are uniform over all classes of a bounded input,

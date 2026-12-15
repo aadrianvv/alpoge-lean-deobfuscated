@@ -42,7 +42,8 @@ theorem stableOrOscillatingOfDominantDegreeZero
   by_cases negativeLeadingValue : ∃ m, dominantLead2 bases polynomials m < 0
   · exact Or.inr negativeLeadingValue
   · apply Or.inl
-    push_neg at negativeLeadingValue
+    have leadingNonnegative (m : ℕ) : 0 ≤ dominantLead2 bases polynomials m :=
+      le_of_not_gt fun negative => negativeLeadingValue ⟨m, negative⟩
     have dominantPolynomialConstant (i : Fin size) (dominant : i ∈ maximalModulusIndices bases) :
         (polynomials i).natDegree = 0 := by
       have degreeLeMaximum : (polynomials i).natDegree ≤ maximalDominantDegree bases polynomials :=
@@ -60,7 +61,7 @@ theorem stableOrOscillatingOfDominantDegreeZero
     -- Stability asks only for x above a cutoff; here the sign agrees for all x.
     refine ⟨0, fun x _ m => ?_⟩
     rw [dominantPartEqualsLeadingTerm]
-    exact negativeLeadingValue m
+    exact leadingNonnegative m
 
 -- Project 03 · P.M44675 · lines 34–66 · adapted
 theorem assemblePositivityClassification

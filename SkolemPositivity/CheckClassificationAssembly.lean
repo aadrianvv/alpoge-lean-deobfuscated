@@ -22,7 +22,8 @@ open Lean in
 run_cmd do
   for declaration in [``restrictClassDichotomy, ``stableOrOscillatingOfDominantDegreeZero,
       ``assemblePositivityClassification] do
-    let extra := (← collectAxioms declaration).filter
-      fun axiomName => ![``propext, ``Classical.choice, ``Quot.sound].contains axiomName
+    let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+    let extra := (← collectAxioms declaration).filter fun axiomName =>
+      !(allowed.contains axiomName)
     unless extra.isEmpty do
       throwError "Unexpected axioms in {declaration}: {extra}"

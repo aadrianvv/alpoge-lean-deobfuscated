@@ -17,8 +17,8 @@ run_cmd do
   unless (← getConstInfo declaration).isTheorem do
     throwError "{declaration} is not a theorem"
   let axioms ← collectAxioms declaration
-  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
-  let extra := axioms.filter fun axiomName => !allowed.contains axiomName
+  let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axioms.filter fun axiomName => !(allowed.contains axiomName)
   unless extra.isEmpty do
     throwError "Unexpected axioms in {declaration}: {extra}"
   logInfo m!"Checked {declaration} against the published proposition with axioms {axioms}"
