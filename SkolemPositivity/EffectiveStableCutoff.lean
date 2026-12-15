@@ -223,8 +223,20 @@ theorem stableCutoffFromBounds
     positiveProduct
 
 -- Project 03 · P.M74638 · lines 129–134 · adapted
-/-- The arithmetic estimates supply a computable sign threshold.
-Combine it with the computable bound for the algebraic data. -/
+/-- Combine the computable cutoff functions without reconstructing the
+canonical classes and sign estimate already available to the caller. -/
+theorem computableStableCutoffFromSharedEstimates
+    (independence : ExpPolyVanishingUnique)
+    (canonicalClasses : ClassFormCanonical)
+    (effectiveData : AlgebraicDataBoundEffective)
+    (signThreshold : ComputableSignAgreementThreshold) : StableThresholdEffective := by
+  obtain ⟨N, computableSignBound, signAgreement⟩ := signThreshold
+  obtain ⟨B, computableDataBound, dataBound⟩ := effectiveData
+  refine ⟨effectiveCutoffBound B N,
+    computable_effective_cutoff_bound computableDataBound computableSignBound, ?_⟩
+  exact stableCutoffFromBounds independence canonicalClasses dataBound signAgreement
+
+/-- Standalone specialization from the same two archive arithmetic inputs. -/
 theorem existsComputableStableCutoffFromArithmetic
     (infinitePlaceBounds : ComputableInfinitePlaceSumBounds)
     (discriminantBounds : ComputableGeneratorDiscriminantBounds) :
@@ -232,12 +244,10 @@ theorem existsComputableStableCutoffFromArithmetic
   have canonicalClasses : ClassFormCanonical :=
     classFormCanonicalOfUniqueness complexExponentialPolynomialsIndependent existsClassFormDecomposition
   have effectiveData : AlgebraicDataBoundEffective := effectiveAlgebraicClassDataBound
-  obtain ⟨N, computableSignBound, signAgreement⟩ :=
+  have signThreshold : ComputableSignAgreementThreshold :=
     computableSignAgreementFromArithmetic infinitePlaceBounds discriminantBounds
       canonicalClasses effectiveData
-  obtain ⟨B, computableDataBound, dataBound⟩ := effectiveData
-  refine ⟨effectiveCutoffBound B N,
-    computable_effective_cutoff_bound computableDataBound computableSignBound, ?_⟩
-  exact stableCutoffFromBounds complexExponentialPolynomialsIndependent canonicalClasses dataBound signAgreement
+  exact computableStableCutoffFromSharedEstimates complexExponentialPolynomialsIndependent
+    canonicalClasses effectiveData signThreshold
 
 end SkolemPositivityTeaching

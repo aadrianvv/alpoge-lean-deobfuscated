@@ -61,7 +61,8 @@ theorem classificationFromTranslatedProofs
   exact assemblePositivityClassification coefficientsIndependent classForms
     classFormCanonicalOfUniqueness realDominantRootExistsViaCesaro complexDominantRoot
     lowMultiplicityDichotomyFromCanonical signAgreement
-    (existsComputableStableCutoffFromArithmetic infinitePlaceBounds discriminantBounds)
+    (computableStableCutoffFromSharedEstimates coefficientsIndependent canonicalClasses
+      boundedNumberFieldData signAgreement)
     negativeLeadingWindow criticalNegativity assembleTameClassDichotomy
     decideNonnegativityFromClassWindows boundedRecurrenceFromValidLists
 
