@@ -213,7 +213,8 @@ private theorem windowCriteria {sequence : ℕ → ℤ} {period lower upper : �
       exact certifyTail (Or.inr eventuallyNonnegative) m afterStart
 
 -- Project 03 · P.M48845 · lines 62–147 · adapted
-set_option maxHeartbeats 1000000 in
+-- A local budget for elaborating the two packed computability witnesses.
+set_option maxHeartbeats 5000000 in
 /-- Build both decision procedures by applying the tail certificate to
 the computable bounds of each valid list input. -/
 theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by

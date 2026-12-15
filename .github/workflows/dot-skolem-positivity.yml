@@ -37,7 +37,7 @@ jobs:
           df -h .
       - name: Check the classification assembly against its original type
         run: python3 SkolemPositivity/replay.py --assembly
-      - name: Check the teaching core with the two arithmetic inputs explicit
-        run: python3 SkolemPositivity/replay.py --core
       - name: Compare all three finite-decision declarations
         run: python3 SkolemPositivity/replay.py --decisions
+      - name: Check the teaching core with the two arithmetic inputs explicit
+        run: python3 SkolemPositivity/replay.py --core
