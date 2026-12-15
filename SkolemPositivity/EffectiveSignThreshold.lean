@@ -1,8 +1,8 @@
-import P.Roth.D.DominantPartRepresentationInvariance
 import P.Roth.S.SubspaceArithmeticCorollaries
 import P.Roth.S.SimpleRecurrenceStepData
 import SkolemPositivity.ClassFormUniqueness
 import SkolemPositivity.CoefficientIndependence
+import SkolemPositivity.DominantPartInvariance
 import SkolemPositivity.DominantRemainderEstimate
 
 /-!
@@ -81,7 +81,7 @@ theorem signAgreementFromBounds
   obtain ⟨multiplicityBound, embeddedNondegenerate, conjugatePairs⟩ :=
     canonicalClasses order height coefficients sequence recurrence residue residueInRange
       count _ _ boundedForm
-  rw [dominantPart_repr_invariant givenForm boundedForm]
+  rw [dominantPartIndependentOfClassForm givenForm boundedForm]
   have embeddedDenominatorNonzero : σ denominator ≠ 0 :=
     (map_ne_zero σ).mpr denominatorNonzero
   obtain ⟨matchingIndex, _⟩ := existsMatchingClassTerm
@@ -180,7 +180,7 @@ theorem signAgreementFromBounds
   -- both sides of the desired product in terms of the two numerator sums.
   have dominantReal : ((σ denominator)⁻¹ * dominant).im = 0 := by
     rw [← dominantSum]
-    exact dominant_sum_im_zero boundedForm.1 conjugatePairs (m : ℝ) m
+    exact dominantSumImaginaryPartZero boundedForm.1 conjugatePairs (m : ℝ) m
   have dominantValue : realDominantPart (fun i => σ (base i))
       (fun i => C (σ denominator)⁻¹ * (poly i).map σ) m m = ((σ denominator)⁻¹ * dominant).re := by
     unfold realDominantPart

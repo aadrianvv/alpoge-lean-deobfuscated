@@ -3,8 +3,8 @@
 ## Forward coefficients vs. reversed coefficients
 
 Positivity takes the coefficients in forward order:
-$u_{m+k}=sum_{i=0}^{k-1}a_i u_{m+i}$. The state starts with
-$[u_0,dots,u_{k-1}]$, then drops its head and appends the dot product
+$u_{m+k}=\sum_{i=0}^{k-1}a_i u_{m+i}$. The state starts with
+$[u_0,\dots,u_{k-1}]$, then drops its head and appends the dot product
 with $a$. See the [recurrence equation and characteristic polynomial](../Edition/Statements/SkolemPositivity.lean#L16-L20)
 and the [list update](../Edition/Statements/SkolemPositivity.lean#L49-L55).
 

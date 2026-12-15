@@ -14,7 +14,8 @@ not certify the end-to-end entry.
 
 The replay uses the ordinary reading-library targets without changing
 Lake configuration, the default build, or the upstream build records.
-With the pinned Lean and Mathlib installed, check the teaching entry and
+On a POSIX shell (Linux, macOS, or WSL), with the pinned Lean and Mathlib
+installed, check the teaching entry and
 its final axiom set from the repository root:
 
 ```sh

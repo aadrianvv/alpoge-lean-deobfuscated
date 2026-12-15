@@ -15,6 +15,7 @@ by a successful comparison and axiom replay.
 | Use Cesàro means to isolate a positive real dominant base | P.M12567 | [RealDominantRoot](RealDominantRoot.lean) |
 | Find a second maximal-degree dominant base in the nonstable, nonoscillating case | P.M96673 | [ComplexDominantRoot](ComplexDominantRoot.lean) |
 | Pair nonreal conjugate dominant bases; count degrees with multiplicity | P.M56468 | [DominantMultiplicityParity](DominantMultiplicityParity.lean) |
+| Identify the same dominant sum in any class representation; show it is real | P.M75059 | [DominantPartInvariance](DominantPartInvariance.lean) |
 | Show the dominant numerator outweighs the remainder | P.M05402 | [DominantRemainderEstimate](DominantRemainderEstimate.lean) |
 | Transfer this dominance to the sign of the recurrence | P.M05302 | [EffectiveSignThreshold](EffectiveSignThreshold.lean) |
 | Find a bounded negative window for an oscillating class | P.M53760 | [OscillatingNegativityWindows](OscillatingNegativityWindows.lean) |

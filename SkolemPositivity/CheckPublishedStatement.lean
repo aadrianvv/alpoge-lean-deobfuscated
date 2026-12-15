@@ -49,3 +49,14 @@ run_cmd do
         for dependency in info.getUsedConstantsAsSet do
           unless seen.contains dependency do
             pending := pending.push dependency
+  let milestones : List Name := [
+    ``SkolemPositivityTeaching.existsNumberFieldExpansion,
+    ``SkolemPositivityTeaching.classFormOfRootExpansion,
+    ``SkolemPositivityTeaching.dominantNumeratorOutweighsRemainder,
+    ``SkolemPositivityTeaching.criticalClassNormalForm,
+    ``SkolemPositivityTeaching.negativeIndexInCriticalPhaseWindow,
+    ``SkolemPositivityTeaching.decideNonnegativityFromClassWindows,
+    ``SkolemPositivityTeaching.simpleInputGivesDegreeZeroPromise]
+  for milestone in milestones do
+    unless seen.contains milestone do
+      throwError "Teaching proof did not use the translated milestone: {milestone}"

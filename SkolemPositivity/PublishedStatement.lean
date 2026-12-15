@@ -59,25 +59,40 @@ theorem classificationFromTranslatedProofs :
     negativeLeadingWindow criticalNegativity assembleTameClassDichotomy
     decideNonnegativityFromClassWindows boundedRecurrenceFromValidLists
 
+-- Project 03 · P.M30657 · lines 80–85 · adapted
+/-- The global test includes the initial terms. -/
+theorem globalNonnegativityOnSimpleInputs :
+    ∃ test : List ℤ × List ℤ → Bool, Computable test ∧
+      ∀ coefficients initial : List ℤ, SimpleRecurrenceListInput coefficients initial →
+        (test (coefficients, initial) = true ↔
+          ∀ m, 0 ≤ forwardListRecurrenceTerm coefficients initial m) := by
+  obtain ⟨_, _, _, _, degreeZero, _, _⟩ := classificationFromTranslatedProofs
+  obtain ⟨test, computableTest, correct⟩ := degreeZero.1
+  refine ⟨test, computableTest, ?_⟩
+  intro coefficients initial simple
+  obtain ⟨valid, degreeZeroPromise⟩ := simpleInputGivesDegreeZeroPromise coefficients initial simple
+  exact correct coefficients initial valid degreeZeroPromise
+
+-- Project 03 · P.M30657 · lines 87–92 · adapted
+/-- The eventual test allows finitely many negative terms. -/
+theorem eventualNonnegativityOnSimpleInputs :
+    ∃ test : List ℤ × List ℤ → Bool, Computable test ∧
+      ∀ coefficients initial : List ℤ, SimpleRecurrenceListInput coefficients initial →
+        (test (coefficients, initial) = true ↔
+          ∀ᶠ m in Filter.atTop, 0 ≤ forwardListRecurrenceTerm coefficients initial m) := by
+  obtain ⟨_, _, _, _, degreeZero, _, _⟩ := classificationFromTranslatedProofs
+  obtain ⟨test, computableTest, correct⟩ := degreeZero.2
+  refine ⟨test, computableTest, ?_⟩
+  intro coefficients initial simple
+  obtain ⟨valid, degreeZeroPromise⟩ := simpleInputGivesDegreeZeroPromise coefficients initial simple
+  exact correct coefficients initial valid degreeZeroPromise
+
 /-- The teaching proof concludes the published proposition without an added input. -/
 theorem skolemPositivity : SkolemPositivity.Statement := by
   obtain ⟨classForms, multiplicity, sign, stableOrOscillating, degreeZero, tame, orderFive⟩ :=
     classificationFromTranslatedProofs
-  have simpleGlobal : SkolemPositivity.Arithmetic.Roth.Positivity.positivitySimple := by
-    obtain ⟨test, computableTest, correct⟩ := degreeZero.1
-    refine ⟨test, computableTest, ?_⟩
-    intro coefficients initial simpleInput
-    obtain ⟨validInput, degreeZeroPromise⟩ :=
-      simpleInputGivesDegreeZeroPromise coefficients initial simpleInput
-    exact correct coefficients initial validInput degreeZeroPromise
-  have simpleUltimate : SkolemPositivity.Arithmetic.Roth.Positivity.ultimatePositivitySimple := by
-    obtain ⟨test, computableTest, correct⟩ := degreeZero.2
-    refine ⟨test, computableTest, ?_⟩
-    intro coefficients initial simpleInput
-    obtain ⟨validInput, degreeZeroPromise⟩ :=
-      simpleInputGivesDegreeZeroPromise coefficients initial simpleInput
-    exact correct coefficients initial validInput degreeZeroPromise
   exact ⟨classForms, multiplicity, sign, stableOrOscillating, tame, degreeZero, orderFive,
-    simpleInputGivesDegreeZeroPromise, simpleGlobal, simpleUltimate⟩
+    simpleInputGivesDegreeZeroPromise, globalNonnegativityOnSimpleInputs,
+    eventualNonnegativityOnSimpleInputs⟩
 
 end SkolemPositivityTeaching

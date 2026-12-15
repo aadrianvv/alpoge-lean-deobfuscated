@@ -59,13 +59,19 @@ def replay(target):
 
 if __name__ == "__main__":
     arguments = argparse.ArgumentParser(description=__doc__)
-    arguments.add_argument("--assembly", action="store_true", help="check only the first passage")
+    passage = arguments.add_mutually_exclusive_group()
+    passage.add_argument("--assembly", action="store_true", help="check the classification assembly")
+    passage.add_argument("--decisions", action="store_true", help="check the finite decision procedures")
     arguments.add_argument(
         "--plan", action="store_true", help="list the teaching and library modules without building"
     )
     args = arguments.parse_args()
-    target = ("SkolemPositivity.CheckClassificationAssembly" if args.assembly
-              else "SkolemPositivity.CheckPublishedStatement")
+    if args.assembly:
+        target = "SkolemPositivity.CheckClassificationAssembly"
+    elif args.decisions:
+        target = "SkolemPositivity.CheckDecisionsFromClassWindows"
+    else:
+        target = "SkolemPositivity.CheckPublishedStatement"
     if args.plan:
         order, external = teaching_order(target)
         print("Reading modules:", ", ".join(external))

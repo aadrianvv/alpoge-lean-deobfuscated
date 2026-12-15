@@ -1,4 +1,3 @@
-import P.Roth.R.RecurrencePositivityResults
 import P.Roth.E.ExponentialPolynomialClassUniqueness
 import P.Roth.R.RecurrenceRootAndDeterminantHeights
 import SkolemPositivity.ClassFormUniqueness
@@ -14,12 +13,13 @@ for instance, `z` and `-z` do so for even `L`. Their weights add and can
 even cancel. Grouping by base addresses both possibilities. Uniqueness
 then identifies each polynomial in *any* class form with a grouped constant.
 
-The last two theorems reuse the computable tests for dominant degree zero.
+The two decision corollaries in `PublishedStatement.lean` reuse this promise.
 They prove correctness on simple inputs, not a way to compute the roots.
 
 Source: Levent Alpöge, Anonymous and Claude, project-03, P.M30657.
-This adaptation keeps all six theorem types. It separates the vanishing
-identity from coefficient uniqueness and spells out the change of exponent.
+This file keeps the first four theorem types; the final two are in
+`PublishedStatement.lean`. It separates the vanishing identity from
+coefficient uniqueness and spells out the change of exponent.
 The source-facing types use `polynomialAtBase`; the proofs use the same
 grouping under its teaching name `coefficientAtBase`.
 The reversible reading is `Edition/P/Roth/S/SimpleRecurrenceNonnegativityDeciders.lean`.
@@ -150,31 +150,5 @@ theorem simpleInputGivesDegreeZeroPromise :
   refine Finset.sup_le ?_
   intro i _
   exact (simpleClassTermHasNatDegreeZero simpleRecurrence classForm i).le
-
--- Project 03 · P.M30657 · lines 80–85 · adapted
-/-- The global test includes the initial terms. -/
-theorem globalNonnegativityOnSimpleInputs :
-    ∃ test : List ℤ × List ℤ → Bool, Computable test ∧
-      ∀ coefficients initial : List ℤ, SimpleRecurrenceListInput coefficients initial →
-        (test (coefficients, initial) = true ↔
-          ∀ m, 0 ≤ forwardListRecurrenceTerm coefficients initial m) := by
-  obtain ⟨test, computableTest, correct⟩ := simpleDominantPositivityProof.1
-  refine ⟨test, computableTest, ?_⟩
-  intro coefficients initial simple
-  obtain ⟨valid, degreeZero⟩ := simpleInputGivesDegreeZeroPromise coefficients initial simple
-  exact correct coefficients initial valid degreeZero
-
--- Project 03 · P.M30657 · lines 87–92 · adapted
-/-- The eventual test allows finitely many negative terms. -/
-theorem eventualNonnegativityOnSimpleInputs :
-    ∃ test : List ℤ × List ℤ → Bool, Computable test ∧
-      ∀ coefficients initial : List ℤ, SimpleRecurrenceListInput coefficients initial →
-        (test (coefficients, initial) = true ↔
-          ∀ᶠ m in Filter.atTop, 0 ≤ forwardListRecurrenceTerm coefficients initial m) := by
-  obtain ⟨test, computableTest, correct⟩ := simpleDominantPositivityProof.2
-  refine ⟨test, computableTest, ?_⟩
-  intro coefficients initial simple
-  obtain ⟨valid, degreeZero⟩ := simpleInputGivesDegreeZeroPromise coefficients initial simple
-  exact correct coefficients initial valid degreeZero
 
 end SkolemPositivityTeaching
