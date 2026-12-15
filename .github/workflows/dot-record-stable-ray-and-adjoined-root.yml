@@ -1,0 +1,48 @@
+name: Generate exact stable-sign and adjoined-root receipts
+on:
+  push:
+    branches: [dot-record-stable-ray-and-adjoined-root]
+    paths:
+      - 'SkolemPositivity/**'
+      - 'Notes/AdjoinedRootNorm/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-record-stable-ray-and-adjoined-root.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-record-stable-ray-and-adjoined-root
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-record-stable-ray-and-adjoined-root-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Replay both proofs and record their exact inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 scripts/check_examples.py SkolemPositivity --record
+          lake env python3 scripts/check_examples.py Notes/AdjoinedRootNorm --record
+          python3 scripts/check.py
+          echo RECEIPTS_BEGIN
+          grep -E '^(SkolemPositivity|Notes/AdjoinedRootNorm)[[:space:]]' data/example-checks.tsv
+          echo RECEIPTS_END
