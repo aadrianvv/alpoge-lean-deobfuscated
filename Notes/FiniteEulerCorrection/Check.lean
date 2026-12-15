@@ -29,6 +29,19 @@ private def renameProduct (old readable : Name) (expression : Expr) : Expr :=
     | .const name levels => if name == old then some (.const readable levels) else none
     | _ => none
 
+/-- Locate a differing pair for diagnostics only; equality is decided by the kernel. -/
+private partial def firstShapeDifference (left right : Expr) : Expr × Expr :=
+  match left, right with
+  | .app lf la, .app rf ra =>
+    if lf.eqv rf then firstShapeDifference la ra else firstShapeDifference lf rf
+  | .forallE _ lt lb lm, .forallE _ rt rb rm =>
+    if lm != rm then (left, right)
+    else if lt.eqv rt then firstShapeDifference lb rb else firstShapeDifference lt rt
+  | .lam _ lt lb lm, .lam _ rt rb rm =>
+    if lm != rm then (left, right)
+    else if lt.eqv rt then firstShapeDifference lb rb else firstShapeDifference lt rt
+  | _, _ => (left, right)
+
 /-- Audit proof dependencies until their owning modules predate the original. -/
 private partial def auditedInputs (env : Environment) (source : ModuleIdx)
     (pending : List (Name × List Name)) (seen : NameSet) : Except String NameSet := do
@@ -87,9 +100,17 @@ run_cmd do
       | throwError "Missing original theorem: {old}"
     let some (.thmInfo b) := env.checked.get.find? readable
       | throwError "Missing teaching theorem: {readable}"
-    unless (renameProduct originalProduct readableProduct a.type).eqv b.type &&
-        a.levelParams == b.levelParams && binderModes a.type == binderModes b.type do
-      throwError "The original and teaching types differ for {readable}"
+    unless a.levelParams == b.levelParams && binderModes a.type == binderModes b.type do
+      throwError "The original and teaching declaration binders differ for {readable}"
+    let expected := renameProduct originalProduct readableProduct a.type
+    match Lean.Kernel.isDefEq env {} expected b.type with
+    | .ok true =>
+      unless expected.eqv b.type do
+        let (left, right) := firstShapeDifference expected b.type
+        logInfo "Kernel-equal types for {readable}; first shape difference: {reprStr left} vs {reprStr right}"
+    | _ =>
+      throwError "The original and teaching types are not judgmentally equal for {readable}.\n\
+        Original after the checked product rename: {expected}\nTeaching type: {b.type}"
 
   let allowedAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let pairs := (originalProduct, readableProduct) :: theoremPairs
