@@ -1,7 +1,5 @@
-module
-
-import all Notes.DefaultPrimeDefect.Proof
-meta import Lean
+import Notes.DefaultPrimeDefect.Proof
+import Lean
 
 open DefaultPrimeDefectTeaching
 open RationalAbcReading (FiniteBound FiniteBoundMonotone UniformFiniteBound)
@@ -27,8 +25,8 @@ example {C : FiniteBound} {growth : ℕ → ℕ → ℕ → ℕ → ℕ}
 
 open Lean in
 run_cmd do
-  let env := (← getEnv).setExporting false
-  let some (.thmInfo transfer) := env.checked.get.find?
+  let env ← getEnv
+  let some (.thmInfo transfer) := env.find?
       ``DefaultPrimeDefectTeaching.useDefaultPrimeDefectCutoffs
     | throwError "Cannot inspect the cutoff-transfer proof"
   unless transfer.value.getUsedConstantsAsSet.contains
