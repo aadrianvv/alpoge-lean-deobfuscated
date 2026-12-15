@@ -1,0 +1,53 @@
+name: Replay rational prime ideal norms and bounded additive models
+on:
+  push:
+    branches: [dot-record-prime-norms-and-additive-models]
+    paths:
+      - 'Notes/RationalPrimeIdealNorm/**'
+      - 'Notes/BoundedIntegerAdditiveModels/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-record-prime-norms-and-additive-models.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-record-prime-norms-and-additive-models
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/skolem-mathlib-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Replay both exact comparisons
+        run: |
+          failed=0
+          for topic in Notes/RationalPrimeIdealNorm Notes/BoundedIntegerAdditiveModels; do
+            echo "::group::$topic"
+            if python3 scripts/check_examples.py "$topic" --plan && lake env python3 scripts/check_examples.py "$topic" --record; then
+              grep -F "$topic" data/example-checks.tsv
+            else
+              echo "::error::Failed replay: $topic"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          test "$failed" = 0
+          python3 scripts/check.py
