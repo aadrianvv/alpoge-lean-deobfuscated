@@ -7,7 +7,7 @@ Grouping a product event by the second coordinate expresses its weight as
 a weighted sum of slice weights. For a probability distribution in the
 second coordinate, this average is at most the largest slice weight.
 
-Adapted from the Alpöge–Anonymous–Claude archive, project-03, `P.M07784` 13–45.
+Adapted from the published archive, project-03, `P.M07784` 13–45.
 The distribution and product definitions come unchanged from `P.M77800`.
 -/
 
