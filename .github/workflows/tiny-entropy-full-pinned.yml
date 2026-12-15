@@ -17,13 +17,13 @@ jobs:
       BASE_SHA: 299d4d5f8e64d1bbcc0105a883349daff3208a11
       SOURCE_SHA: 64a1a2d8529dd40acf082ee55f5091ae7c6ac52b
       WORKFLOW_SHA: ${{ github.sha }}
-      RECEIPT_DIR: ${{ runner.temp }}/tiny-entropy-receipt
-      MEMBER_DIR: ${{ runner.temp }}/tiny-entropy-archive-members
     steps:
       - name: Require immutable proof commit
         shell: bash
         run: |
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          echo "RECEIPT_DIR=$RUNNER_TEMP/tiny-entropy-receipt" >> "$GITHUB_ENV"
+          echo "MEMBER_DIR=$RUNNER_TEMP/tiny-entropy-archive-members" >> "$GITHUB_ENV"
       - name: Check out verification-only recipe
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
