@@ -1,0 +1,54 @@
+name: Two-by-two centralizer teaching replay
+on:
+  push:
+    branches: [dot-centralizer-2x2]
+    paths:
+      - 'MatrixCentralizers/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-centralizer-2x2.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-centralizer-2x2
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-centralizer-2x2-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Replay the teaching proof packet and exact type checker
+        shell: bash
+        run: |
+          PACKET="$PWD/MatrixCentralizers"
+          lake build +P.AdditionalResults.C.CentralizerOfNonScalar2x2Matrix
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cp "$PACKET/Centralizer.lean" "$PACKET/CheckCentralizer.lean" "$work/"
+          lake env bash -c '
+            set -eu
+            cd "$1"
+            export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
+            flags=(-DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3)
+            lean "${flags[@]}" -o Centralizer.olean Centralizer.lean
+            lean "${flags[@]}" CheckCentralizer.lean
+          ' bash "$work"
+          python3 scripts/check.py
