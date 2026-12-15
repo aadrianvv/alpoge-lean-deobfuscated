@@ -138,4 +138,70 @@ theorem assemblePositivityClassification
     ⟨stableOrOscillatingDichotomy, decideFromDichotomy _ stableOrOscillatingDichotomy⟩,
     decideFromDichotomy _ degreeZeroDichotomy, ⟨tameDichotomy, tameDecisions⟩, orderFiveDecisions⟩
 
+-- Project 03 · P.M48845 · lines 8–40 · adapted
+/-- Choose one pair of bounds before inspecting any particular residue.
+The count-six estimate accepts an arbitrary starting point, whereas the
+oscillating estimate requires a start beyond its own threshold. -/
+theorem assembleTameClassDichotomy : TameDichotomyAssembly := by
+  rintro countRestriction
+    ⟨stableStart, stableStartComputable, stableNonnegative⟩
+    ⟨oscillationStart, width, oscillationStartComputable, widthComputable, oscillationWitness⟩
+    ⟨sixEnd, sixEndComputable, sixWitness⟩
+
+  let classStart (order height : ℕ) := max (stableStart order height) (oscillationStart order height)
+  let classEnd (order height : ℕ) :=
+    max (classStart order height + width order height)
+      (sixEnd (classStart order height, order, height))
+  have startComputable : Computable₂ classStart :=
+    Primrec.nat_max.to_comp.comp₂ stableStartComputable oscillationStartComputable
+  have endComputable : Computable₂ classEnd := by
+    have sixEndAtStart : Computable₂ fun order height =>
+        sixEnd (classStart order height, order, height) :=
+      sixEndComputable.comp (Computable.pair startComputable
+        (Computable.pair Computable.fst Computable.snd))
+    exact Primrec.nat_max.to_comp.comp₂
+      (Primrec.nat_add.to_comp.comp₂ startComputable widthComputable) sixEndAtStart
+  refine ⟨classStart, classEnd, startComputable, endComputable, ?_⟩
+  intro order height coefficients sequence recurrence residue residueInRange
+    size bases polynomials form nonempty tame
+
+  rcases Classical.em (IsStableClass2 bases polynomials) with stable | notStable
+  · refine Or.inl ?_
+    intro q beyondStart
+    exact stableNonnegative order height coefficients sequence recurrence residue residueInRange
+      size bases polynomials form stable q (le_trans (le_max_left _ _) beyondStart)
+
+  rcases Classical.em (IsOscillatingClass2 bases polynomials) with oscillating | notOscillating
+  · have findNegative := oscillationWitness order height coefficients sequence recurrence
+      residue residueInRange size bases polynomials form oscillating
+    refine Or.inr ⟨?_, ?_⟩
+    · obtain ⟨q, lower, upper, negative⟩ :=
+        findNegative (classStart order height) (le_max_right _ _)
+      exact ⟨q, lower, le_trans upper.le (le_max_left _ _), negative⟩
+    · intro requestedStart
+      obtain ⟨q, lower, _, negative⟩ :=
+        findNegative (max requestedStart (oscillationStart order height)) (le_max_right _ _)
+      exact ⟨q, le_trans (le_max_left _ _) lower, negative⟩
+
+  -- Neither sign criterion applies. The count excludes ≤ 5 and = 7; the
+  -- only remaining tame alternative has count six and is not critical.
+  obtain ⟨atLeastSix, notSeven⟩ := countRestriction order height coefficients sequence
+    recurrence residue residueInRange size bases polynomials form nonempty notStable notOscillating
+  have remaining : dominantMultiplicitySum bases polynomials = 6 ∧
+      ¬IsCriticalClass2 7 bases polynomials := by
+    rcases tame with isStable | isOscillating | atMostFive | seven | six
+    · exact (notStable isStable).elim
+    · exact (notOscillating isOscillating).elim
+    · exact (Nat.not_succ_le_self 5 (atLeastSix.trans atMostFive)).elim
+    · exact (notSeven seven).elim
+    · exact six
+  have findNegative := fun start => sixWitness start order height coefficients sequence
+    recurrence residue residueInRange size bases polynomials form remaining.1 remaining.2 notStable
+  refine Or.inr ⟨?_, ?_⟩
+  · obtain ⟨q, lower, upper, negative⟩ := findNegative (classStart order height)
+    exact ⟨q, lower, le_trans upper (le_max_right _ _), negative⟩
+  · intro requestedStart
+    obtain ⟨q, lower, _, negative⟩ := findNegative requestedStart
+    exact ⟨q, lower, negative⟩
+
 end SkolemPositivityTeaching
