@@ -1,0 +1,56 @@
+name: Bounded matrix denominator teaching replay
+on:
+  push:
+    branches: [dot-bounded-matrix-denominator]
+    paths:
+      - 'RationalImage/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-bounded-matrix-denominator.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-bounded-matrix-denominator
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-bounded-matrix-denominator-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Replay the teaching proof packet and exact type checker
+        shell: bash
+        run: |
+          (
+            set -e
+            lake build +P.Roth.I.IntegralLinearSystemScaledSolution
+            tmp=$(mktemp -d)
+            trap 'rm -rf -- "$tmp"' EXIT
+            mkdir -p "$tmp/RationalImage"
+            lake env sh -ec '
+              dir=$1
+              export LEAN_PATH="$dir${LEAN_PATH:+:$LEAN_PATH}"
+              lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 \
+                -o "$dir/RationalImage/BoundedDenominator.olean" RationalImage/BoundedDenominator.lean
+              lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 \
+                RationalImage/CheckBoundedDenominator.lean
+            ' sh "$tmp"
+          )
+          python3 scripts/check.py
