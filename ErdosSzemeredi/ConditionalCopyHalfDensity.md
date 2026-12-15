@@ -43,3 +43,5 @@ lake env sh -ec '
 The checker compares both complete types by `rfl`, rejects reversible proof reuse through either imports or constants, and enforces the standard axiom allowlist.
 
 A focused replay passed on cached Lean `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. It used separate imported modules with the exact relevant definitions and the unchanged original comparison declarations. All four proofs (teaching and reversible) report `propext`, `Classical.choice`, and `Quot.sound` only. The repository's pinned `v4.34.1` normal-import replay remains open.
+
+The [pinned Lean 4.34.1 replay](https://github.com/aadrianvv/alpoge-lean-deobfuscated/actions/runs/49507631049) passed exact comparisons, standard axioms only, and the proof dependency audit.

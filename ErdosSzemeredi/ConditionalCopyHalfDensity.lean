@@ -8,7 +8,7 @@ coordinate). After fixing a compatible pair of base points, every tag pair has
 the same weight. If at least half the tags are admissible at an eligible base
 point, requiring an admissible first tag costs at most a factor of two.
 
-Adapted from the Alpöge–Anonymous–Claude archive, project-03, `P.M48111` 13–67.
+Adapted from the published archive, project-03, `P.M48111` 13–67.
 The archive's probability and conditional-copy definitions come from `P.M77800`.
 -/
 
