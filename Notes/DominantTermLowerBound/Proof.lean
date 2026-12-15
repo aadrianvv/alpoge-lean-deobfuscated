@@ -18,7 +18,7 @@ explicit hypotheses, as in the source.
 
 namespace SkolemPositivityTeaching
 
-open ArithmeticCore.Roth2.Positivity2 ArithmeticCore.Roth2.Subspace2 Polynomial NumberField
+open ArithmeticCore.Roth2.Subspace2 Polynomial NumberField
 
 -- P.M74016:29–53, 104–119. Retain the same finite tuple of generators.
 private def termGenerators {K : Type} [Field K] {n : ℕ} (k : ℕ)
