@@ -6,7 +6,7 @@ import P.Roth.C.ClassificationProofPlanStatements
 A class dichotomy consists of computable cutoffs and a guarantee for every class
 satisfying a promise. Strengthening the promise does not change the cutoffs.
 Two useful promises are automatic: a dominant degree of zero makes the dominant
-expression independent of its polynomial argument, and order at most five bounds
+expression independent of the evaluation point x, and order at most five bounds
 the total multiplicity, hence also the dominant multiplicity.
 
 Source · project-03 · P.M44675. Adapted teaching proof: the three declarations
