@@ -22,6 +22,13 @@ its final axiom set from the repository root:
 python3 SkolemPositivity/replay.py
 ```
 
+For a smaller check, run `python3 SkolemPositivity/replay.py --core`.
+It checks the same teaching assembly with the computable infinite-place
+sum estimate and generator discriminant bound left explicit. The core
+still uses other proved lemmas from the reading library. Only the full
+replay supplies both [existing archive proofs](ArithmeticInputs.lean)
+and checks the published conclusion without extra hypotheses.
+
 ## First passage: from class estimates to decisions
 
 [ClassificationAssembly.lean](ClassificationAssembly.lean) translates all three

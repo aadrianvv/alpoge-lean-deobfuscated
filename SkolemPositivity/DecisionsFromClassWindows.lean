@@ -17,9 +17,10 @@ The promise on nonempty class forms enters their correctness proofs, not a
 preliminary test. The tests use inclusive endpoints, as in the source.
 
 Adapted from project-03, P.M48845 (Alpöge–Anonymous–Claude). The reversible
-draft is `Edition/P/Roth/D/DecisionFromClassDichotomy.lean`. All three theorems
-retain their source types. The class decomposition and list-to-recurrence proofs
-come from the teaching modules. The period computation (P.M99389), height
+draft is `Edition/P/Roth/D/DecisionFromClassDichotomy.lean`. The three source
+theorems retain their types. A private lemma factors the index arithmetic
+shared by the two decisions. The class decomposition and list-to-recurrence
+proofs come from the teaching modules. The period computation (P.M99389), height
 computation and bounded Boolean check (P.M34347) still come from the reading
 library. We do not import the source decision theorem.
 -/
@@ -132,11 +133,55 @@ theorem listRecurrenceSignDichotomy
     exact dichotomy _ _ _ _ recurrence residue residueInRange size bases polynomials
       form nonempty classPromise
 
+-- Project 03 · P.M48845 · lines 92–114 and 119–147 · adapted
+/-- The window and the eventual property each certify every term from
+`period * lower` onward. All the arithmetic here is on abstract indices;
+no estimate or computability argument is needed for this step. -/
+private theorem certifyNonnegativeTail {sequence : ℕ → ℤ} {period lower upper : ℕ}
+    (periodPositive : 0 < period)
+    (casesByResidue : ∀ r, r < period →
+      (∀ q, lower ≤ q → 0 ≤ sequence (period * q + r)) ∨
+      ((∃ q, lower ≤ q ∧ q ≤ upper ∧ sequence (period * q + r) < 0) ∧
+        ∀ start, ∃ q, start ≤ q ∧ sequence (period * q + r) < 0))
+    (evidence :
+      (∀ m, period * lower ≤ m → m ≤ period * (upper + 1) → 0 ≤ sequence m) ∨
+      (∀ᶠ m in Filter.atTop, 0 ≤ sequence m)) :
+    ∀ m, period * lower ≤ m → 0 ≤ sequence m := by
+  intro m afterStart
+  have residueInRange : m % period < period := Nat.mod_lt m periodPositive
+  have quotientLarge : lower ≤ m / period :=
+    (Nat.le_div_iff_mul_le periodPositive).2 (by rw [Nat.mul_comm]; exact afterStart)
+  rcases casesByResidue (m % period) residueInRange with
+    nonnegative | ⟨boundedWitness, lateWitness⟩
+  · have atQuotient : 0 ≤ sequence (period * (m / period) + m % period) :=
+      nonnegative (m / period) quotientLarge
+    rwa [Nat.div_add_mod] at atQuotient
+  · exfalso
+    rcases evidence with passedWindow | eventuallyNonnegative
+    · -- The bounded witness fits in [period * lower, period * (upper + 1)].
+      obtain ⟨q, beyondLower, belowUpper, negative⟩ := boundedWitness
+      have insideLeft : period * lower ≤ period * q + m % period :=
+        (Nat.mul_le_mul_left period beyondLower).trans (Nat.le_add_right _ _)
+      have insideRight : period * q + m % period ≤ period * (upper + 1) := by
+        calc
+          period * q + m % period ≤ period * q + period :=
+            Nat.add_le_add_left residueInRange.le _
+          _ = period * (q + 1) := by rw [mul_add_one]
+          _ ≤ period * (upper + 1) := Nat.mul_le_mul_left period (Nat.succ_le_succ belowUpper)
+      exact (not_lt_of_ge (passedWindow _ insideLeft insideRight)) negative
+    · -- A single early negative would not suffice here. Request a new
+      -- witness beyond the eventual bound; period ≥ 1 ensures period * q + r ≥ q.
+      obtain ⟨threshold, nonnegativeFrom⟩ := Filter.eventually_atTop.1 eventuallyNonnegative
+      obtain ⟨q, beyondThreshold, negative⟩ := lateWitness threshold
+      have late : threshold ≤ period * q + m % period :=
+        (beyondThreshold.trans (Nat.le_mul_of_pos_left q periodPositive)).trans
+          (Nat.le_add_right _ _)
+      exact (not_lt_of_ge (nonnegativeFrom _ late)) negative
+
 -- Project 03 · P.M48845 · lines 62–147 · adapted
-set_option maxHeartbeats 400000 in
-/-- Build both decision procedures. We factor the shared division-with-remainder
-argument into `certifyTail`: either a successful window test or eventual
-nonnegativity suffices to certify every term from `L * K` onward. -/
+set_option maxHeartbeats 1000000 in
+/-- Build both decision procedures by applying the tail certificate to
+the computable bounds of each valid list input. -/
 theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by
   rintro promise ⟨classStart, classEnd, startComputable, endComputable, dichotomy⟩
 
@@ -177,61 +222,30 @@ theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by
       (loComputable : Computable lo) (hiComputable : Computable hi) :
       Computable fun input => checkNonnegativeInterval input (lo input) (hi input) :=
     intervalComputable.comp Computable.id (loComputable.pair hiComputable)
-  have globalTestComputable :=
+  let globalTest (input : List ℤ × List ℤ) := checkNonnegativeInterval input 0 (globalEnd input)
+  let ultimateTest (input : List ℤ × List ℤ) :=
+    checkNonnegativeInterval input (tailStart input) (tailEnd input)
+  have globalTestComputable : Computable globalTest :=
     checkWithBoundsComputable (fun _ => 0) globalEnd (Computable.const 0) globalEndComputable
-  have ultimateTestComputable :=
+  have ultimateTestComputable : Computable ultimateTest :=
     checkWithBoundsComputable tailStart tailEnd tailStartComputable tailEndComputable
 
-  -- Lines 92–114 and 119–147 share the same residue analysis.
   have certifyTail (coefficients initial : List ℤ)
       (validInput : ValidRecurrenceListInput coefficients initial)
       (promised : AllNonemptyClassesSatisfy promise coefficients.length
-        (forwardListRecurrenceTerm coefficients initial))
-      (evidence :
-        (∀ m, tailStart (coefficients, initial) ≤ m → m ≤ tailEnd (coefficients, initial) →
-          0 ≤ forwardListRecurrenceTerm coefficients initial m) ∨
-        (∀ᶠ m in Filter.atTop, 0 ≤ forwardListRecurrenceTerm coefficients initial m)) :
-      ∀ m, tailStart (coefficients, initial) ≤ m →
-        0 ≤ forwardListRecurrenceTerm coefficients initial m := by
-    intro m afterStart
-    let period := periodOf (coefficients, initial)
-    let lower := firstOf (coefficients, initial)
-    let upper := lastOf (coefficients, initial)
-    have periodPositive : 0 < period := Nat.factorial_pos _
-    have residueInRange : m % period < period := Nat.mod_lt m periodPositive
-    have quotientLarge : lower ≤ m / period :=
-      (Nat.le_div_iff_mul_le periodPositive).2 (by rw [Nat.mul_comm]; exact afterStart)
-    rcases listRecurrenceSignDichotomy dichotomy validInput promised residueInRange with
-      nonnegative | ⟨boundedWitness, lateWitness⟩
-    · have atQuotient : 0 ≤ forwardListRecurrenceTerm coefficients initial
-          (period * (m / period) + m % period) := nonnegative (m / period) quotientLarge
-      rwa [Nat.div_add_mod] at atQuotient
-    · exfalso
-      rcases evidence with passedWindow | eventuallyNonnegative
-      · -- The bounded witness fits in [L * K, L * (K' + 1)] for every r < L.
-        obtain ⟨q, beyondLower, belowUpper, negative⟩ := boundedWitness
-        have insideLeft : period * lower ≤ period * q + m % period :=
-          (Nat.mul_le_mul_left period beyondLower).trans (Nat.le_add_right _ _)
-        have insideRight : period * q + m % period ≤ period * (upper + 1) := by
-          calc
-            period * q + m % period ≤ period * q + period :=
-              Nat.add_le_add_left residueInRange.le _
-            _ = period * (q + 1) := by rw [mul_add_one]
-            _ ≤ period * (upper + 1) := Nat.mul_le_mul_left period (Nat.succ_le_succ belowUpper)
-        exact (not_lt_of_ge (passedWindow _ insideLeft insideRight)) negative
-      · -- A single early negative would not suffice here. Request a new
-        -- witness beyond the eventual bound; L ≥ 1 ensures L * q + r ≥ q.
-        obtain ⟨threshold, nonnegativeFrom⟩ := Filter.eventually_atTop.1 eventuallyNonnegative
-        obtain ⟨q, beyondThreshold, negative⟩ := lateWitness threshold
-        have late : threshold ≤ period * q + m % period :=
-          (beyondThreshold.trans (Nat.le_mul_of_pos_left q periodPositive)).trans
-            (Nat.le_add_right _ _)
-        exact (not_lt_of_ge (nonnegativeFrom _ late)) negative
+        (forwardListRecurrenceTerm coefficients initial)) :=
+    certifyNonnegativeTail
+      (sequence := forwardListRecurrenceTerm coefficients initial)
+      (period := periodOf (coefficients, initial))
+      (lower := firstOf (coefficients, initial)) (upper := lastOf (coefficients, initial))
+      (Nat.factorial_pos _) (fun _ inRange =>
+        listRecurrenceSignDichotomy dichotomy validInput promised inRange)
 
   constructor
   · -- Lines 87–114: the global test includes both the prefix and the window.
-    refine ⟨_, globalTestComputable, ?_⟩
+    refine ⟨globalTest, globalTestComputable, ?_⟩
     intro coefficients initial validInput promised
+    dsimp only [globalTest]
     rw [check_nonnegative_interval_iff]
     refine ⟨?_, fun nonnegative m _ _ => nonnegative m⟩
     intro passed m
@@ -245,8 +259,9 @@ theorem decideNonnegativityFromClassWindows : DichotomyImpliesDecision := by
       intro index _ beforeEnd
       exact passed index (Nat.zero_le _) (beforeEnd.trans coversWindow)
   · -- Lines 115–147: the window alone decides ultimate nonnegativity.
-    refine ⟨_, ultimateTestComputable, ?_⟩
+    refine ⟨ultimateTest, ultimateTestComputable, ?_⟩
     intro coefficients initial validInput promised
+    dsimp only [ultimateTest]
     rw [check_nonnegative_interval_iff]
     constructor
     · intro passed

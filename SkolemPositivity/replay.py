@@ -62,6 +62,7 @@ if __name__ == "__main__":
     passage = arguments.add_mutually_exclusive_group()
     passage.add_argument("--assembly", action="store_true", help="check the classification assembly")
     passage.add_argument("--decisions", action="store_true", help="check the finite decision procedures")
+    passage.add_argument("--core", action="store_true", help="check the core with both arithmetic inputs explicit")
     arguments.add_argument(
         "--plan", action="store_true", help="list the teaching and library modules without building"
     )
@@ -70,6 +71,8 @@ if __name__ == "__main__":
         target = "SkolemPositivity.CheckClassificationAssembly"
     elif args.decisions:
         target = "SkolemPositivity.CheckDecisionsFromClassWindows"
+    elif args.core:
+        target = "SkolemPositivity.CheckCoreStatement"
     else:
         target = "SkolemPositivity.CheckPublishedStatement"
     if args.plan:

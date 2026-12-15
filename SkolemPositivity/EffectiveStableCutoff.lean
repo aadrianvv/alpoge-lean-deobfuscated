@@ -22,8 +22,10 @@ sign-agreement threshold, which transfers the conclusion from the
 dominant part to the recurrence.
 
 Source: Levent Alpöge, Anonymous and Claude, project-03, P.M74638.
-The adapted proofs keep both theorem types. In the first, the algebraic lift,
-the torus cutoff, its uniform bound, and the sign transfer are separate steps.
+The cutoff proof retains its source type and separates the algebraic lift,
+the torus cutoff, its uniform bound, and the sign transfer. The final assembly
+takes the two proven arithmetic estimates as explicit inputs to avoid
+importing their proofs here.
 The reversible reading is `Edition/P/Roth/E/EffectiveStableThreshold.lean`.
 -/
 
@@ -221,13 +223,19 @@ theorem stableCutoffFromBounds
     positiveProduct
 
 -- Project 03 · P.M74638 · lines 129–134 · adapted
-/-- The two input bounds are computable, so their combined stable cutoff is too. -/
-theorem existsComputableStableCutoff : StableThresholdEffective := by
+/-- The arithmetic estimates supply a computable sign threshold.
+Combine it with the computable bound for the algebraic data. -/
+theorem existsComputableStableCutoffFromArithmetic
+    (infinitePlaceBounds : ComputableInfinitePlaceSumBounds)
+    (discriminantBounds : ComputableGeneratorDiscriminantBounds) :
+    StableThresholdEffective := by
   have canonicalClasses : ClassFormCanonical :=
     classFormCanonicalOfUniqueness complexExponentialPolynomialsIndependent existsClassFormDecomposition
-  obtain ⟨B, computableDataBound, dataBound⟩ := effectiveAlgebraicClassDataBound
+  have effectiveData : AlgebraicDataBoundEffective := effectiveAlgebraicClassDataBound
   obtain ⟨N, computableSignBound, signAgreement⟩ :=
-    computableSignAgreement canonicalClasses effectiveAlgebraicClassDataBound
+    computableSignAgreementFromArithmetic infinitePlaceBounds discriminantBounds
+      canonicalClasses effectiveData
+  obtain ⟨B, computableDataBound, dataBound⟩ := effectiveData
   refine ⟨effectiveCutoffBound B N,
     computable_effective_cutoff_bound computableDataBound computableSignBound, ?_⟩
   exact stableCutoffFromBounds complexExponentialPolynomialsIndependent canonicalClasses dataBound signAgreement

@@ -1,4 +1,4 @@
-name: Skolem Positivity replay
+name: Skolem Positivity teaching core
 on:
   push:
     branches: [dot-skolem-positivity]
@@ -8,7 +8,7 @@ on:
       - '.github/workflows/dot-skolem-positivity.yml'
   workflow_dispatch:
 concurrency:
-  group: dot-skolem-teaching
+  group: dot-skolem-teaching-core
   cancel-in-progress: true
 permissions:
   contents: read
@@ -37,5 +37,7 @@ jobs:
           df -h .
       - name: Check the classification assembly against its original type
         run: python3 SkolemPositivity/replay.py --assembly
-      - name: Build and audit the complete teaching statement
-        run: python3 SkolemPositivity/replay.py
+      - name: Check the teaching core with the two arithmetic inputs explicit
+        run: python3 SkolemPositivity/replay.py --core
+      - name: Compare all three finite-decision declarations
+        run: python3 SkolemPositivity/replay.py --decisions

@@ -28,7 +28,7 @@ by a successful comparison and axiom replay.
 | Assemble the classification and the bounded-order result | P.M44675 | [ClassificationAssembly](ClassificationAssembly.lean) |
 | Turn a valid coefficient list into a recurrence with a uniform height bound | P.M34347 | [ListToBoundedRecurrence](ListToBoundedRecurrence.lean) |
 | Reduce simple recurrence inputs to dominant degree zero | P.M30657 | [SimpleRecurrences](SimpleRecurrences.lean) |
-| Assemble the ten conclusions at the published type | P.M19548, P.M40932, Statements.SkolemPositivityProved | [PublishedStatement](PublishedStatement.lean) |
+| Assemble the ten conclusions with two arithmetic inputs, then discharge them | P.M19548, P.M40932, Statements.SkolemPositivityProved | [CoreStatement](CoreStatement.lean), [ArithmeticInputs](ArithmeticInputs.lean), [PublishedStatement](PublishedStatement.lean) |
 
 The two end products are different Boolean algorithms: the global test
 inspects from index zero, whereas the ultimate test starts at the uniform

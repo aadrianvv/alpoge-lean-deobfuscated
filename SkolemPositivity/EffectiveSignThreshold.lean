@@ -1,5 +1,3 @@
-import P.Roth.S.SubspaceArithmeticCorollaries
-import P.Roth.S.SimpleRecurrenceStepData
 import SkolemPositivity.ClassFormUniqueness
 import SkolemPositivity.CoefficientIndependence
 import SkolemPositivity.DominantPartInvariance
@@ -19,10 +17,11 @@ conjugation symmetry to show that **c * T** is real. Neither `c` nor `T`
 is assumed real separately. The conclusion is strict agreement of signs,
 not eventual nonnegativity.
 
-Adapted from project-03, P.M05302. Both public theorems retain their source
-types. The adaptation isolates the final sign argument and factors the
-common denominator once for any set of indices. The reversible version is
-in `Edition/P/Roth/E/EffectiveSignThreshold.lean`.
+Adapted from project-03, P.M05302. The sign comparison retains its source
+type. The cutoff construction takes its two computable arithmetic inputs
+explicitly; `SkolemPositivity.ArithmeticInputs` supplies the archive proofs
+and recovers the original effective-cutoff theorem type. The reversible
+version is in `Edition/P/Roth/E/EffectiveSignThreshold.lean`.
 -/
 
 namespace SkolemPositivityTeaching
@@ -193,12 +192,15 @@ theorem signAgreementFromBounds
   rw [dominantValue, sequenceValue]
   exact sameSignAfterScaling (inv_ne_zero embeddedDenominatorNonzero) dominantReal smallerRemainder
 
--- Project 03 · P.M05302 · lines 109–116 · adapted
-theorem computableSignAgreement (canonicalClasses : ClassFormCanonical)
+-- The cutoff construction of P.M05302, lines 109–116, with the two
+-- imported arithmetic facts factored out as inputs.
+theorem computableSignAgreementFromArithmetic
+    (infinitePlaceBounds : ComputableInfinitePlaceSumBounds)
+    (discriminantBounds : ComputableGeneratorDiscriminantBounds)
+    (canonicalClasses : ClassFormCanonical)
     (effectiveData : AlgebraicDataBoundEffective) : ComputableSignAgreementThreshold := by
-  obtain ⟨sumBound, sumComputable, sumEstimate⟩ := simple_data_computable
-  obtain ⟨discriminantBound, discriminantComputable, discriminantEstimate⟩ :=
-    cube_bound_computable_exists
+  obtain ⟨sumBound, sumComputable, sumEstimate⟩ := infinitePlaceBounds
+  obtain ⟨discriminantBound, discriminantComputable, discriminantEstimate⟩ := discriminantBounds
   obtain ⟨dataBound, dataComputable, boundedData⟩ := effectiveData
   -- The witness depends only on order and height, not on the residue or its form.
   refine ⟨fun order height => combinedGapThreshold
