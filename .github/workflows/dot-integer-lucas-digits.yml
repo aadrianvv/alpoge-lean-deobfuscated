@@ -1,0 +1,52 @@
+name: Integer Lucas digit removal teaching replay
+on:
+  push:
+    branches: [dot-integer-lucas-digits]
+    paths:
+      - 'PrimeDigitArithmetic/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-integer-lucas-digits.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-integer-lucas-digits
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/lucas-digit-mathlib-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Check digit removal against both Edition copies
+        shell: bash
+        run: |
+          lake build '+P.PrimeCoordinates.P.PrimePowerBinomialReduction:olean' \
+            '+P.PrimeCoordinates.P.PrimePowerBinomialIdentities:olean'
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          mkdir -p "$tmp/PrimeDigitArithmetic"
+          lake env sh -ec '
+            export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
+            strict_lean() { lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 "$@"; }
+            strict_lean -o "$1/PrimeDigitArithmetic/PrimeDigits.olean" PrimeDigitArithmetic/PrimeDigits.lean
+            strict_lean PrimeDigitArithmetic/CheckPrimeDigits.lean
+          ' sh "$tmp"
+          python3 scripts/check.py
