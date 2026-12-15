@@ -51,7 +51,7 @@ theorem finitePlaceValueIsNormPower (place : FinitePlace F) {value : F} (nonzero
   have valuationNonzero : valuationValue ≠ 0 :=
     (Valuation.ne_zero_iff _).mpr nonzero
   -- The normalization sends a nonzero discrete value to a power of the ideal norm.
-  refine ⟨WithZero.log valuationValue, ?_⟩
+  refine ⟨Multiplicative.toAdd (WithZero.unzero valuationNonzero), ?_⟩
   rw [← FinitePlace.norm_embedding_eq, FinitePlace.norm_embedding',
     WithZeroMulInt.toNNReal_neg_apply _ valuationNonzero, NNReal.coe_zpow, NNReal.coe_natCast]
   rfl
