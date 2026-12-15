@@ -60,6 +60,7 @@ Use the name in the first column in place of `Doubling`.
 | `Notes/SkolemOrderInduction` | [How can a periodic zero-set bound survive a drop in recurrence order?](Notes/SkolemOrderInduction/README.md) |
 | `Notes/SkolemCutoffComputability` | [How can the Skolem period and both cutoffs be computed from A and C?](Notes/SkolemCutoffComputability/README.md) |
 | `Notes/ExplicitSkolemTowerCutoff` | [How do both internal Skolem cutoffs fit under the published tower bound?](Notes/ExplicitSkolemTowerCutoff/README.md) |
+| `Notes/RecurrenceCoefficientTowerTail` | [How do the two recurrence terms fit under one tower bound?](Notes/RecurrenceCoefficientTowerTail/README.md) |
 | `Notes/SkolemClassIndexCutoff` | [Why can neither kind of late zero survive in a residue class?](Notes/SkolemClassIndexCutoff/README.md) |
 | `Notes/SkolemResidueGrouping` | [How are recurrence terms grouped on a residue class?](Notes/SkolemResidueGrouping/README.md) |
 | `SkolemPositivity` | [What decision tests follow from an effective class dichotomy?](SkolemPositivity/README.md) |
