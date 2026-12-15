@@ -1,4 +1,5 @@
 import P.Roth.R.RecurrenceZeroBoundAssembly
+import P.Roth.R.RecurrenceZeroIndexAssembly
 import P.Roth.E.ExponentialPolynomialInterpolationBounds
 import P.Roth.E.ExponentialPolynomialProgressionBounds
 import P.Roth.S.ShiftOperatorRecurrenceSolutions
