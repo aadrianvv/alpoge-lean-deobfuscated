@@ -1,0 +1,67 @@
+import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+import Mathlib.Topology.Algebra.MvPolynomial
+import P.Hyperbolicity.M.MonicRootLocationBounds
+import P.Hyperbolicity.N.NonzeroPolynomialNearPoint
+import all Notes.NearbySpecializedRoots.Proof
+import Lean
+
+open Filter Topology Polynomial
+
+namespace NearbySpecializedRootsArchiveReplay
+
+universe u v
+
+variable {k : Type u} {A : Type v} [Field k] [Algebra k ℂ] [CommRing A] [domainA : IsDomain A]
+  [Algebra k A] {s : ℕ} [Algebra (MvPolynomial (Fin s) k) A]
+  [IsScalarTower k (MvPolynomial (Fin s) k) A]
+
+local notation "w154765" =>
+  ArithmeticCore.Hyperbolic2.ComplexPointApproximation.exists_near_eval_ne_zero
+local notation "w697409" =>
+  ArithmeticCore.Hyperbolic2.ComplexPointApproximation.exists_root_near_of_eval_lt_pow
+
+-- INSERT P.M21594:18-36
+
+set_option linter.unusedSectionVars false in
+include domainA in
+theorem archivedEarlySelection [IsDomain (MvPolynomial (Fin s) k)]
+    [IsIntegrallyClosed (MvPolynomial (Fin s) k)] [Algebra.IsIntegral (MvPolynomial (Fin s) k) A]
+    (z : A →ₐ[k] ℂ) (u : A) (N : MvPolynomial (Fin s) k) (hN : N ≠ 0) :
+    let c : Fin s → ℂ := fun i =>
+      z (algebraMap (MvPolynomial (Fin s) k) A (MvPolynomial.X i))
+    let Q := minpoly (MvPolynomial (Fin s) k) u
+    ∀ m : ℕ, ∃ y : Fin s → ℂ, ∃ r : ℂ, dist y c < 1 / (m + 1) ∧
+      MvPolynomial.eval y (N.map (algebraMap k ℂ)) ≠ 0 ∧
+      (Q.map (w021680 y)).IsRoot r ∧ dist r (z u) < 1 / (m + 1) := by
+  classical
+-- INSERT P.M21594:47-76
+  exact w424931
+
+end NearbySpecializedRootsArchiveReplay
+
+universe u v
+
+set_option smartUnfolding false in
+example :
+    (type_of% @NearbySpecializedRoots.existsBaseAndRootNear.{u,v}) =
+      (type_of% @NearbySpecializedRootsArchiveReplay.archivedEarlySelection.{u,v}) := rfl
+
+open Lean in
+run_cmd do
+  let rec binderModes : Expr → List BinderInfo
+    | .forallE _ _ body mode => mode :: binderModes body
+    | _ => []
+  let original := ``NearbySpecializedRootsArchiveReplay.archivedEarlySelection
+  let readable := ``NearbySpecializedRoots.existsBaseAndRootNear
+  let originalInfo ← getConstInfo original
+  let readableInfo ← getConstInfo readable
+  unless originalInfo.isTheorem && readableInfo.isTheorem &&
+      originalInfo.levelParams.length == readableInfo.levelParams.length &&
+      binderModes originalInfo.type == binderModes readableInfo.type do
+    throwError "Unexpected theorem kind or binder mode"
+  let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for name in [original, readable] do
+    let used ← collectAxioms name
+    unless used.all (fun axiomName => allowed.contains axiomName) do
+      throwError "Unexpected axioms in {name}: {used}"
+  logInfo "Checked the exact archived early selection type, binder modes, and both axiom sets."
