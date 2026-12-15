@@ -1,0 +1,47 @@
+name: Replay progression divisibility and smooth radicals
+on:
+  push:
+    branches: [dot-record-progression-divisibility]
+    paths:
+      - 'Notes/ProgressionDivisibility/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-record-progression-divisibility.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-record-progression-divisibility
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-record-progression-divisibility-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Replay the full teaching argument and record its input fingerprint
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check_examples.py Notes/ProgressionDivisibility --plan
+          lake env python3 scripts/check_examples.py Notes/ProgressionDivisibility --record
+          python3 scripts/check.py
+          echo RECEIPTS_BEGIN
+          grep -E '^Notes/ProgressionDivisibility[[:space:]]' data/example-checks.tsv
+          echo RECEIPTS_END
