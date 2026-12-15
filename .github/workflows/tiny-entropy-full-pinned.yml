@@ -1,0 +1,82 @@
+name: Tiny entropy chapter pinned replay (fork only)
+
+on:
+  push:
+    branches:
+      - dot-tiny-entropy-full-verify
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: ${{ github.repository == 'aadrianvv/alpoge-lean-deobfuscated' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE_SHA: 299d4d5f8e64d1bbcc0105a883349daff3208a11
+      SOURCE_SHA: 64a1a2d8529dd40acf082ee55f5091ae7c6ac52b
+      WORKFLOW_SHA: ${{ github.sha }}
+      RECEIPT_DIR: ${{ runner.temp }}/tiny-entropy-receipt
+      MEMBER_DIR: ${{ runner.temp }}/tiny-entropy-archive-members
+    steps:
+      - name: Require immutable proof commit
+        shell: bash
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+      - name: Check out verification-only recipe
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: verify-branch
+          persist-credentials: false
+          sparse-checkout: verification/tiny-entropy
+      - name: Check out the exact proof-only commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: chapter
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire the five original member bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$MEMBER_DIR"
+          mirror=https://raw.githubusercontent.com/Deicyde/alpoge-dec14/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-03/src/P
+          for member in M16015 M46938 M77800 M79585 M81364; do
+            staged="verify-branch/verification/tiny-entropy/members/$member.lean"
+            if [ -f "$staged" ]; then
+              cp "$staged" "$MEMBER_DIR/$member.lean"
+            else
+              curl --fail --show-error --silent --location --proto '=https' --tlsv1.2 \
+                --retry 3 --retry-all-errors --connect-timeout 10 --max-time 40 \
+                --output "$MEMBER_DIR/$member.lean" "$mirror/$member.lean"
+            fi
+          done
+      - name: Set up locked Lean and official Mathlib cache, no default build
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: chapter
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+      - name: Verify all six comparisons under the pinned compiler
+        working-directory: chapter
+        shell: bash
+        run: |
+          bash ../verify-branch/verification/tiny-entropy/run-pinned-receipt.sh
+          test -s "$RECEIPT_DIR/SUCCESS.txt"
+          cd "$RECEIPT_DIR"
+          sha256sum -c checksums.sha256
+      - name: Retain receipt or failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tiny-entropy-pinned-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tiny-entropy-receipt
+          if-no-files-found: warn
+          retention-days: 30
