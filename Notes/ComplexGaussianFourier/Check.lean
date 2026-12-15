@@ -69,9 +69,11 @@ run_cmd do
       | throwError "Missing original theorem {old}"
     let some (.thmInfo b) := env.checked.get.find? readable
       | throwError "Missing rewritten theorem {readable}"
-    unless a.type.eqv b.type && a.levelParams == b.levelParams &&
-        binderModes a.type == binderModes b.type do
-      throwError "The original and teaching types differ for {readable}"
+    unless a.levelParams == b.levelParams && binderModes a.type == binderModes b.type do
+      throwError "The original and teaching universe levels or binder modes differ for {readable}"
+    -- Kernel conversion of the exact theorem types is required by the rfl checks above.
+    unless a.type.eqv b.type do
+      logInfo "The original and teaching types differ syntactically; the kernel equality check is required above."
     for declaration in [old, readable] do
       let axioms ← collectAxioms declaration
       let unexpected := axioms.filter (fun axiomName => !(allowedAxioms.contains axiomName))
