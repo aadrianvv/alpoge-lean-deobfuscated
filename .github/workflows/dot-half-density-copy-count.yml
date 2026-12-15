@@ -1,0 +1,57 @@
+name: Tagged conditional copies teaching replay
+on:
+  push:
+    branches: [dot-half-density-copy-count]
+    paths:
+      - 'ErdosSzemeredi/**'
+      - 'lakefile.toml'
+      - '.github/workflows/dot-half-density-copy-count.yml'
+  workflow_dispatch:
+concurrency:
+  group: dot-half-density-copy-count
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v\([0-9][0-9.]*\)$|\1|p' lean-toolchain)
+          test -n "$version"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" |
+            tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib build objects
+        run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/dot-half-density-copy-count-cache"
+          lean --version
+          lake exe cache get Mathlib
+          rm -rf -- "$MATHLIB_CACHE_DIR"
+          df -h .
+      - name: Replay the teaching proof packet and exact type checker
+        shell: bash
+        run: |
+          (
+          set -eu
+          packet="$PWD"
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.34.1'
+          lake build +P.Consequences.C.ConditionalCopyFibreCounting
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 'd13f23b723b8a846827a245b89c10fc7d3f11612'
+          out=$(mktemp -d)
+          trap 'rm -rf "$out"' EXIT
+          mkdir -p "$out/ErdosSzemeredi"
+          lake env sh -ec '
+            export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
+            cd "$2"
+            lean -o "$1/ErdosSzemeredi/ConditionalCopyHalfDensity.olean" ErdosSzemeredi/ConditionalCopyHalfDensity.lean
+            lean ErdosSzemeredi/CheckConditionalCopyHalfDensity.lean
+          ' sh "$out" "$packet"
+          )
+          python3 scripts/check.py
