@@ -20,11 +20,11 @@ private theorem tor_smul_eq_of_cancels_on_steps {n : GradingRep Ω} {y : Ω.F} (
   smul_eq_self_of_stab fun a => GradingRep.stab_diagonal (h a) _
 
 theorem map_filt_witt_torus_smul {M : FiniteRankModel.{0} (PrimeFieldClosure p)} {φ : Ω.toSubmoduleModel.Hom M.toSubmoduleModel} (h : FiniteRankModel.PreservesDim φ) (D : ℕ) (x : ResidueClosureWittVectors p) (y : Ω.F) :
-    mapFilt h (unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D x) • y) = unitAction2 (wittTorusProduct (fun z => (X.importedPlaneHeightTheorem z).map h) D x) • mapFilt h y := by
+    mapFilt h (unitAction2 (wittTorusProduct X.slopeGrading D x) • y) = unitAction2 (wittTorusProduct (fun z => (X.slopeGrading z).map h) D x) • mapFilt h y := by
   rw [mapFilt_unitAction]
   congr 2
   rw [wittTorusProduct, wittTorusProduct, map_list_prod, List.map_ofFn]
-  exact congrArg (fun f => (List.ofFn f).prod) (funext fun j => map_conjugatedTorusPair X.importedPlaneHeightTheorem D h _ _)
+  exact congrArg (fun f => (List.ofFn f).prod) (funext fun j => map_conjugatedTorusPair X.slopeGrading D h _ _)
 
 private theorem teichmuller_neg_one_of_ne_two (hp : p ≠ 2) : WittVector.teichmuller p (-1 : PrimeFieldClosure p) = -1 := by
   have sq : WittVector.teichmuller p (-1 : PrimeFieldClosure p) * WittVector.teichmuller p (-1 : PrimeFieldClosure p) = 1 := by
@@ -55,7 +55,7 @@ theorem inverse_frobenius_pow (D : ℕ) (t : PrimeFieldClosure p) : inverseItera
   rw [inverseIterateFrobenius, ← iterateFrobenius_def, ← iterateFrobeniusEquiv_apply, RingEquiv.apply_symm_apply]
 
 theorem witt_torus_teichmuller_eq_pair (D : ℕ) (t : PrimeFieldClosure p) :
-    wittTorusProduct X.importedPlaneHeightTheorem D (WittVector.teichmuller p (inverseIterateFrobenius (D + m) t)) = conjugatedTorusPair X.importedPlaneHeightTheorem D 1 (inverseIterateFrobenius D t) := by
+    wittTorusProduct X.slopeGrading D (WittVector.teichmuller p (inverseIterateFrobenius (D + m) t)) = conjugatedTorusPair X.slopeGrading D 1 (inverseIterateFrobenius D t) := by
   rw [wittTorusProduct, List.ofFn_succ, List.prod_cons, List.prod_eq_one, mul_one]
   · simp only [Fin.val_zero, pow_zero, WittVector.teichmuller_coeff_zero, Nat.add_sub_cancel, Nat.sub_zero,
       inverse_frobenius_add_pow]
@@ -66,7 +66,7 @@ theorem witt_torus_teichmuller_eq_pair (D : ℕ) (t : PrimeFieldClosure p) :
 
 theorem tensor_pow_half_pair_eq_torus_smul (D : ℕ) (τ : PrimeFieldClosure p) :
     X.scale2 D [((2⁻¹ : ZMod (p ^ (m + 1))) • basisVector 1, τ), (-((2⁻¹ : ZMod (p ^ (m + 1))) • basisVector 1), -τ)] =
-      unitAction2 (conjugatedTorusPair X.importedPlaneHeightTheorem D 1 τ) • X.ζ (toFamily2 (basisVector 0)) := by
+      unitAction2 (conjugatedTorusPair X.slopeGrading D 1 τ) • X.ζ (toFamily2 (basisVector 0)) := by
   rw [TorusOrbits.torusPair_eq_signed_shears, one_mul, TorusOrbits.scale2, TorusOrbits.levelProduct]
   simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
 
@@ -194,7 +194,7 @@ private theorem inv_tor_smul_eq_of_cancels_on_steps {n : GradingRep Ω} {y : Ω.
   rw [map_inv, inv_smul_eq_iff, tor_smul_eq_of_cancels_on_steps h]
 
 theorem fin_coord_approx_of_word_congruence (hp : p ≠ 2) (hX : WordCongruenceApproximation X) (t : (PrimeFieldClosure p)ˣ) :
-    HasGeometricApproximation p (fun D => unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D (WittVector.teichmuller p (inverseIterateFrobenius (D + m) (t : PrimeFieldClosure p)))) •
+    HasGeometricApproximation p (fun D => unitAction2 (wittTorusProduct X.slopeGrading D (WittVector.teichmuller p (inverseIterateFrobenius (D + m) (t : PrimeFieldClosure p)))) •
         X.ζ (toFamily2 (basisVector 0)) ⊞₂ X.ζ (toFamily2 ((p : ZMod (p ^ (m + 1))) • basisVector 1))) (TwistedBlockOrbits.orbitPoint2 X 0 1 (t : PrimeFieldClosure p)) := by
   have hZetaCondition : (X.coordGrading 0).CancelsOnSteps (X.ζ (toFamily2 ((p : ZMod (p ^ (m + 1))) • basisVector 1))) := by
     rw [← X.base_grading_zero]
@@ -212,7 +212,7 @@ theorem fin_coord_approx_of_word_congruence (hp : p ≠ 2) (hX : WordCongruenceA
   rw [e, inverse_frobenius_pow, hR] at hOrbitRelation
   have hw : X.scale2 D (inverseFrobeniusWord D [((2⁻¹ : ZMod (p ^ (m + 1))) • (basisVector 1 : LevelVector p m), (t : PrimeFieldClosure p)),
       (-((2⁻¹ : ZMod (p ^ (m + 1))) • basisVector 1), -(t : PrimeFieldClosure p))]) =
-      unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D (WittVector.teichmuller p (inverseIterateFrobenius (D + m) (t : PrimeFieldClosure p)))) • X.ζ (toFamily2 (basisVector 0)) := by
+      unitAction2 (wittTorusProduct X.slopeGrading D (WittVector.teichmuller p (inverseIterateFrobenius (D + m) (t : PrimeFieldClosure p)))) • X.ζ (toFamily2 (basisVector 0)) := by
     rw [witt_torus_teichmuller_eq_pair, ← tensor_pow_half_pair_eq_torus_smul]
     simp [inverseFrobeniusWord, inverseIterateFrobenius]
   rw [hw] at hD

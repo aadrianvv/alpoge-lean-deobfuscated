@@ -124,7 +124,7 @@ private theorem exists_separating_expansions {σ : Type} [Fintype σ] {Γ : σ �
       ∀ β ≠ α, ∀ x : W.M.F, Invariant2 (Z β) x → ∃ J, Disjoint (B α).I J ∧ SupportedOn J ((B α).g⁻¹ • x) := by
   obtain ⟨g, I, hI, dep⟩ := h.exists_injective_variable_code
   have on : ∀ α (x : W.M.F), Invariant2 (Z α) x → SupportedOn (I α) (g⁻¹⁻¹ • x) := fun α x hx => by
-    rw [inv_inv]; exact (hx.smul g).supportedOn_empty (dep α)
+    rw [inv_inv]; exact (hx.smul g).supported_on_of_depends_on (dep α)
   exact ⟨fun α => ⟨g⁻¹, I α⟩, fun α => ⟨on α, fun β hβ x hx => ⟨I β, hI hβ.symm, on β x hx⟩⟩⟩
 
 private def listBoxSum {σ : Type} (l : List σ) (u : σ → W.M.F) : W.M.F := (l.map u).foldr (· ⊞₂ ·) 0

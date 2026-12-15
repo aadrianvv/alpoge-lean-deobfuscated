@@ -1,0 +1,15 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M28370	13	w439130.w873140.w870226	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.length_inf_le_of_split	RationalAbc/LocalEstimate/RelativeCoordinate.lean	26
+project-11	P.M28370	30	w439130.w873140.w750709	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.measurableSet_forall_coordinates	RationalAbc/LocalEstimate/RelativeCoordinate.lean	43
+project-11	P.M28370	38	w439130.w873140.w416304	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.image_aeval_le_of_killed	RationalAbc/LocalEstimate/RelativeCoordinate.lean	51
+project-11	P.M28370	49	w439130.w873140.w242075	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.image_aeval_le_of_stable	RationalAbc/LocalEstimate/RelativeCoordinate.lean	62
+project-11	P.M28370	61	w439130.w873140.w841902	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.image_project_le_of_graded	RationalAbc/LocalEstimate/RelativeCoordinate.lean	74
+project-11	P.M28370	70	w439130.w873140.w877779	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.length_project_aeval_eq	RationalAbc/LocalEstimate/RelativeCoordinate.lean	83
+project-11	P.M28370	118	w439130.w873140.w095085	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.coordinateWeight_add_single	RationalAbc/LocalEstimate/RelativeCoordinate.lean	131
+project-11	P.M28370	130	w439130.w873140.w210395	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.shift_pow_project_single	RationalAbc/LocalEstimate/RelativeCoordinate.lean	143
+project-11	P.M28370	138	w439130.w873140.w229621	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.image_gridRange_le_of_coordinate_shift	RationalAbc/LocalEstimate/RelativeCoordinate.lean	151
+project-11	P.M28370	150	w439130.w873140.w250036	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.coordinateKernelBound	RationalAbc/LocalEstimate/RelativeCoordinate.lean	163
+project-11	P.M43350	14	w439130.w873140.w045199	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.kernel_and_image_of_product	RationalAbc/LocalEstimate/RelativeBox.lean	28
+project-11	P.M43350	47	w439130.w873140.w962067	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.shift_pow_project_smul	RationalAbc/LocalEstimate/RelativeBox.lean	61
+project-11	P.M43350	55	w439130.w873140.w546481	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.image_shifted_box_le_insert	RationalAbc/LocalEstimate/RelativeBox.lean	69
+project-11	P.M43350	83	w439130.w873140.w824233	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.boxKernelLowerBound	RationalAbc/LocalEstimate/RelativeBox.lean	97

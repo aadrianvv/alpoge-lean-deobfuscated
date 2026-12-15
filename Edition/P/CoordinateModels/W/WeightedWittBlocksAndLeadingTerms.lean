@@ -54,7 +54,7 @@ abbrev relativeDimensionGain (d : WittPolynomials.CoordIndex dep → ℕ) (β : 
 
 private theorem epsilon_le_one_hundredth : S.P.ε ≤ 1 / 100 := by
   have h : (0 : ℝ) ≤ Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε := mul_nonneg (Nat.cast_nonneg _) S.ok.ε_pos.le
-  linarith [S.ok.epsilon_le_one_hundredth]
+  linarith [S.ok.scaled_card_mul_epsilon_le_one]
 private theorem delta_pos : 0 < S.P.Δ := pos_of_mul_pos_left (by linarith [S.ok.hundred_le_lam]) S.ok.ε_pos.le
 private theorem prime_cast_pos : (0 : ℝ) < S.p := Nat.cast_pos.2 S.hp.out.pos
 theorem N_pos : 0 < S.P.N := pos_of_mul_pos_left (by linarith [S.ok.delta_eq_eps_mul_N, S.delta_pos]) S.ok.ε_pos.le
@@ -97,7 +97,7 @@ theorem relativeMass_simplex_error : |S.X.relativeMass S.P - S.P.r * volume.real
 private theorem simplex_mass_le_twice_relativeMass : S.P.r * volume.real (simplex (WittPolynomials.CoordIndex dep) S.P.N) ≤ 2 * S.X.relativeMass S.P := by
   have h := (abs_le.1 S.relativeMass_simplex_error).1
   have hWitness := (mul_pos S.ok.r_pos (simplex_volume_pos (B := WittPolynomials.CoordIndex dep) S.N_pos)).le
-  have hε : 10 * Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε ≤ 1 / 2 := by linarith [S.ok.epsilon_le_one_hundredth, S.ok.ε_pos]
+  have hε : 10 * Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε ≤ 1 / 2 := by linarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos]
   linarith [mul_le_mul_of_nonneg_right hε hWitness]
 theorem relativeMass_pos : 0 < S.X.relativeMass S.P := by
   linarith [S.simplex_mass_le_twice_relativeMass, mul_pos S.ok.r_pos (simplex_volume_pos (B := WittPolynomials.CoordIndex dep) S.N_pos)]
@@ -106,7 +106,7 @@ theorem box_mass_le_twice_relativeMass : S.P.r * S.P.Δ ^ Fintype.card (WittPoly
   rcases Nat.eq_zero_or_pos (Fintype.card (WittPolynomials.CoordIndex dep)) with h | h
   · rw [h, pow_zero, pow_zero]
   · refine pow_le_pow_left₀ S.delta_pos.le ?_ _
-    have hε : S.P.ε * Fintype.card (WittPolynomials.CoordIndex dep) ≤ 1 := by nlinarith [S.ok.epsilon_le_one_hundredth, S.ok.ε_pos, Nat.cast_pos (α := ℝ).2 h]
+    have hε : S.P.ε * Fintype.card (WittPolynomials.CoordIndex dep) ≤ 1 := by nlinarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos, Nat.cast_pos (α := ℝ).2 h]
     rw [le_div_iff₀ (Nat.cast_pos.2 h), S.ok.delta_eq_eps_mul_N]
     nlinarith [S.N_pos]
 

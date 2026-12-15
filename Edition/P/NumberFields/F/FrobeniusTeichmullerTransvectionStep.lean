@@ -57,7 +57,7 @@ theorem transvection_step_holds : IdentityDepthWitnessOfBlockTorus := by
   obtain ⟨b, hb⟩ := act (fun _ : Unit => (j : ℕ)) (fun _ => j.2) (pairCoordinates Z α γ) (pairCoordinates_nondegenerate hPairCondition hαγ)
   set X := b.X ()
   have hX : WordCongruenceApproximation X := limitParam p _ _ _ X hp
-  have hMapUpEqMapFilt : ((X.importedPlaneHeightTheorem 0).map (b.size2 ())).up = mapFilt (b.size2 ()) (X.ζ (toFamily2 (basisVector 0))) := by
+  have hMapUpEqMapFilt : ((X.slopeGrading 0).map (b.size2 ())).up = mapFilt (b.size2 ()) (X.ζ (toFamily2 (basisVector 0))) := by
     simp [GradingRep.map, TorusOrbits.slope_grading_up, CoordinateModels.linearCombo]
   have fibre : ∀ t : PrimeFieldClosure p, mapFilt (b.size2 ()) (TwistedBlockOrbits.orbitPoint2 X 0 1 (t : OnePoint (PrimeFieldClosure p))) =
       ξ Z (rowShear α γ (WittVector.teichmuller p t) 1) (adjacentPairWeights α γ j) := by

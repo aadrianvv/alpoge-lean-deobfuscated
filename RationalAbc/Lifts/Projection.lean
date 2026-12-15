@@ -6,8 +6,8 @@ import Mathlib.Topology.MetricSpace.Lipschitz
 /-!
 # Closest-point projection in Hadamard spaces
 
-Reading edition of MIT Project 11. The geometric inputs are `P.M03765`,
-`P.M08623`, and the projection estimates used in `P.M29940`.
+Reading edition of Alpöge–Anonymous–Claude, project 11. The inputs include
+`P.M03765`, `P.M08623` and the projection estimates used in `P.M29940`.
 
 The CN inequality controls the distance between two approximate minimizers.
 Completeness then gives a closest point. Geodesic convexity lets us compare
@@ -97,8 +97,8 @@ theorem quadrilateral_inequality (a b c d : X) :
   rw [dist_comm d c] at hd
   nlinarith [sq_nonneg (dist b m - dist d m)]
 
--- Project 11 · P.M03765 · lines 21–23
--- Project 11 · P.M77540 · lines 110–123
+-- Subdivision proof helper for Project 11 · P.M03765 · lines 21–23
+-- Compare the weighted proof in Project 11 · P.M77540 · lines 110–123
 /-- One subdivision step improves a uniform four-point error bound.
 
 Write `a` and `b` for the lengths of the two segments, with `b ≤ a`.
@@ -172,7 +172,7 @@ private theorem reshetnyak_improve_ordered (e : ℝ) (he : 0 ≤ e)
         mul_nonneg ha hb]
     nlinarith
 
--- Project 11 · P.M03765 · lines 21–23
+-- Subdivision proof helper for Project 11 · P.M03765 · lines 21–23
 /-- Iterated subdivision gives a geometric sequence of four-point bounds.
 
 The initial estimate follows from the quadrilateral inequality. Symmetry
@@ -455,8 +455,8 @@ theorem proj_idempotent (hK : ClosedConvex K) (z : X) :
     proj K (proj K z) = proj K z :=
   proj_eq_self hK (proj_mem hK z)
 
--- Project 11 · P.M03765 · lines 21–23
--- Project 11 · P.M89110 · lines 53–68
+-- Uses Project 11 · P.M03765 · lines 21–23
+-- Project 11 · P.M89110 · lines 53–64
 /-- Closest-point projection does not increase distance.
 
 Apply the projection inequality at each input with the other projection
@@ -480,8 +480,8 @@ theorem dist_proj_proj_le (hK : ClosedConvex K) (x y : X) :
   · apply le_of_mul_le_mul_right _ hpos
     simpa only [sq] using hsq
 
--- Project 11 · P.M03765 · lines 21–23
--- Project 11 · P.M89110 · lines 53–68
+-- Uses Project 11 · P.M03765 · lines 21–23
+-- Project 11 · P.M89110 · lines 53–64
 /-- Projection onto a nonempty closed convex set is 1-Lipschitz.
 This form allows direct composition with other Lipschitz maps. -/
 theorem lipschitzWith_proj (hK : ClosedConvex K) :

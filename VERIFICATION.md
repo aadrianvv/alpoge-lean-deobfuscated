@@ -1,6 +1,7 @@
 # Checked teaching translations
 
-A check applies to one complete project 11 module in the teaching collection.
+Each check below covers one complete project 11 module in the teaching collection.
+[Entry checks](EntryPoints/README.md#results) cover the final proof steps separately.
 It does not discharge hypotheses of the translated theorems or certify a
 published conjecture. The [reversible edition](Edition/STATUS.md) has its
 own coverage measure.
@@ -1290,6 +1291,716 @@ See the [declaration ledger](data/abc-grid-rounding.tsv). The replay retains the
 | Q.M62093 | [Recovering a polynomial in first digits](RationalAbc/RecursiveGrid.lean#L134). A noninitial digit costs at least p, so a weighted degree strictly below p permits only first digits. Their unit weights give the same upper bound on ordinary total degree. |
 | P.M19792 | [A uniform existential cutoff for interpolation](RationalAbc/RecursiveGrid/Rounding.lean#L26). Scaling by pⁿ/p gives the ordinary natural floor for the upper test and its successor for the strict lower test. The cutoff depends only on d, n and M and precedes the choices of prime, field, thresholds and polynomial. |
 
+## Geodesics, rays and cone operations
+
+The [definition ledger](data/abc-cone-definitions.tsv) reuses thirteen declarations from the lift library and adds four [missing declarations](RationalAbc/Lifts/ConeDefinitions.lean). The [replay](scripts/check_cone_definitions.py) elaborates the two archived modules over the geodesic existence proof in a separate namespace. It compares all 17 types, twelve definition bodies and the three constructors. The pre-existing midpoint class and geodesic existence proof are prerequisites here.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M08252 | [Geodesic averages and rays](RationalAbc/Lifts/ConeDefinitions.lean#L40) — The CAT(0) inequality determines the geodesic interpolation used in convexity, concavity and recursive averages. The archive’s squared-distance limit has no speed parameter. On a ray of speed c it equals −c times the distance-normalized Busemann function. |
+| P.M70436 | [Metric cones and ordered sums](RationalAbc/Lifts/ConeDefinitions.lean#L51) — The nonnegative scalar action scales distances and parametrizes each ray. Its polar pairing gives the additional additivity condition in a flat cone. Iterate the doubled midpoint from zero to form the partial sum, without assuming associativity. |
+
+## Geodesic inequalities, limits and isometries
+
+The [ledger](data/abc-geodesic-inequalities.tsv) pairs 50 statements with the [geodesic proofs](RationalAbc/Lifts/GeodesicInequalities.lean) and ten existing public lemmas in the lift library. The [replay](scripts/check_geodesic_inequalities.py) elaborates all three archived modules and their geodesic prerequisites, including the flat triangle argument in P.M16536. It compares the types of 49 theorems and one proposition-valued instance, after aligning namespaces. Existing proofs of the same statement can use different arguments. For instance, the public Reshetnyak bound in [Projection](RationalAbc/Lifts/Projection.lean#L212) uses an iterative estimate.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M77540 | [From CN to the four-point bound](RationalAbc/Lifts/GeodesicInequalities.lean#L183) — The CAT(0) inequality fixes distances on each segment and controls changes in its endpoints. Weight the four-point estimate by a/(a + b), where a and b are the two positive opposite side lengths. Coincident endpoints have separate proofs. |
+| P.M08623 | [Passing to a dense subset’s completion](RationalAbc/Lifts/GeodesicInequalities.lean#L254) — A midpoint for endpoints in D only needs to satisfy the squared-distance inequality against test points in D. Extend that inequality by density, prove the approximating midpoints are Cauchy, and take their limit in the ambient complete space. |
+| P.M03765 | [Isometries, convex subsets and Hilbert spaces](RationalAbc/Lifts/GeodesicInequalities.lean#L316) — Isometries preserve parametrized segments, so two isometries agreeing at the endpoints agree on the segment. Closed convex subsets inherit the Hadamard property. The low-priority instance for complete real inner product spaces uses the Euclidean midpoint identity. |
+
+## Products, projections and barycenters
+
+The [ledger](data/abc-geodesic-means.tsv) covers the complete [six modules](RationalAbc/Lifts/GeodesicMeans.lean). The [replay](scripts/check_geodesic_means.py) gives the three anonymous instances in P.M44549 explicit names. It compares 45 declaration types, five values including the rescaled metric, and the constructor of the family of sets. The two Hadamard instances prove propositions. The source defines projection by a choice with a conditional specification. The additional theorem [metricProjection_eq_proj](RationalAbc/Lifts/GeodesicMeans.lean#L455) identifies that choice with the lift library's projection under the closed, convex and nonempty hypotheses only.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M08834 | [Identifying a geodesic point](RationalAbc/Lifts/GeodesicMeans.lean#L38) — Testing the CAT(0) bound at both endpoints gives the two distance bounds needed to identify the point. |
+| P.M44549 | [Product and rescaled geodesics](RationalAbc/Lifts/GeodesicMeans.lean#L102) — Sum the CAT(0) bounds over the factors of a finite ℓ² product to compute each coordinate of its geodesic. Rescale distances by a positive constant and the same geodesic still works. |
+| P.M17783 | [Minimization with quadratic growth](RationalAbc/Lifts/GeodesicMeans.lean#L181) — For a nonnegative function satisfying the specified strong convexity bound, near minimizers lie close together. Closed sublevel sets and completeness yield a minimizer on a nonempty closed convex set. A limit along a segment then gives quadratic growth. |
+| P.M53316 | [Projection and barycenter choices](RationalAbc/Lifts/GeodesicMeans.lean#L248) — Each choice has an implication as its specification. The additional family condition asks for closed convex sets compatible with intersections and projection into the intersection. |
+| P.M89110 | [Projection onto nested sets](RationalAbc/Lifts/GeodesicMeans.lean#L342) — The projection inequality controls squared distance between successive projections by a difference of squared distances. For decreasing families with nonempty intersection the limiting projection is onto that intersection. For increasing families it is onto the closure of the union. |
+| P.M09709 | [Controlling barycenter displacement](RationalAbc/Lifts/GeodesicMeans.lean#L423) — For nonnegative weights summing to one, compare each barycenter with the other in the variance inequality. Summing the four-point bound gives the weighted sum of pairwise distances as an upper bound on displacement. |
+
+## Invariant centers and averages over finite orbits
+
+The [ledger](data/abc-geodesic-orbits.tsv) pairs all 36 declarations in the [three modules](RationalAbc/Lifts/GeodesicOrbits.lean), including the body of the recursive orbit average. The [replay](scripts/check_geodesic_orbits.py) uses the original strong convexity, projection and variance arguments. The estimates sum over the finite group, so distinct elements taking a point to the same image still count separately.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M96164 | [A fixed point from a bounded orbit](RationalAbc/Lifts/GeodesicOrbits.lean#L40) — Minimize the supremum of squared distances to a bounded nonempty set. Every isometry preserving the set fixes its unique center. Applying this to a group orbit gives a fixed point even for infinite groups. |
+| P.M64211 | [Averaging the finite orbit](RationalAbc/Lifts/GeodesicOrbits.lean#L215) — The uniform barycenter over a finite group is fixed by reindexing. Restricted to the fixed-point set, its objective is just squared distance to the starting point. Thus it equals the projection. |
+| P.M86073 | [Averaging one step at a time](RationalAbc/Lifts/GeodesicOrbits.lean#L312) — For all group words of length n + 1, the average squared error of the recursive geodesic mean is at most the starting squared distance to the fixed-point set divided by n + 1. The proof splits off the final letter, then sums the CAT(0) inequality. |
+
+## Ray limits, Boolean cubes and mean bounds
+
+The [ledger](data/abc-geodesic-estimates.tsv) pairs all 41 declarations in the [four modules](RationalAbc/Lifts/GeodesicEstimates.lean). The [replay](scripts/check_geodesic_estimates.py) checks their types and the four definitions over the preceding geodesic proofs. The quotient is in the archive's squared-distance normalization, so the limiting function is geodesically concave.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M98918 | [Correcting the ray quotient](RationalAbc/Lifts/GeodesicEstimates.lean#L104) — Add the squared distance to the initial point divided by 2t. On positive parameters this gives an antitone function bounded below. The correction tends to zero. Comparing two rays uses the four-point inequality together with the given bound on separation at equal times. |
+| P.M14695 | [Concavity along geodesics](RationalAbc/Lifts/GeodesicEstimates.lean#L196) — For each fixed time, subtracting squared distance reverses the CAT(0) bound. Passing to the pointwise limit along a constant-speed ray preserves the concavity inequality. |
+| P.M58648 | [Comparing cube diagonals and edges](RationalAbc/Lifts/GeodesicEstimates.lean#L262) — Split the Boolean cube into two faces and apply the quadrilateral inequality to corresponding antipodal pairs. Each sum is over all starting vertices, so both orientations count. |
+| P.M29940 | [Deterministic and averaged errors](RationalAbc/Lifts/GeodesicEstimates.lean#L337) — A Pythagorean bound at each step and the radius bound r give squared error at most r²/(n + 1) after n + 1 points. The separate orbit estimate is an average over all finite group words of this length. |
+
+## Cone pairing and doubled midpoints
+
+The [ledger](data/abc-cone-pairing.tsv) covers 96 theorems. The [replay](scripts/check_cone_pairing.py) elaborates the four archived modules and their geometric inputs separately. Of the public statements in P.M10674, 24 reuse [MetricCone](RationalAbc/Lifts/MetricCone.lean) and [ConeAlgebra](RationalAbc/Lifts/ConeAlgebra.lean). The [remaining statements and intermediate proofs](RationalAbc/Lifts/ConePairing.lean) keep the archive's hypotheses, including the Hadamard assumption on its radial ray theorem. Scaling geodesics on a cone and acting on them by isometries are distinct lemmas.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M50574 | [Scaling the polar pairing](RationalAbc/Lifts/ConePairing.lean#L147) — Use homogeneity in each input and test the CAT(0) bound at arbitrarily large multiples of a point. The pairing is concave along geodesics, and the squared norm along a geodesic has an exact quadratic formula. |
+| P.M19347 | [Where associativity holds](RationalAbc/Lifts/ConePairing.lean#L301) — Doubled midpoints give a commutative operation. The flat cone hypothesis makes the pairing additive and permits reassociation for three points in that cone. Without it, translations in a common direction still compose and the partial sum uses a specified order. |
+| P.M07101 | [Testing the projection inequality](RationalAbc/Lifts/ConePairing.lean#L326) — For a nonempty closed convex set stable under scaling, test against zero and twice the projection. The resulting opposite bounds force equality at the projection and an inequality at every other point of the set. |
+| P.M10674 | [The radial ray limit](RationalAbc/Lifts/ConePairing.lean#L465) — Expanding the squared-distance difference along the ray t ↦ t • x gives the pairing with x minus a term tending to zero. The other exported laws include barycenter inequalities, commutation of dilations with geodesics and the relation between the recursive mean and the ordered partial sum. |
+
+## The cone of real-indexed filtrations
+
+The [ledger](data/abc-filtration-cone.tsv) maps all 35 declarations in the [two modules](RationalAbc/LocalEstimate/FiltrationCone.lean). The [replay](scripts/check_filtration_cone.py) re-elaborates the lattice and filtration inputs in isolation and uses the previously checked Hadamard and metric cone interfaces on both sides. It compares all types, the metric cone instance and three predicate definitions, plus the constructor of the family condition. The Hadamard instance is a proof.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M68411 | [Quadratic moments and dense midpoints](RationalAbc/LocalEstimate/FiltrationCone.lean#L119) — Expanding the joint second moment gives squared distance. The mixed moment bound for sums shows that half the filtration sum satisfies the midpoint inequality for finite-step endpoints. Completeness and density give the Hadamard property on all filtrations. |
+| P.M44585 | [Opposite filtrations and cancellation](RationalAbc/LocalEstimate/FiltrationCone.lean#L179) — The cone action scales the filtration levels. Opposite filtrations have doubled midpoint zero. The pair family also requires cancellation against the indicator of every step on each side of every pair. |
+
+## Witt operator lift data
+
+The [ledger](data/abc-witt-lift-data.tsv) covers all twelve declarations, five in [GeometryModel](RationalAbc/LocalEstimate/GeometryModel.lean#L339) and seven in [WittLiftData](RationalAbc/LocalEstimate/WittLiftData.lean). The [replay](scripts/check_witt_lift_data.py) checks the nine definitions and the types and constructors of all three records against the full source. Additional lemmas compare evaluation and degree spans with the elimination API and convert the representation law both ways. Neither the duality record nor the operator lift is constructed in this module.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M62496 | [Four conditions on a Witt operator lift](RationalAbc/LocalEstimate/WittLiftData.lean#L59) — At a coordinate of level j the new depth is j + 1. The leading term condition uses each coordinate exactly once in any chosen order. The remaining terms have the same individual slot weights and a strictly larger level statistic. The two point conditions ask for corrections in specified degree spans. |
+
+## Filtration sums and changes of level
+
+The [ledger](data/abc-filtration-operations.tsv) maps all 69 theorems in [FiltrationOperations](RationalAbc/LocalEstimate/FiltrationOperations.lean). The [replay](scripts/check_filtration_operations.py) rebuilds the archived lattice, filtration and cone constructions under a separate namespace on the checked geodesic interfaces. It compares every declaration type after transporting the earlier constants.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M79233 | [Sums after two changes of level](RationalAbc/LocalEstimate/FiltrationOperations.lean#L175) — For the same underlying filtration, summing two monotone changes of level agrees with changing levels by their pointwise sum. The proof gives the identity even with a third summand nested on the right. It derives an order bound and proves equality by integrating. |
+| P.M72803 | [Closing conditions on the steps](RationalAbc/LocalEstimate/FiltrationOperations.lean#L217) — Almost everywhere convergence of a subsequence passes a closed step condition to a dense set of levels. Left continuity gives the condition at every level. A double subsequence also proves that the order relation is closed. |
+| P.M06609 | [Truncation and discretization](RationalAbc/LocalEstimate/FiltrationOperations.lean#L339) — Truncating levels to [−A,A] costs the integral of the squared excess in squared distance. Domination by the second moment gives convergence. Rounding down on a mesh δ costs at most δ times the square root of the total value in distance. |
+| P.M99878 | [From midpoint geometry to order](RationalAbc/LocalEstimate/FiltrationOperations.lean#L368) — Half the order-theoretic sum satisfies both midpoint bounds. Uniqueness identifies the doubled midpoint with the sum, giving its step and distribution formulas, and superadditivity of the integrated degree on finite-step inputs under the stated degree conditions. |
+
+## Indicators and the greatest maximizing step
+
+The [ledger](data/abc-filtration-indicators.tsv) maps 68 declarations in [FiltrationIndicators](RationalAbc/LocalEstimate/FiltrationIndicators.lean). The [replay](scripts/check_filtration_indicators.py) compares all types and the body of the private signed step function after transporting the isolated lattice and filtration constants.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M71103 | [Indicators and a bounded integral](RationalAbc/LocalEstimate/FiltrationIndicators.lean#L210) — The joint measure computes the pairing of two indicators as the value of the meet. For a filtration constant at top by level −R and bottom above R, integrating the step indicator pairing on [−R,R] adds R times the other first moment to the original pairing. |
+| P.M03773 | [From a pairing to a degree](RationalAbc/LocalEstimate/FiltrationIndicators.lean#L368) — Center the step pairing by subtracting the other first moment on nonpositive levels. Fubini turns its integral over the real line into the cone pairing, with no boundedness restriction. The degree on a lattice element is its indicator pairing. |
+| P.M81167 | [Extremal characterization of each step](RationalAbc/LocalEstimate/FiltrationIndicators.lean#L441) — The step at level a is the greatest maximizer of the indicator pairing minus a times the lattice value. At zero, equality of integrals forces the competing element below almost every negative step. Left continuity gives inclusion in the zero step, and translation handles a. |
+
+## Opposition, images and cancellation
+
+The [ledger](data/abc-filtration-opposition.tsv) maps all 37 theorems in [FiltrationOpposition](RationalAbc/LocalEstimate/FiltrationOpposition.lean). The [replay](scripts/check_filtration_opposition.py) compares their types on the isolated lattice and filtration objects, including the private steps in the image and cancellation arguments.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M83562 | [Complements at atoms](RationalAbc/LocalEstimate/FiltrationOpposition.lean#L93) — For opposite filtrations the joint measure is supported on pairs (s,−s). Matching steps at a and −a meet in the mass at a. Joining the second steps strictly above −a gives a complement even at atoms. |
+| P.M20991 | [Equality after a map](RationalAbc/LocalEstimate/FiltrationOpposition.lean#L198) — A monotone map preserving value and top can only increase the pairing. If the pairing also does not increase, equality of the centered integrals and two applications of left continuity give the whole joint measure. The image description adds preservation of meets. |
+| P.M66584 | [Splitting a lattice element](RationalAbc/LocalEstimate/FiltrationOpposition.lean#L330) — Cancellation of the two indicator pairings for S is equivalent to S being the join of its meets with the two corresponding steps at every level where the first distribution has no atom. The class of such elements is closed under meets, joins and limits in lattice distance. |
+| P.M39259 | [First moment on an interval](RationalAbc/LocalEstimate/FiltrationOpposition.lean#L431) — The valuation on [b,a] subtracts the value at b. Integrating the corresponding identity for meets expresses the restricted first moment as the difference of the indicator pairings at a and b. |
+
+## Ultraproducts for lattice distance
+
+The [ledger](data/abc-lattice-ultraproduct.tsv) maps 57 declarations in [LatticeUltraproduct](RationalAbc/LocalEstimate/LatticeUltraproduct.lean). The [replay](scripts/check_lattice_ultraproduct.py) compares all types, 13 values and the constructor of the ultraproduct record. It assigns explicit names to the four anonymous instances. The internal quotient construction has its own namespace.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M95557 | [Diagonal cutoffs](RationalAbc/LocalEstimate/LatticeUltraproduct.lean#L91) — For countably many eventual conditions choose an extended natural number at each index so that all earlier conditions hold there. Each fixed natural is eventually below the cutoff. Countable incompleteness allows a finite cutoff tending to infinity. |
+| P.M62246 | [The metric quotient](RationalAbc/LocalEstimate/LatticeUltraproduct.lean#L272) — Identify families whose lattice distance tends to zero. Choose monotone representatives for increasing sequences, then take componentwise joins below diagonal cutoffs. Their class is an upper bound whose value is the limiting value. Decreasing sequences use meets. |
+| P.M97898 | [Lifting maps between ultraproducts](RationalAbc/LocalEstimate/LatticeUltraproduct.lean#L373) — Under an eventual bound on total values the construction yields a surjective lattice homomorphism with the prescribed valuation. The relative value detects order. This lets eventually monotone maps satisfying a common bound on value differences descend to the quotients. |
+
+## Cancellation and nonexpanding maps
+
+The [ledger](data/abc-filtration-identities.tsv) maps all 55 named theorems and both anonymous Fact instances in [FiltrationIdentities](RationalAbc/LocalEstimate/FiltrationIdentities.lean). The [replay](scripts/check_filtration_identities.py) compares their types using the verified cone interfaces and the isolated filtration constructions. The imported ultraproduct file supplies no premise here. The replay names both endpoint instances explicitly, resolves the external undo lemma separately from the public cancellation lemma and uses the test-point specialization of scaling.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M17602 | [Undoing a cone shift](RationalAbc/LocalEstimate/FiltrationIdentities.lean#L125) — For opposite n and n′, cancellation against each step of x is equivalent to a zero sum of the two pairings with x. Adding n and then n′ recovers x under this hypothesis. A separate argument proves that a monotone map preserving top and value gives a 1-Lipschitz map of filtrations, with equality for every pair if meets are preserved. |
+
+## Finite approximations and addition
+
+The [ledger](data/abc-filtration-approximation.tsv) covers 57 declarations in [FiltrationApproximation](RationalAbc/LocalEstimate/FiltrationApproximation.lean). The [replay](scripts/check_filtration_approximation.py) compares their types, the constructor of the cutoff predicate and the private signed step function. It distinguishes the private relative bound in P.M49428 from its public counterpart here.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M26432 | [Approximating with prescribed steps](RationalAbc/LocalEstimate/FiltrationApproximation.lean#L232) — For two filtrations bounded at R ≥ 0, bounding both directed relative values by ε bounds distance by √(16 R² ε). This gives density of finite filtrations taking steps in a dense family containing the endpoints and closed under binary joins. |
+| P.M65838 | [The area between the levels](RationalAbc/LocalEstimate/FiltrationApproximation.lean#L395) — Compute the product measure of the region between the second and first coordinates in two orders. The integral of the positive difference equals the integral of the relative value. Equal first moments convert it to half the integral of the absolute difference. |
+| P.M20347 | [Detecting the sum distribution](RationalAbc/LocalEstimate/FiltrationApproximation.lean#L468) — A candidate sum whose steps dominate all required meets dominates the cone sum. The opposite first moment inequality forces equality of their distributions. |
+| P.M95519 | [Recovering pairing equality level by level](RationalAbc/LocalEstimate/FiltrationApproximation.lean#L589) — The signed-step approach also appears in P.M03773. Here the nonnegative superadditivity gap integrates to zero, and left continuity turns almost everywhere equality into equality at every level. |
+| P.M77897 | [A sufficient condition for associativity](RationalAbc/LocalEstimate/FiltrationApproximation.lean#L636) — The distributivity bound for meeting a particular finite join with a third step gives a step comparison. The first moments agree, proving the two parenthesizations equal under this hypothesis. |
+
+## Subspace lengths and morphisms
+
+The [ledger](data/abc-valued-subspaces.tsv) reuses 13 declarations in [GeometryModel](RationalAbc/LocalEstimate/GeometryModel.lean#L24) and adds the other 34 in [ValuedSubspaces](RationalAbc/LocalEstimate/ValuedSubspaces.lean). The [replay](scripts/check_valued_subspaces.py) elaborates the complete P.M96269 over isolated copies of the submodule model and the filtration definitions, so projections resolve against the replayed model. It compares 47 types and eight values, including the complete valued lattice instance used by both local lift proofs.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M96269 | [From subspace length to filtrations](RationalAbc/LocalEstimate/ValuedSubspaces.lean#L44) — The matrix image and the intersection with the kernel split the length of a subspace. Length-preserving morphisms reflect order and commute with arbitrary joins and meets. Mapping filtrations on the unit coordinate only needs length preservation there. |
+
+## Comparing relative lengths through the Gaussian grid
+
+The [comparison ledger](data/abc-relative.tsv) uses the same measured model as the geometric lifts. These two implications take explicit geometric and polynomial hypotheses. The following ledgers check individual inputs. Source excerpts introducing the grid and the input predicates are regenerated under the geometry naming map.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M68730 | [Lower comparison from surviving mass](RationalAbc/LocalEstimate/RelativeLower.lean#L47). The intersection of the box with the preimage of the lifted word has length at most that of the kernel inside the box. Subtracting this upper bound lets us use the surviving mass estimate. |
+| P.M76110 | [Upper comparison from polynomial spans](RationalAbc/LocalEstimate/RelativeUpper.lean#L120). The high-weight remainder lies in the boundary space, and the translated summands land in the joined thresholds. The error does not grow with the number of points in the list. |
+
+## Weights and thresholds after lifting
+
+The [lift ledger](data/abc-relative-lifts.tsv) tracks the two implications from scale, length, shift and slab hypotheses. The coordinate estimates control where the lifted subspaces can sit in the grid.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M83101 | [Locating the boundary by weight](RationalAbc/LocalEstimate/RelativeWeights.lean#L89). The scale inequality absorbs all coordinate errors into eN. The boundary contains every block of weight at least (1 + e)N and is contained in the span of those of weight at least (1 − e)N. |
+| P.M16142 | [The slab cost of a shifted threshold](RationalAbc/LocalEstimate/RelativeThresholds.lean#L103). A margin of 9 per selected coordinate compensates for the grid error. The slab bound charges at most 18b/(5σ), with a further 3/(4σ) for the lifts. The scale premise remains in the statement. |
+
+## Endomorphisms and the kernel of a box shift
+
+The [image ledger](data/abc-relative-images.tsv) establishes the linear algebra used by the [kernel ledger](data/abc-relative-kernel.tsv). The latter keeps its scale, length and box-measure inputs explicit.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M50951 | [Complementary images](RationalAbc/LocalEstimate/RelativeImages.lean#L82). The image of an idempotent is its fixed space. Multiplying commuting idempotents gives the intersection of their images, and the images of e and 1 − e split the full space. |
+| P.M28370 | [One coordinate shift](RationalAbc/LocalEstimate/RelativeCoordinate.lean#L163). The power pᵏ⌈N⌉ at level k increases weight by ⌈N⌉. A Bézout identity recovers vectors killed by a power of the shift, bounding the loss by a discounted wider box, a tail and a lift error. |
+| P.M43350 | [The product of coordinate shifts](RationalAbc/LocalEstimate/RelativeBox.lean#L97). Apply the single-coordinate estimate once per distinct coordinate. The box-measure inequalities bound total loss by v/2 + 3b/(2σ), where v is at least twice the target mass. |
+
+## Monomial shifts and low-weight coefficients
+
+The [duality ledger](data/abc-relative-duality.tsv) compares proofs in the measured model. The second proof uses a supplied coefficient projection. The next construction produces that projection for any graded Witt action.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M76083 | [Shifts and units](RationalAbc/LocalEstimate/RelativeMonomials.lean#L229). A monomial shifts every weighted degree by its dual weight and raises the ordinary coordinate sum by at least its degree. Finite support gives nilpotence for zero constant term, hence invertibility for constant term one. |
+| P.M79791 | [Vanishing of low-weight projections](RationalAbc/LocalEstimate/RelativeProjection.lean#L328). Test each projection by a linear functional and assemble the answers into a polynomial. Duality kills the pairings under the scale and lift-weight estimates. The lowest-weight coefficient argument cancels a factor of constant term one. |
+
+## Constructing the coefficient projections
+
+The [projection ledger](data/abc-relative-projections.tsv) checks the three proofs also presented in Integration, here on the standalone geometry model. The replay uses the same five tactic adjustments for ring instances. The two source roles of v121055 are the grid subspace and subtraction of operator polynomials.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M10111 | [Adding bounds under convolution](RationalAbc/LocalEstimate/RelativeGridBlocks.lean#L189). Insert the sum of grid idempotents between two factors. The weight of the intermediate block cancels, so the separate lower bounds add. |
+| P.M34782 | [Controlling the correction in an ordered product](RationalAbc/LocalEstimate/RelativeProjectionFactors.lean#L410). Compare each factor with its leading part. A product containing one correction gains an extra degree, with the order of the other factors preserved. |
+| P.M76710 | [All three coefficient laws](RationalAbc/LocalEstimate/RelativeCoefficientProjections.lean#L379). Opposite weights give exact degree. A cutoff removes the last slice of a generator calculation. Induction from the smallest remaining degree bounds the length lost to the kernel. |
+
+[Both relative estimates](RationalAbc/LocalEstimate/RelativeBounds.lean#L53) combines these proofs with the scale, slab, box and translated-span results. The two statements quantify over scaled models and still require the respective polynomial hypotheses. This corollary supplies two arguments of P.M57609:127–128. It does not establish the existence of a model or cover that whole source file.
+
+## Two inputs for the L² representation
+
+The [ledger](data/abc-moments-embedding.tsv) maps all 17 declarations. The [replay](scripts/check_moments_embedding.py) compares their types and the constructor of the all-moments predicate. It distinguishes the local cone embedding namespace from the established metric cone interface.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M46146 | [Dominated additive functions and moment bounds](RationalAbc/LocalEstimate/MomentBounds.lean#L243) — A finite dominating measure controls the tails in the countable additivity proof. This is the lemma used for the cell measures. The same source separately derives bounds on absolute moments from excess integrals and a recurrence for even moments of sums from mixed moment assumptions. |
+| P.M28515 | [Isometries on a cone](RationalAbc/LocalEstimate/ConeEmbedding.lean#L26) — For a subset closed under sums and nonnegative scaling, a distance-preserving map on the subset taking zero to zero preserves sums, the real inner product as cone pairing, and nonnegative scaling. The norm and pairing test identifies the image of the sum. |
+
+## Recovering a measure from its upper tails
+
+The [ledger](data/abc-cell-measures.tsv) maps the 23 declarations of [CellMeasures](RationalAbc/LocalEstimate/CellMeasures.lean). The [replay](scripts/check_cell_measures.py) compares all types and both private definitions after rebuilding the lattice and base filtration model. Neither proof needs the cone sum operations.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M82246 | [Checking the filtration conditions](RationalAbc/LocalEstimate/CellMeasures.lean#L96) — An antitone family with values given by upper tails of a finite measure with matching mass and finite second moment has the required continuity, extremes and integrability. The positive-part layer cake identity and its reflection control both tails. |
+| P.M94229 | [Coupling the base space to a real coordinate](RationalAbc/LocalEstimate/CellMeasures.lean#L270) — Represent the dominated measures by subgraphs of their densities using the uniform measure on (0,1). A supremum over rational levels recovers the real coordinate. For each fixed threshold the recovered cut agrees almost everywhere with its subgraph. The last estimate partitions a measurable shift into strips of width δ. |
+
+## Operators on a measured subquotient
+
+The [operator ledger](data/abc-trace-operators.tsv) works over a pair of subspaces b ≤ a. The replay regenerates the ambient trace and the quotient valuation from the source excerpts. It omits unused section variables after the last declaration in P.M35010.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M35010 | [Simultaneous quotient representatives](RationalAbc/LocalEstimate/QuotientRepresentatives.lean#L32). Choose a representative for each entry of a tuple. The preceding membership criterion lets us test the quotient subspace on this array. |
+| P.M10939 | [Descending a stable operator](RationalAbc/LocalEstimate/TraceOperators.lean#L83). An operator preserving both a and b induces one on a/b. Tracing the graph modulo b proves that the new map belongs to the model’s endomorphism algebra. |
+
+## Measurable cells and grid blocks
+
+The [cell ledger](data/abc-trace-cells.tsv) connects two descriptions of a projection, first on the ambient space and then on the quotient by the discarded region.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M54727 | [Splitting along measurable cells](RationalAbc/LocalEstimate/CellProjectors.lean#L86). A cell and its complement give complementary subspaces. Testing on the four regions cut out by two cells gives the product law for intersections and the sum law for disjoint unions. |
+| P.M55470 | [Tracing cells to a grid](RationalAbc/LocalEstimate/TraceCells.lean#L78). Assume each grid space is the trace of the corresponding measurable cell. The integer grid index is nonnegative throughout the truncated strip. The discarded region absorbs the remaining discrepancy, so each grid projector preserves the trace of a subspace that splits along all cells. |
+
+## Polynomial actions on the quotient
+
+The [polynomial ledger](data/abc-trace-polynomials.tsv) checks all of P.M79861. Eleven declarations already appear in [the grid trace model](RationalAbc/LocalEstimate/TraceModel.lean#L69). The new ones extend the action to units, calculate trace length and extract coefficients.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M79861 | [Assembling an operator polynomial](RationalAbc/LocalEstimate/TracePolynomials.lean#L80). Suppose each block is polynomial in the input coordinates with an allowed set of exponents. Sum over the finite support of the grid and use uniqueness of coefficients over the infinite base field to recover the required support restriction for each block. |
+
+## Admissible spans of pure tensors
+
+The [ledger](data/abc-tensor-span.tsv) maps all ten declarations in [TensorSpan](RationalAbc/LocalEstimate/TensorSpan.lean). The [replay](scripts/check_tensor_span.py) uses the isolated valued subspace construction to compare ten types, the span abbreviation and the split presentation constructor. P.M84332 in the imports is an aggregator with no declarations. The proof needs only the measured lattice and linear algebra tools.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M87291 | [The coordinate test for the tensor span](RationalAbc/LocalEstimate/TensorSpan.lean#L96) — A split matrix with image b presents the span of tuples vᵢ • w as an admissible image of copies of U. Its length is dim(b) times the length of U. For membership, require entries in U and test every scalar tuple obtained by applying one common linear functional. |
+
+## Uniform lifts and the traced grid
+
+The [approximation ledger](data/abc-trace-grid.tsv) checks all 18 declarations of P.M73290. The [grid extraction](RationalAbc/LocalEstimate/TraceGrid.lean#L340) uses P.M17319 through line 341. Its remaining argument lies outside this comparison.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M73290 | [From a fixed tolerance to eventual lifts](RationalAbc/LocalEstimate/TraceApproximation.lean#L246). Choose a single tolerance s at defect c + 1 before choosing D. For D ≥ s + c + 1 the rounding and lift errors together cost at most 2 in each rescaled coordinate. The [movement estimate](RationalAbc/LocalEstimate/TraceApproximation.lean#L196) uses margin 3, leaving room for the shift c / p^D ≤ 1 when the index set is nonempty. |
+
+With both modules imported, `assembleApproximateLifts uniform traceOfCellSets` supplies approximate lifts from `uniform : UniformLiftInput`. The [trace theorem](RationalAbc/LocalEstimate/TraceCells.lean#L78) proves the stability premise. The uniform finite lift is still an input here.
+
+## Relative length and products
+
+The [products ledger](data/abc-trace-products.tsv) pairs each of 54 declarations with its reading. It includes earlier formulas distributed across the trace and relative-bound modules and checks both types and values for the four definitions and abbreviations.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M87874 | [Relative length of a block sum](RationalAbc/LocalEstimate/TraceProducts.lean#L39). Cut the first factor down to the intersection with its comparison space, then do the same for the second factor. Projection onto each factor computes the corresponding term. The [matrix inequality](RationalAbc/LocalEstimate/TraceProducts.lean#L66) bounds the sum of the image and kernel distances by the original distance. |
+| P.M31633 | [Applying a matrix column by column](RationalAbc/LocalEstimate/TraceProducts.lean#L102). Tensoring a matrix with the identity maps a stack onto the stack of its images. Inserting a singleton coordinate by reindexing preserves the [sum of relative lengths](RationalAbc/LocalEstimate/TraceProducts.lean#L131), as needed for the subquotient model. |
+
+## Limits of block systems and endomorphisms
+
+The [limits ledger](data/abc-trace-limits.tsv) compares all 37 declarations, including the scaling laws in RescaleValuedSpace, the subquotient lemmas in TraceSpace and the projection facts used earlier.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M29268 | [Completeness of a finite product](RationalAbc/LocalEstimate/TraceLimits.lean#L78). A bound for the sum of relative values bounds every component. Take increasing or decreasing limits componentwise, then use finiteness to pass from convergence to zero of each component to convergence of the sum. |
+| P.M07586 | [Rank limits via graphs](RationalAbc/LocalEstimate/TraceLimits.lean#L217). The [graph distance identity](RationalAbc/LocalEstimate/TraceLimits.lean#L195) converts a Cauchy sequence of endomorphisms into a Cauchy sequence of subspaces. The limiting graph and its first projection both have full one-coordinate length, which gives existence and uniqueness of each output. |
+
+## Translating vector polynomials on a finite grid
+
+The [translation ledger](data/abc-vector-translations.tsv) compares all 31 declarations of P.M14023 and P.M13501, including the six definitions and abbreviations. The scalar lemmas at the start of [VectorTranslations](RationalAbc/LocalEstimate/VectorTranslations.lean#L24) use the earlier Witt calculus in the shared coordinate model.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M14023 | [Two-variable evaluation](RationalAbc/LocalEstimate/VectorTranslations.lean#L82). Translate a Witt polynomial Q, multiply by a monomial in the first variable and scale a vector v. For monomial Q the two output exponents split the total slot degree. [TraceEvaluation](RationalAbc/LocalEstimate/TraceEvaluation.lean#L45) gives the evaluation map and the coefficient recovery argument. |
+| P.M13501 | [A degree cutoff for the translated action](RationalAbc/LocalEstimate/VectorTranslations.lean#L200). In a block beyond the allowed displacement use the defect bound. In the other blocks a nonzero coefficient would violate the degree identity and monotonicity of inverse blocks. These two cases give vanishing above the cutoff. |
+
+## Polynomial translation in a finite box
+
+The [ledger](data/abc-grid-coefficients.tsv) includes two coefficient tests in TraceEvaluation. The [replay](scripts/check_grid_coefficients.py) compares the full source, including the newly named finite instance, private helpers, definitions and record constructor. It uses the same additive instance priorities locally on both sides for the nested finitely supported functions. It uses the degree box finiteness theorem from BoxGrowth at the geometric coordinate type.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M33397 | [Which tuples survive truncation?](RationalAbc/LocalEstimate/GridCoefficients.lean#L259) — The translation matrix retains only terms in the larger box. Exactness holds on the smaller box by the degree estimate, and twists cancel on composing two exact translations. The join of the coefficient images of that smaller box carries the evaluation law and is stable under both coefficients and grid projections. |
+
+## The two directions of grid approximation
+
+The [ledger](data/abc-gaussian-grid-lifts.tsv) tracks all declarations of P.M31764. The [replay](scripts/check_gaussian_grid_lifts.py) elaborates one source copy on the shared valued space, Witt operators and grid projections. It compares the grid model and the separate LocalEstimate declarations. To check the cylinders and the good-box conditions against the latter, it also compares the second box record and its five helper definitions, including the strip called `uncutStrip` in the geometric model. The six repeated comparisons concern the same source declarations.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M31764 | [From a Gaussian approximation to a graded grid](RationalAbc/LocalEstimate/GaussianGridLifts.lean#L39) — For a source cell h the allowed labels lie in a forward interval of width s starting at h times the prime power. Movement uses c instead of s. The separate strip lift has additive error ε²rΔ^(card B), with labels within two of the reflected coordinates. These records specify lifts without asserting their existence. |
+
+## Shift operators for the pointed lift
+
+The [shift ledger](data/abc-pointed-shifts.tsv) compares the 18 declarations of these two modules. The coefficient commutation result uses the [equivalence of operator representations](RationalAbc/LocalEstimate/WittLiftData.lean#L90) to apply the earlier elimination proof.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M42264 | [Commutation on degree spans](RationalAbc/LocalEstimate/PointedCoefficients.lean#L58). Reduce to generators twice. The coefficient theorem applies at arbitrary indices, so the degree restrictions on the two spans can be different. |
+| P.M83421 | [Shifting a union of blocks](RationalAbc/LocalEstimate/PointedShifts.lean#L59). Once the shift rule holds on each individual projector, a set inclusion for indices gives a subspace inclusion. The two concluding submodules express a mapping condition and a vanishing condition. |
+
+## An integral Witt character
+
+The [character ledger](data/abc-witt-character.tsv) compares 50 declarations with their isolated counterparts, including seven definition values and the constructor of the final record. This supplies the single sequence of coefficients used by both sides of the Witt lift.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M81490 | [Uniqueness of a truncated solution](RationalAbc/LocalEstimate/EulerCongruence.lean#L87). Given X F′ ≡ F L modulo X^N with L(0) = 0, at degree m the right side uses only earlier coefficients of F. Equal constant terms start the induction, and characteristic zero with no zero divisors permits cancellation of positive m. |
+| P.M05734 | [The Artin–Hasse congruence](RationalAbc/LocalEstimate/ArtinHasseCoefficients.lean#L117). Matching Euler equations gives F(X)^p ≡ F(X^p) exp(pX) through any specified precision. Apply the polynomial Frobenius congruence to the already integral prefix and use divisibility of the exponential tail by p to prove integrality of the next coefficient. |
+| P.M17840 | [A product over Witt coordinates](RationalAbc/LocalEstimate/WittCharacter.lean#L78). Each ghost component is additive. Apply uniqueness to the resulting equation for the product, then specialize universal coordinates at a nilpotent parameter. |
+| P.M61187 | [One sequence for every target ring](RationalAbc/LocalEstimate/WittCharacter.lean#L140). Reduce the integral coefficients modulo p and use their natural representatives. The induced ring map works for every commutative ring where p vanishes, with the nilpotence bound ν^(p^n) = 0. |
+
+## From measurable cells to joint laws
+
+The [ledger](data/abc-cell-filtrations.tsv) maps 43 declarations of P.M25147. Seven already belong to [GeometryModel](RationalAbc/LocalEstimate/GeometryModel.lean#L74), including the record and the predicate for splitting over cells. [CellFiltrations](RationalAbc/LocalEstimate/CellFiltrations.lean) supplies the other 36. The [replay](scripts/check_cell_filtrations.py) compares all types, four definition bodies and the record constructor. The original private disjointness lemma is checked in GeometryModel. Its later use repeats the one-line proof locally because it is private to the earlier file.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M25147 | [Coupling an additional filtration to L²](RationalAbc/LocalEstimate/CellFiltrations.lean#L282) — For every step of a filtration z respecting all cells, intersecting with cells gives a dominated measure. Their upper tails produce one measure on Ω × ℝ with the required marginals. For all square-integrable f and g the pair consisting of the filtration of f and the shift of z by g has the law of (f(ω), t + g(ω)) under this measure. |
+
+## From grid projections to tensor subspaces
+
+The [ledger](data/abc-grid-tensor.tsv) follows P.M32817 through six files. The [comparison](scripts/check_grid_tensor.py) reconstructs the full source in one namespace using the common valued space, tensor span and quotient machinery. It compares the grid record and constructor, the definitions and every theorem type. Four private projection lemmas repeated by RelativeStable are credited once in RelativeModel. The `GridProjections.orthogonal` field says that distinct projections multiply to zero.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M32817 | [Grid projections, tensor subspaces and quotient operators](RationalAbc/LocalEstimate/GridTensor.lean#L58) — A disjoint finite union splits the length of a stable subspace along the grid. For the tensor construction, a split presentation gives length dim(b) times length(U), and testing against linear functionals proves preservation of intersections in b. Operators preserving a nested pair descend to the quotient. |
+
+## Length bounds by coordinate selection
+
+The [replay](scripts/check_grid_realization.py) uses the shared grid, trace and subspace operators and compares all [listed declarations](data/abc-grid-realization.tsv), including the scaled subspace constructor and the maps that construct it. The [scaling lemmas](RationalAbc/LocalEstimate/RescaleValuedSpace.lean) come from two additional source excerpts, preserved in the checker without whole-module credit.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M08625 | [A scaled copy of a subspace of tuples](RationalAbc/LocalEstimate/GridRealization.lean#L121) — Represent A modulo zero by elements of A. The new length of a lifted S is the scale times the length of S^κ ∩ A. If A contains all tuples supported on the image of an injection ι → κ, extension by zero gives a lower bound in terms of the size of ι. |
+| P.M32697 | [When blocks preserve the selected grid space](RationalAbc/LocalEstimate/GridRealization.lean#L174) — A vector belongs to the selected grid space exactly when its projection equals itself. Show that the excluded components of its image vanish by checking blocks with source in the original selection and target outside the new one. |
+
+## The induced grid and its action
+
+The [replay](scripts/check_grid_blocks.py) compares both source files on the same coefficient model and scaled subspace. The [ledger](data/abc-grid-blocks.tsv) includes the shifted degree formula and the constructor specifying compatibility of the action. Neither the scale nor the inner box must be chosen yet.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M78226 | [Construct the graded action](RationalAbc/LocalEstimate/GridBlocks.lean#L143) — Each coefficient sees the original grid through a shifted degree map. The fibers on the finite projector support give the induced grading. Polynomial evaluation detects equality and proves the group law by cancelling the middle operators. |
+| P.M19940 | [Localize the lifted action](RationalAbc/LocalEstimate/GridBlocks.lean#L195) — The shifted degree lies between the scaled source label and that label plus the box bound. For movement, apply the defect estimate to the inverse action on evaluations. Membership of every evaluation in the target grid space implies membership of every coefficient. |
+
+## The uniform forward grid lift
+
+The [ledger](data/abc-forward-grid.tsv) maps the three theorems. The [comparison](scripts/check_forward_grid.py) uses the degree-box growth estimate from BoxGrowth, with an explicit definitional change of notation to the geometric coordinate model. It imports the concrete coefficient model, scaled quotient and graded action.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M21864 | [A common width for all cell grids](RationalAbc/LocalEstimate/ForwardGrid.lean#L37) — Choose the small box by its slow growth under adding c times the slot prime powers. Scale the invariant coefficient space by the reciprocal of the small box cardinality. Its lower and upper lengths are controlled by the two box sizes, and the supremum of the enlarged bounds is independent of the cell grid. |
+
+## Lifting the Gaussian strip
+
+The [ledger](data/abc-strip-grid.tsv) covers TraceModel, TraceGrid and StripGrid. The [replay](scripts/check_strip_grid.py) rebuilds the whole source, including the private lemmas, with separate identifiers on the shared grid. Both sides use the seven fields of the geometric box in order as parameters for FlatBoxes. The Gaussian grid replay compares those fields, the cylinders and the good-box predicate directly with P.M31764.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M17319 | [From a grid approximation to the lifted strip](RationalAbc/LocalEstimate/StripGrid.lean#L193) — The trace increases the defect from c to c + 1. For large D the power p^D dominates the forward width and c + 2. The floor error and the width then yield radius two. The length of the trace is at most one, converting multiplicative distortion into additive error. Existence of an initial approximation remains a premise. |
+
+## One tolerance for every finite grid
+
+The [uniform grid ledger](data/abc-uniform-grid.tsv) pairs all four declarations of P.M75652. With the [trace theorem](RationalAbc/LocalEstimate/TraceCells.lean#L78) this supplies both inputs to [the construction of approximate lifts](RationalAbc/LocalEstimate/TraceApproximation.lean#L246).
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M75652 | [Choosing a uniform bound](RationalAbc/LocalEstimate/UniformGrid.lean#L49). First choose a box whose enlargement by c · pʲ increases the monomial count by at most a factor of 1 + η. Take the maximum enlarged side before introducing a grid. Dividing lengths by the smaller count is legitimate because that box contains the zero monomial. The inclusion of the smaller box and the support restriction to the larger box then give the two length bounds. |
+
+## Slot weights and the strict moment increase
+
+The [weight ledger](data/abc-weight-supports.tsv) pairs 40 declarations, including the six definition values, both constructors, and the three elementary weight identities already used in relative duality.
+
+| Source | Reading |
+| --- | --- |
+| P.M67256 | [Cross terms in a product](RationalAbc/LocalEstimate/WeightSupports.lean#L158). With constant terms one, subtracting the individual positive-degree contributions leaves only terms containing at least two nonconstant factors. |
+| P.M59360 | [Strict increase of the level moment](RationalAbc/LocalEstimate/WeightSupports.lean#L281). At fixed singleton weights, every occupied level is at least the original level. For degree at least two some occupied level must be strictly higher. |
+
+## Removing a Frobenius factor
+
+The [descent ledger](data/abc-witt-descent.tsv) compares 49 declarations and five definition values, including a separate type comparison for the anonymous graded monoid instance. The [coordinate adapter](RationalAbc/LocalEstimate/MultiplicativePolynomial.lean#L62) converts both fields of the multiplicativity law and reuses the elimination proofs.
+
+| Source | Reading |
+| --- | --- |
+| P.M39986 | [Character values by polynomial evaluation](RationalAbc/LocalEstimate/CharacterValues.lean#L76). On points obtained by base change, evaluate a polynomial with constant term one. This lets us place the value minus one in a submodule containing the positive powers of the argument. |
+| P.M41683 | [Frobenius descent](RationalAbc/LocalEstimate/FrobeniusDescent.lean#L143). When p vanishes and the linear coefficients vanish, Witt multiplicativity forces all exponents to be divisible by p. Dividing the exponents gives another multiplicative polynomial. |
+| P.M99666 | [Nilpotence up to the slot depth](RationalAbc/LocalEstimate/GradedCoefficients.lean#L164). Successive p-th powers move the linear coefficient one level up at a time. At the last level the next p-th power vanishes. |
+
+## The two interpolation degrees and the best score
+
+The [82 mappings](data/abc-score-basis.tsv) cover 73 theorems, eight
+definitions and a proposition-valued record. The replay checks all eight
+definition bodies. For P.M15191 it constructs the record from its counterpart
+in both directions, then aligns this one carrier in the declaration types.
+P.M80790 makes the coefficient field explicit at the coprimality rewrite.
+P.M21141 uses the Euclidean gcd instance locally to extract the common
+factor. Its last three lemmas and the last two of P.M01257 reuse
+[the score separation proofs](RationalAbc/ScoreSeparation.lean#L96-L138).
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M80790 | [Local divisibility](RationalAbc/LocalOrders.lean#L184). Cancel the leading coefficient to improve the order by one. Factoring at [distinct nodes](RationalAbc/LocalOrders.lean#L242) consumes the sum of the orders, including the degree deficit at infinity. |
+| P.M15191 | [One more order](RationalAbc/OrderBasis.lean#L144). One pair acquires a node factor. The other already works or is corrected by subtraction. At equality the determinant is the prescribed node product times a nonzero constant. Normalize that constant. The three fields of the transported proposition are the two degree bounds and the nodewise divisibility conditions. |
+| P.M21141 | [Least cost](RationalAbc/OrderCost.lean#L110). The common multiplier pays for the shortfall at every node. The other basis vector supplies the reverse bound by its determinant. |
+| P.M01257 | [Score dichotomy](RationalAbc/ScoreBasis.lean#L26). With degrees S − G and S + G, reduce the first pair to a coprime quotient. Its score is 2G and every other quotient scores at most −2G. This includes G = 0 and gives a nonnegative maximizer for all even weights. |
+
+## The normalized score and the selected map
+
+The [53 mappings](data/abc-score-limit.tsv) cover all 48 theorem types
+and the types and bodies of three definitions and two abbreviations.
+The three-node replay below also tests the [constant-weight response](RationalAbc/NodeResponse.lean#L25-L113)
+against the active law from P.M06269 using the original choices of gain
+and direction. It covers P.M21198 in full.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M60514 | [Expansion](RationalAbc/ScoreExpansion.lean#L197). Positive score implies optimality. If the maximum is zero, expand both equal-degree basis pairs. Their determinant rules out a new positive score. |
+| P.M54024 | [Convergence and stabilization](RationalAbc/ScoreLimit.lean#L151-L203). Normalized rounding costs at most two divided by the scale per node. A single pair whose score beats the rounding error determines all late maximizing maps. Scale positivity and decay of a constant divided by the scale reuse [FrobeniusScore](RationalAbc/FrobeniusScore.lean#L83-L86). |
+| P.M34018 | [Selection](RationalAbc/ScoreSelection.lean#L29-L56). Choose a limit and a map working for every maximizing sequence. For distinct selected maps with both gains positive, the sum of gains is at most the total absolute weight change. No uniqueness of directions at zero gain is required. |
+
+## Exceptional scores on three nodes
+
+The [36 mappings](data/abc-three-node.tsv) cover 35 theorem types
+and the definition of the rounded weight, including its body. They reuse
+the exact [Frobenius evaluations](RationalAbc/FrobeniusScore.lean#L30-L57)
+and the [constant-weight lemmas](RationalAbc/NodeResponse.lean#L35-L97).
+The scale estimates shared with P.M54024 appear in both ledgers.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M65112 | [Wronskian bound](RationalAbc/ScoreWronskian.lean#L35-L89). At each node the target order exceeds the Wronskian order by at most one. For equal degrees subtract a multiple to cancel the leading term. This saves the second degree at infinity. |
+| P.M90542 | [Frobenius exception](RationalAbc/ThreeNodeScore.lean#L126). Remove p-th powers until the Wronskian is nonzero. If the score exceeds 3a/5 the remaining degree must be one. All three target orders are positive, forcing the identity map before restoring the Frobenius powers. |
+| P.M21198 | [Boundary estimate](RationalAbc/ThreeNodeResponse.lean#L57-L81). When the real weight lies outside every strict exceptional window, rounding down can still move the integer weight into one. The upper endpoint can then exceed three times the integer weight by at most six. The normalized error tends to zero. |
+
+## From residue labels to constraint words
+
+The [ledger](data/abc-residue-evaluation.tsv) covers all 19 declarations of P.M38138. Both evaluations use only the underlying valued space of the prime model. [ResidueFamily](RationalAbc/LocalEstimate/ResidueFamily.lean) exposes that projection and the weighted family explicitly. The [comparison](scripts/check_residue_evaluation.py) elaborates the archive over this common interface, then compares the types, bodies and the constructor of the weighted step. It gives no credit for the separate existence or regularity properties of the full prime model.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M38138 | [Residue evaluation](RationalAbc/LocalEstimate/ResidueEvaluation.lean#L103). For each slot, reduce the input modulo the common prime power. Shear the first residue of each digit pair by the second, put both weights at that digit’s level and take the resulting filtration step. A constraint cuts this step down to the envelope and adds back the common boundary. Substitution extends this prescription to every expression. |
+
+## Boolean cells and L² coordinates
+
+The [joint cell comparison](scripts/check_joint_cells.py) reuses the verified measure and filtration types and compares all [five source modules](data/abc-joint-cells.tsv). The new prime ideal space and the splitting sublattice have their own replay declarations. The source’s anonymous measurable space instance receives an explicit name in both readings.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M52006 | [From Boolean elements to measurable sets](RationalAbc/LocalEstimate/JointCells.lean#L186) — A descending family of nonzero elements has a prime ideal omitting them all. Continuity from above at the empty set then gives the extension of a finite content. Increasing joins in the embedded algebra give a representative modulo null sets for each measurable set. |
+| P.M71133 | [Splitting pairs inside a closed sublattice](RationalAbc/LocalEstimate/JointCells.lean#L302) — The complement must split every element of the sublattice. This forces uniqueness there and gives a Boolean algebra of splitting elements. |
+| P.M86611 | [One joint model for all coordinates](RationalAbc/LocalEstimate/JointCells.lean#L452) — Take the common cancellation sublattice. Approximate each step from below in its threshold by non-atoms. Rational cuts then represent the steps by superlevel sets of real functions. |
+| P.M64333 | [Opposite superlevels give an L² representative](RationalAbc/LocalEstimate/JointCells.lean#L490) — The pushforward measure is the filtration distribution by equality on upper rays. Its second moment gives square integrability. |
+| P.M56375 | [The joint L² isometry](RationalAbc/LocalEstimate/JointCells.lean#L514) — Push the cell construction to real coordinates. Each pair comes from a coordinate and its negative. A common cancellation property passes to all elements of the resulting L² image. |
+
+## Extending Gaussianity beyond the positive cone
+
+The [comparison](scripts/check_gaussian_combinations.py) checks both [complete source modules](data/abc-gaussian-combinations.tsv) directly on Mathlib’s measures. The instance that makes the triangular Gaussian a probability measure is a proposition and contributes a type check.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M78890 | [Joint laws from positive-orthant moment generating functions](RationalAbc/LocalEstimate/GaussianCombinations.lean#L100) — Exponential tilting gives analyticity along each line through (1,1). Equality in the positive quadrant then determines the joint law, assuming finite exponential moments in every direction. |
+| P.M01807 | [Signed combinations from nonnegative ones](RationalAbc/LocalEstimate/GaussianCombinations.lean#L262) — Group positive and negative coefficients separately and apply the two-variable argument at (1,−1). Expand the second moment of the resulting combination to read off the variance. |
+
+## Separating the first linear coefficients
+
+The [factorization ledger](data/abc-character-factorization.tsv) checks 36 declarations including three definition values. The evaluation identity is reused from the scalar calculus. The two applications of methods on the imported predicate use explicit arguments in the isolated replay.
+
+| Source | Reading |
+| --- | --- |
+| P.M17682 | [Character factorization by induction](RationalAbc/LocalEstimate/CharacterFactorization.lean#L218). Cancel the linear coefficients by a product of characters with polynomial inverses. Frobenius descent lowers the slot cutoff, and expansion restores the index shifts. |
+| P.M39887 | [Recovering the parameter sum](RationalAbc/LocalEstimate/CharacterProduct.lean#L188). At level zero and exponent p^i, the coefficient minus the sum of the matching parameters lies in the prescribed error subspace. The hypotheses on R′ control both higher powers and cross terms. |
+
+## Reversing the level index
+
+The [reversal ledger](data/abc-character-reversal.tsv) compares 26 declarations, four definition values and both constructors. The hypotheses on the original family of nilpotent parameters remain explicit.
+
+| Source | Reading |
+| --- | --- |
+| P.M14463 | [Extracting a shifted coefficient](RationalAbc/LocalEstimate/ShiftedCharacter.lean#L163). With j the coordinate level in slot l, the exponent p^(dep l − 1 − j) on the level-zero variable recovers the parameter at D up to terms of degree at least two with prescribed weights. |
+| P.M89247 | [Leading terms after refactorization](RationalAbc/LocalEstimate/CharacterReversal.lean#L70). The difference of the monomial products has unchanged slot weights and strictly higher level moment. At integer points a separate estimate places the discrepancy at normalized weight at least p. |
+
+## Existence of the operator lift
+
+The [operator lift ledger](data/abc-character-lift.tsv) compares six declarations including the definition of the pulled-back degree spaces. The [commuting coefficients argument](RationalAbc/LocalEstimate/CommutingCoefficients.lean#L37) uses the earlier elimination proof to work in a commutative subalgebra.
+
+| Source | Reading |
+| --- | --- |
+| P.M61223 | [Constructing the four fields](RationalAbc/LocalEstimate/CharacterLift.lean#L71). The monomial claim uses the strict level moment estimate. The point and single-coordinate claims instead use prefix cancellation and the degree bound on each inverse. |
+| P.M23357 | [Operator lift existence](RationalAbc/LocalEstimate/OperatorLiftExistence.lean#L21). For every character coefficient sequence and operator family satisfying the cutoff, apply the construction inside the commutative algebra generated by the coefficients. |
+
+## Annihilators and the dimension test
+
+The [dimension ledger](data/abc-dual-dimensions.tsv) pairs all 45 declarations and four definition values. The first three rows point to the existing [simplex count estimates](RationalAbc/Elimination/WeightedSimplexCount.lean#L178).
+
+| Source | Reading |
+| --- | --- |
+| P.M19582 | [Dimension of a translated annihilator](RationalAbc/LocalEstimate/DualDimensions.lean#L131). Reflect each slot’s levels to exchange ordinary and dual weights. Translation by y and by −y preserve the truncation, so translation changes no dimensions here. |
+| P.M30009 | [Kernel from the low and high images](RationalAbc/LocalEstimate/DualCoefficients.lean#L170). Surjectivity from low dual weights and equality of dimensions give injectivity on that summand. If high weights map to zero, they therefore constitute exactly the kernel. |
+
+## Distances in small filtration quotients
+
+The [ledger](data/abc-quotient-metric.tsv) covers all seven declarations of P.M83693 in [QuotientMetric](RationalAbc/LocalEstimate/QuotientMetric.lean). The [replay](scripts/check_quotient_metric.py) includes all three private integral lemmas. It uses the same lattice and filtration transport as the cutoff comparison, including P.M26432. There are no new definitions.
+
+| Original module | Proof review |
+| --- | --- |
+| P.M83693 | [Distances in small filtration quotients](RationalAbc/LocalEstimate/QuotientMetric.lean#L35) — At bounded levels, each directed error integrates over a rectangle of area 4R². Summing the two directions and doubling bounds the loss of squared distance by 16R² times the value of the subspace removed. Truncating both inputs controls the four tails since restriction is nonexpansive. The final CAT(0) estimate bounds the squared error in a homogeneous contraction’s preservation of the doubled midpoint by the loss of squared distance. |
+
+## Step constraints and first moments
+
+The [ledger](data/abc-filtration-bounds.tsv) covers 33 declarations in [FiltrationBounds](RationalAbc/LocalEstimate/FiltrationBounds.lean). The [replay](scripts/check_filtration_bounds.py) checks their types and the constructor of the closed-family predicate after the lattice and filtration transport. The source name `w927538` denotes the closure theorem in this group and the earlier formula for the steps of a nonzero multiple. The replay distinguishes those uses explicitly.
+
+| Original module | Proof review |
+| --- | --- |
+| P.M47387 | [Closed step constraints](RationalAbc/LocalEstimate/FiltrationBounds.lean#L34) — A gap of at least r between the two joint coordinates bounds the corresponding tail probability by squared distance divided by r². Two such bounds plus left continuity approximate a step of the limit by an allowed step. |
+| P.M00188 | [Sampling on a uniform grid](RationalAbc/LocalEstimate/FiltrationBounds.lean#L138) — A right-endpoint sum costs at most the mesh times a total variation term plus the accumulated cell allowances. Applying this to bounded finite-step filtrations yields the quadrature bound. The last three estimates assume total value one. |
+| P.M81629 | [Ordered filtrations and first moments](RationalAbc/LocalEstimate/FiltrationBounds.lean#L301) — The shifted-step estimate passes order inequalities through limits. For bounded ordered filtrations, the joint coordinates are ordered almost everywhere, so the mean absolute gap equals the difference of first moments. For the final indicator inequality, a nonnegative gap has integral zero and vanishes everywhere by left continuity. |
+
+## Pairing one-level residue selectors
+
+The [replay](scripts/check_residue_selectors.py) of [all eight declarations](data/abc-residue-selectors.tsv) projects the P.M46990 law record to its first four fields. These are the exact addition, scalar, Gram and restriction statements. The other fields and their parameters κ₁ and l do not enter these proofs. The projected carrier keeps the underlying valued space. The checker compares this smaller record and its constructor, checks the shared Gram kernel and right fold, then compares the selector and all seven theorems with these projected assumptions. No existence of a residue model follows from the selector lemmas.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M43550 | [Gram kernel on individual levels](RationalAbc/LocalEstimate/GaussianData.lean#L80) — A selector at positive level i has a single unit entry at digit i − 1. At level zero it vanishes. The resulting pairing is zero for distinct labels and κ times the smaller level for matching labels. |
+
+## Gaussian projections of a joint cell measure
+
+The [comparison](scripts/check_gaussian_couplings.py) verifies the two supporting definitions from P.M30832:50 and P.M79179:32–33 separately. The [module ledger](data/abc-gaussian-couplings.tsv) contains the statements of all declarations in P.M30217. The finite cone sum uses the existing right fold in ShiftedBoxEstimate.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M30217 | [Coupling with one extra filtration](RationalAbc/LocalEstimate/GaussianCouplings.lean#L144) — A splitting hypothesis on the extra filtration constructs the joint measure. Nonnegative Gaussian combinations of the filtrations identify all signed projections of that measure. In particular the covariance with the extra variable is a cone inner product. |
+
+## Choosing duality and lifting together
+
+The [duality ledger](data/abc-character-duality.tsv) compares 30 declarations and four definition values. The [derivative adapter](RationalAbc/LocalEstimate/DualRepresentation.lean#L34) identifies the constant term of a derivative with the corresponding coefficient.
+
+| Source | Reading |
+| --- | --- |
+| P.M02900 | [Evaluate the integer character](RationalAbc/LocalEstimate/ReversedEvaluation.lean#L171). Reversing the levels in every slot gives the integer evaluation of the factored polynomial when the parameters vanish beyond the prescribed depths. |
+| P.M93783 | [A duality map for N ≤ p](RationalAbc/LocalEstimate/DualCharacterImage.lean#L75). Apply the operator to a truncated polynomial and take its constant term. This yields the annihilator identity for every predicate on slot degrees and the translation identity at integer points. |
+| P.M92145 | [The duality data](RationalAbc/LocalEstimate/WittDuality.lean#L23). Choose these maps for N ≤ p and use zero above p. Specializing the degree tests gives the exact kernel and the required annihilator images. |
+| P.M91836 | [Simultaneous choice](RationalAbc/LocalEstimate/WittLifting.lean#L21). Both constructions use the same character coefficients. One polynomial family works for the duality maps and for every representation satisfying the slot cutoff. |
+
+## A pointed lift for every approximate action in range
+
+The [pointed action ledger](data/abc-pointed-action.tsv) checks all 28 declarations in P.M72799 including three definition values. Its final comparison uses the exact theorem after supplying the common lifting result of P.M91836.
+
+| Source | Reading |
+| --- | --- |
+| P.M72799 | [The pointed lift](RationalAbc/LocalEstimate/PointedLift.lean#L19). The [grid argument](RationalAbc/LocalEstimate/PointedAction.lean#L418) coarsens labels by p^D and proves the required support bounds. The common lifting theorem chooses the maps before the approximate action is specified. |
+
+## Matching the discrete and Gaussian scales
+
+The [ledger](data/abc-scale-comparison.tsv) pairs one structure with its 23 supporting results. The [replay](scripts/check_scale_comparison.py) compares the structure constructor and all theorem types. Both sides use the same Gaussian data interface. Its evaluation identity is explicit in this edition. The source uses the construction of the data to reduce the same identity by definition.
+
+| Source | Proof review |
+| --- | --- |
+| P.M60705 | [Five compatibility laws](RationalAbc/LocalEstimate/ScaleCompatibility.lean#L31). The two envelope and two atom identities rescale the parameters. The fifth says that reducing an integer modulo pⁿ preserves all translated weight spaces of depth at most n. |
+| P.M04007 | [Proof of compatibility](RationalAbc/LocalEstimate/ScaleComparison.lean#L266). Finite intersections become meets and unions become joins. Substituting the twisted steps identifies the two evaluations. Congruent representatives have identical truncated Witt points, so the polynomial constraint survives reduction. |
+
+## Thresholds on weighted Gaussian coordinates
+
+The [ledger](data/abc-threshold-construction.tsv) follows all 23 declarations of P.M86419. The [replay](scripts/check_threshold_construction.py) compares types and the four definition values after projecting the source interfaces. It reads the theorem statements from the archive and uses the translated proofs. It also checks the projected P.M57609:12–14 target. This is a conditional construction.
+
+The first six declarations (lines 23–52) use [BlockImages](RationalAbc/LocalEstimate/ThresholdBlocks.lean). They retain the cyclic spans, length-preserving maps and two image laws of P.M30832. The [adapter](RationalAbc/LocalEstimate/ThresholdBlocks.lean#L162) shows how the single-twist identity from P.M73559:162 and the sum and splitting identities of P.M16955:107,121 supply the two shift assumptions. Those results and the model remain inputs here.
+
+From line 54 the [smaller interface](RationalAbc/LocalEstimate/GaussianData.lean#L126) suffices. It assumes positive κ, bounded levels, uniform labels, the linear laws, Gaussianity for the chosen tuple, the model and its twisted step formula, and the two shift identities. The proof of line 57 uses the untwisted model on single-coordinate weights and P.M64333:13 in place of the two signed lifts. Lines 88 and 94 identify the sum with a single weight. For lines 155, 162 and 168 the replay also proves the sum statements by rewriting with that equality and the model’s step formula. The regression calculation reuses [the scalar argument](RationalAbc/LocalEstimate/ThresholdRegression.lean).
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M86419 | [Construct the shifted thresholds](RationalAbc/LocalEstimate/ThresholdConstruction.lean#L240) — A three-selector sum yields variance (4j + 2)κ and residual variance 2κ j/(j + 1). Couple it to the observed coordinates and pull the Gaussian bound back to cells. The original model is preserved. |
+
+## The local estimate as a theorem with 24 inputs
+
+An auxiliary comparison covers the vanishing subspaces, the scale bounds, the word length laws and their constructor in P.M35199 and P.M67108. It uses the projected sampling hypothesis and gives neither file whole-module credit.
+
+The [ledger](data/abc-estimate-assembly.tsv) lists each source declaration. The [replay](scripts/check_estimate_assembly.py) uses the projected sampling hypotheses of [LocalComparison](RationalAbc/LocalEstimate/LocalComparison.lean).
+
+| Source | Proof review |
+| --- | --- |
+| P.M57609 | [Assembling the local estimate](RationalAbc/LocalEstimate/EstimateAssembly.lean#L24). The two relative bounds share the weight, threshold and lattice-word estimates. The lower bound uses the additional projection, box-kernel and low-weight results. The final comparison remains a premise of this theorem. |
+
+## Discharging the local estimate inputs
+
+The [ledger](data/abc-local-estimate-proof.tsv) lists each source declaration. The [replay](scripts/check_local_estimate_proof.py) uses the projected sampling hypotheses of [LocalComparison](RationalAbc/LocalEstimate/LocalComparison.lean).
+
+| Source | Proof review |
+| --- | --- |
+| P.M02305 | [The local estimate at the auxiliary height](RationalAbc/LocalEstimate/LocalEstimateProof.lean#L54). This application supplies all 24 inputs to the assembly. It chooses scales before the prime and the sample. The length laws still require sampling, uniformity, a positive budget k and the scale window (k+1)F² ≤ σ, σ³ ≤ p. |
+
+## Comparing upper and lower lengths
+
+The [replay](scripts/check_combine_bounds.py) checks all [nine declaration types](data/abc-combine-bounds.tsv) on the same sampling interface. The source builds the Gaussian data from digit blocks and derives the eventual approximation. Here the sampling hypothesis supplies these consequences for a single model. The calculation still requires a prime greater than two for the approximation.
+
+| Source | Proof review |
+| --- | --- |
+| P.M77216 | [Final length comparison](RationalAbc/LocalEstimate/CombineLocalBounds.lean#L114). Reducing the integers modulo pⁿ preserves the polynomial constraints. The upper comparison costs one error term. For the lower comparison a local inverse transfers the vanishing condition and the leaf budget controls the accumulated error. |
+
+## Slot degrees and block products
+
+The `abc-slot-polynomial` replay checks all ten declarations of P.M13836. The last theorem takes the integer-indexed projectors as an explicit family. P.M61352:29–37 is compared textually after that substitution. Its four laws are retained. This does not construct a one-slot approximation or its spectral projectors.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M13836 | [Lift a slot polynomial into the grid](RationalAbc/LocalEstimate/SlotPolynomial.lean#L117) — Digit i is raised to a p^(j β − i) power. Degree b − a on a single block becomes (b − a) p^(j β) at β, and multiplication adds the degrees in order. |
+
+## Ordered products and one-slot errors
+
+The `abc-slot-products` replay checks all 17 declarations of P.M25686. [Slot estimates](RationalAbc/LocalEstimate/SlotEstimates.lean) supplies the two directions of the shift estimates and the ambient one-slot interface at P.M61352:39–49. The functional calculus and its commutation law at P.M39365:255–256,287–289 remain explicit inputs. No choice of one-slot approximations is proved here.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M25686 | [Multiply operators on different slots](RationalAbc/LocalEstimate/SlotProducts.lean#L109) — Double commutation and the cancellation hypotheses allow swaps between distinct slots. This yields a product unit with its inverse factors in the same order. |
+
+## Gaussian steps and their distances
+
+The [six declarations](data/abc-gaussian-cuts.tsv) use the distribution of one coordinate at a time. The [replay](scripts/check_gaussian_cuts.py) compares their types and four supporting definitions on the common model.
+
+| Source | Proof review |
+| --- | --- |
+| P.M72871 | [Gaussian steps and lattice distance](RationalAbc/LocalEstimate/GaussianCuts.lean#L120). At variance v > 0, moving the cut by r costs at most r / √(2πv). Comparing two filtrations at distance at most e then costs at most 2(e/r)² + 2r / √(2πv). The last theorem projects the global model to a reduction that preserves filtration steps. |
+
+## The interval model of a subquotient
+
+The [ledger](data/abc-trace-interval.tsv) covers all 19 declarations of P.M21307. The [replay](scripts/check_trace_interval.py) checks the types and both definition bodies. It shares the submodule and filtration types and expands the filtration abbreviation. The image identity and concrete trace on filtrations use the supporting declarations of P.M24813. The extra preimage formula in the reading is outside this count.
+
+| Original module | Proof review |
+| --- | --- |
+| P.M21307 | [Lifting through a quotient](RationalAbc/LocalEstimate/TraceInterval.lean#L72) — [Lift a subspace](RationalAbc/LocalEstimate/TraceSpace.lean#L201) by taking its preimage and removing the singleton index. This preserves [intersections](RationalAbc/LocalEstimate/TraceLength.lean#L118) and sums. For matrix images add the kernel in every output coordinate. In one coordinate, trace and lift give inverse order maps between the interval [b,a] and subspaces of a/b. The trace length on this interval is the original value minus the value of b, so restricting every filtration step and applying the isomorphism gives the concrete trace. |
+
+## Eventual grid approximations
+
+The `abc-grid-assembly` replay checks all 17 declarations of archive P.M83425 on [GridInputs](RationalAbc/LocalEstimate/GridInputs.lean). It assumes the block and Gaussian model data, the spectral calculus, one-coordinate cut agreement, three cancellations and the one-slot conclusion of archive P.M64368:29–37. [Combining block estimates](RationalAbc/LocalEstimate/BlockMotion.lean#L18) supplies this last field under the hypotheses below. Constructing those inputs from a sampling instance remains separate.
+
+For the [block from k to k′](RationalAbc/LocalEstimate/GridActionModel.lean#L36) the left projector is k′ and the right projector k. [The single slot formula](RationalAbc/LocalEstimate/SlotPolynomial.lean#L117) with a = k′ β and b = k β gives degree (k β − k′ β) p^(j β). The [weight of T](RationalAbc/LocalEstimate/GeometryModel.lean#L149) is 1 on T and 0 elsewhere, valued in the nonnegative reals. In [SlotApproximation](RationalAbc/LocalEstimate/SlotEstimates.lean#L119), `defect` and `pt` use [MovesSteps](RationalAbc/LocalEstimate/SlotEstimates.lean#L91), the two [MapsSteps](RationalAbc/LocalEstimate/SlotEstimates.lean#L64) bounds from archive P.M94311:198–200. The proof takes the forward direction of each pair.
+
+For a vertical cut, stability and the [length identity for a unit](RationalAbc/LocalEstimate/GridInputs.lean#L25) (archive P.M41338:18–21) imply equality by archive P.M87874:72. Applying the map inequality to a unit and its inverse proves the identity. The final point estimate uses `Y_eq` to recover the defining equality in archive P.M16955:218.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M83425 | [Assemble the grid action](RationalAbc/LocalEstimate/GridAssembly.lean#L150) — Order the one-slot factors, add the degree vectors, and change one integer twist at a time. The eventual numerator is card σ times the natural ceiling of a common upper bound. |
+
+## From uniform motion to the one-slot approximation
+
+In this section, P.M numbers with line references use the archive. Links to the reading edition use its own line numbers, which include headers and layout adjustments.
+
+The `abc-slot-motion` replay compares two conditional statements from [P.M64368](Edition/P/CoordinateModels/T/TransportOfWittActionApproximations.lean#L20). Its original block is indexed by a real κ. See [the positivity and pairing laws](Edition/P/CoordinateModels/Z/ZetaEmbeddingsOfLevelLattices.lean#L68) and [the block definition](Edition/P/CoordinateModels/Z/ZetaEmbeddingsOfLevelLattices.lean#L87). Here `BlockMotion` permits an arbitrary family of opposite pairs. The archive uses the affine line of P.M61352:22–25. The replay assumes [the common negative half](Edition/P/CoordinateModels/A/AffineLineGradingsAndWittExpansions.lean#L36), [the defect estimate](Edition/P/CoordinateModels/W/WittTorusProductApproximateAction.lean#L168) and [the integer-point estimate](Edition/P/CoordinateModels/W/WittTorusProductApproximateAction.lean#L198). Those are theorems in the archive. Their conclusions use no explicit κ.
+
+The two further hypotheses are [compatibility of spectral evaluation](Edition/P/CoordinateModels/F/FunctionalCalculusForGradings.lean#L294) and [the ambient expansion](Edition/P/CoordinateModels/W/WittVectorTorusProducts.lean#L139). P.M39365:259 covers all functions, including the zero-evaluation case at :266. [Compatibility](RationalAbc/LocalEstimate/SlotTransport.lean#L108) retains that full statement, although the calculation uses only floor characters. Under compatibility, [action transport](RationalAbc/LocalEstimate/SlotTransport.lean#L130) proves naturality of the actual digit product. [Two-sided step transport](RationalAbc/LocalEstimate/SlotTransport.lean#L54) absorbs the unit-action rewrite using P.M94311:198–200. The replay takes the larger constant to obtain a single bound. It does not prove the archived theorem from a block alone.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M64368 | [Transport the block action](RationalAbc/LocalEstimate/SlotMotion.lean#L67) — Take the larger of the defect and integer-point constants. Transport both estimates into the ambient space and combine them with the polynomial expansion. |
+
+## Power series of upper triangular operators
+
+The `abc-slot-series` replay checks all 18 declarations of P.M01316 including the expansion constructor. The [degree-k part](RationalAbc/LocalEstimate/SlotSeries.lean#L30) evaluates the monomials at τ, so it is an element of the coefficient algebra. An [expansion](RationalAbc/LocalEstimate/SlotSeries.lean#L87) has constant coefficient 1 and each coefficient at I shifts the grading by the total degree of I. [Integer resolutions](RationalAbc/LocalEstimate/IntegerResolution.lean) retain the complete family of orthogonal projections indexed by ℤ and the summable second moment of the ranks. The column assembly argument uses convergence in rank, while each fixed block of a product involves only finitely many middle indices. These results do not assert that a particular opposite pair supplies such a resolution.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M01316 | [Expand one coordinate at a time](RationalAbc/LocalEstimate/SlotSeries.lean#L165) — Assemble the coefficient of degree i from the blocks in row b − i of each column b. The multiplication rule is convolution because intermediate indices are bounded by the endpoints. |
+
+## Summing costs over the prime divisors
+
+The [source ledger](data/abc-prime-costs.tsv) covers all ten declarations of P.M22911 and P.M87996. [The comparison](scripts/check_prime_costs.py) uses the per-prime inequalities in the teaching model as hypotheses. It does not construct the local model.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M22911 | [Costs over prime factors](RationalAbc/LocalEstimate/PrimeCosts.lean#L129). The single-place bounds are assumptions of `Places`. Multiplying by log ℓ and summing over prime factors gives the upper bound φ log m times the relative rank and a triangle inequality. |
+| P.M87996 | [Integer costs away from q](RationalAbc/LocalEstimate/PrimeCosts.lean#L166). At q the assumed height inequality cancels the q term of the degree defect. Pairwise coprimality keeps the remaining local losses disjoint, so their sum fits into one defect away from q. The replay specializes the degree bound to one coordinate and projects the shifted-index monotonicity after taking real values. |
+
+## Slot expansions from integer resolutions
+
+The `abc-slot-expansion` replay compares all 14 archive declarations of P.M71116, including the digit operators in [SlotTransport](RationalAbc/LocalEstimate/SlotTransport.lean). [ResolutionLaws](RationalAbc/LocalEstimate/SlotExpansion.lean#L36) uses the spectral stability theorem and three properties of the integer resolution from archive P.M39365:280,332–334. The upper-space identity is unused. The transport theorems assume compatibility at archive P.M39365:259. The digit and series calculations do not need this compatibility. [The expansion hypothesis](RationalAbc/LocalEstimate/SlotExpansion.lean#L165) of the one-slot approximation follows under the resolution and character laws. The [digit congruence](RationalAbc/LocalEstimate/SlotExpansion.lean#L133) and [transport identity](RationalAbc/LocalEstimate/SlotTransport.lean#L130) drop the unused primality assumption at archive P.M71116:113,116. The expansion does not require oddness. It is the two motion bounds at archive P.M90351:146,168 that assume p ≠ 2.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M71116 | [Expand the ordered digit product](RationalAbc/LocalEstimate/SlotExpansion.lean#L137) — Both sign operators are diagonal in their own resolutions. Matching lower spaces gives triangular blocks. Conjugate each digit, multiply the expansions and reverse the order for the inverse. |
+
+## Strict complementary cuts and floor moments
+
+The `abc-filtration-cuts` replay checks all four archive P.M49463 lemmas. The first two bound an integral by a summable second moment and the valuation of a join by a convergent sum. Opposite steps split a cancelling subspace at every real threshold when the complementary side is strict. The final result supplies the summability condition in an integer resolution at spacing δ > 0.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M49463 | [Group the floor masses by integer](RationalAbc/LocalEstimate/FiltrationCuts.lean#L91) — Integrate the square of the rounded variable on each bin. The step valuation drops by exactly the mass of the bin. |
+
+## Fiber cells and tests on closed rays
+
+The `abc-spectral-cells` replay checks the 17 theorem types of archive P.M14511. [SpectralRank](RationalAbc/LocalEstimate/SpectralRank.lean) supplies partial readings of archive P.M09775 and P.M41338. It works over a field in universe zero and reuses the proof of completeness in rank from TraceLimits. Those helpers are compiled prerequisites outside this comparison.
+
+| Source | What to look for in the proof |
+| --- | --- |
+| P.M14511 | [Pass an image bound to the limit](RationalAbc/LocalEstimate/SpectralCells.lean#L142) — Finite approximations send S into T. Their rank error bounds the extra image left over. Earlier lemmas establish that the unselected fiber cells have vanishing length and that closed rays suffice for Borel induction. |
+
 ## Reproduce the checks
 
 Use the pinned Lean toolchain and Mathlib dependency. With parts 10 and 11
@@ -1387,6 +2098,82 @@ python3 scripts/verification.py abc-shift-resultant ARCHIVE_DIR
 python3 scripts/verification.py abc-witt-shift ARCHIVE_DIR
 python3 scripts/verification.py abc-recursive-grid ARCHIVE_DIR
 python3 scripts/verification.py abc-grid-rounding ARCHIVE_DIR
+python3 scripts/verification.py abc-cone-definitions ARCHIVE_DIR
+python3 scripts/verification.py abc-geodesic-inequalities ARCHIVE_DIR
+python3 scripts/verification.py abc-geodesic-means ARCHIVE_DIR
+python3 scripts/verification.py abc-geodesic-orbits ARCHIVE_DIR
+python3 scripts/verification.py abc-geodesic-estimates ARCHIVE_DIR
+python3 scripts/verification.py abc-cone-pairing ARCHIVE_DIR
+python3 scripts/verification.py abc-filtration-cone ARCHIVE_DIR
+python3 scripts/verification.py abc-filtration-operations ARCHIVE_DIR
+python3 scripts/verification.py abc-witt-lift-data ARCHIVE_DIR
+python3 scripts/verification.py abc-filtration-indicators ARCHIVE_DIR
+python3 scripts/verification.py abc-filtration-opposition ARCHIVE_DIR
+python3 scripts/verification.py abc-lattice-ultraproduct ARCHIVE_DIR
+python3 scripts/verification.py abc-filtration-identities ARCHIVE_DIR
+python3 scripts/verification.py abc-filtration-approximation ARCHIVE_DIR
+python3 scripts/verification.py abc-relative ARCHIVE_DIR
+python3 scripts/verification.py abc-relative-duality ARCHIVE_DIR
+python3 scripts/verification.py abc-relative-lifts ARCHIVE_DIR
+python3 scripts/verification.py abc-relative-projections ARCHIVE_DIR
+python3 scripts/verification.py abc-relative-images ARCHIVE_DIR
+python3 scripts/verification.py abc-relative-kernel ARCHIVE_DIR
+python3 scripts/verification.py abc-valued-subspaces ARCHIVE_DIR
+python3 scripts/verification.py abc-moments-embedding ARCHIVE_DIR
+python3 scripts/verification.py abc-cell-measures ARCHIVE_DIR
+python3 scripts/verification.py abc-tensor-span ARCHIVE_DIR
+python3 scripts/verification.py abc-trace-operators ARCHIVE_DIR
+python3 scripts/verification.py abc-trace-cells ARCHIVE_DIR
+python3 scripts/verification.py abc-trace-polynomials ARCHIVE_DIR
+python3 scripts/verification.py abc-trace-products ARCHIVE_DIR
+python3 scripts/verification.py abc-trace-limits ARCHIVE_DIR
+python3 scripts/verification.py abc-gaussian-grid-lifts ARCHIVE_DIR
+python3 scripts/verification.py abc-vector-translations ARCHIVE_DIR
+python3 scripts/verification.py abc-grid-coefficients ARCHIVE_DIR
+python3 scripts/verification.py abc-trace-grid ARCHIVE_DIR
+python3 scripts/verification.py abc-pointed-shifts ARCHIVE_DIR
+python3 scripts/verification.py abc-witt-character ARCHIVE_DIR
+python3 scripts/verification.py abc-grid-blocks ARCHIVE_DIR
+python3 scripts/verification.py abc-forward-grid ARCHIVE_DIR
+python3 scripts/verification.py abc-strip-grid ARCHIVE_DIR
+python3 scripts/verification.py abc-uniform-grid ARCHIVE_DIR
+python3 scripts/verification.py abc-grid-realization ARCHIVE_DIR
+python3 scripts/verification.py abc-grid-tensor ARCHIVE_DIR
+python3 scripts/verification.py abc-cell-filtrations ARCHIVE_DIR
+python3 scripts/verification.py abc-weight-supports ARCHIVE_DIR
+python3 scripts/verification.py abc-witt-descent ARCHIVE_DIR
+python3 scripts/verification.py abc-score-basis ARCHIVE_DIR
+python3 scripts/verification.py abc-score-limit ARCHIVE_DIR
+python3 scripts/verification.py abc-three-node ARCHIVE_DIR
+python3 scripts/verification.py abc-residue-evaluation ARCHIVE_DIR
+python3 scripts/verification.py abc-joint-cells ARCHIVE_DIR
+python3 scripts/verification.py abc-gaussian-combinations ARCHIVE_DIR
+python3 scripts/verification.py abc-character-factorization ARCHIVE_DIR
+python3 scripts/verification.py abc-character-reversal ARCHIVE_DIR
+python3 scripts/verification.py abc-character-lift ARCHIVE_DIR
+python3 scripts/verification.py abc-dual-dimensions ARCHIVE_DIR
+python3 scripts/verification.py abc-quotient-metric ARCHIVE_DIR
+python3 scripts/verification.py abc-filtration-bounds ARCHIVE_DIR
+python3 scripts/verification.py abc-residue-selectors ARCHIVE_DIR
+python3 scripts/verification.py abc-gaussian-couplings ARCHIVE_DIR
+python3 scripts/verification.py abc-character-duality ARCHIVE_DIR
+python3 scripts/verification.py abc-pointed-action ARCHIVE_DIR
+python3 scripts/verification.py abc-scale-comparison ARCHIVE_DIR
+python3 scripts/verification.py abc-threshold-construction ARCHIVE_DIR
+python3 scripts/verification.py abc-combine-bounds ARCHIVE_DIR
+python3 scripts/verification.py abc-estimate-assembly ARCHIVE_DIR
+python3 scripts/verification.py abc-local-estimate-proof ARCHIVE_DIR
+python3 scripts/verification.py abc-slot-polynomial ARCHIVE_DIR
+python3 scripts/verification.py abc-slot-products ARCHIVE_DIR
+python3 scripts/verification.py abc-gaussian-cuts ARCHIVE_DIR
+python3 scripts/verification.py abc-trace-interval ARCHIVE_DIR
+python3 scripts/verification.py abc-grid-assembly ARCHIVE_DIR
+python3 scripts/verification.py abc-slot-motion ARCHIVE_DIR
+python3 scripts/verification.py abc-slot-series ARCHIVE_DIR
+python3 scripts/verification.py abc-prime-costs ARCHIVE_DIR
+python3 scripts/verification.py abc-slot-expansion ARCHIVE_DIR
+python3 scripts/verification.py abc-filtration-cuts ARCHIVE_DIR
+python3 scripts/verification.py abc-spectral-cells ARCHIVE_DIR
 ```
 
 Each command builds the translated Lean modules and replays the source

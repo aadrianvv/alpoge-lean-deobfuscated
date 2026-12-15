@@ -6044,6 +6044,7 @@ w421812	ExplicitIntegerTraceBound
 w421815	locally_open_immersion_pullback_fst
 w421816	evalW
 w421817	epsilon_le_one_hundredth
+w421817	scaled_card_mul_epsilon_le_one
 w421823	mem_components_iff_maximal
 w421825	comb_endpointWeights
 w421831	isRootList_of_map_eq_prod

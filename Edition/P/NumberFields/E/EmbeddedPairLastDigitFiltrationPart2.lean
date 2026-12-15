@@ -22,8 +22,8 @@ private theorem embedded_pair_zero_nondegenerate {p o : ℕ} [Fact p.Prime] (ι 
 
 theorem embedded_pair_last_digit_agreement : EmbeddedPairLastDigitAgreement := by
   intro p _ _ W _ D S U lam o hU hI ok ξ ι Ω X φ hφ hξ hX
-  have hUpEq : ((X.importedPlaneHeightTheorem 0).map hφ).up = S.G (indicatorWeight U) (o + 1) (o + 1) (coordForm ι (basisVector 0 : LevelVector p o)) := by
-    show mapFilt hφ (X.importedPlaneHeightTheorem 0).up = _
+  have hUpEq : ((X.slopeGrading 0).map hφ).up = S.G (indicatorWeight U) (o + 1) (o + 1) (coordForm ι (basisVector 0 : LevelVector p o)) := by
+    show mapFilt hφ (X.slopeGrading 0).up = _
     rw [X.slope_grading_up, zero_smul, add_zero]
     refine (hX _ (.inl (linePoint_fg _ _))).trans ?_
     rw [S.extendedRep_of_fg (linePoint_fg _ _), S.finiteBlockFiltration_linePoint ok.pf basisVector_is_basis_image le_rfl]

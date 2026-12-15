@@ -129,7 +129,7 @@ set_option linter.unusedSectionVars false in
 theorem map_wittTorusProduct {Φ : M.toSubmoduleModel.Hom M'.toSubmoduleModel} (h : FiniteRankModel.PreservesDim Φ) (ξ : WittVector p K) :
     Units.map (liftEndo Φ).toMonoidHom (wittTorusProduct L D ξ) = wittTorusProduct (fun z => (L z).map h) D ξ := by
   simp only [wittTorusProduct, map_list_prod, List.map_ofFn, Function.comp_def, map_conjugatedTorusPair L D h]
-theorem exists_fixed_partition_complement (hL : ∀ z, (L z).down2 = (L 0).down2) : ∃ co compat10 : (Fin n →₀ ℕ) → Compatibility M,
+theorem exists_wittTorusProduct_expansions (hL : ∀ z, (L z).down2 = (L 0).down2) : ∃ co compat10 : (Fin n →₀ ℕ) → Compatibility M,
     weightedCoeffBound (L 0) D (fun ξ => (wittTorusProduct L D ξ).1) co ∧ weightedCoeffBound (L 0) D (fun ξ => (wittTorusProduct L D ξ)⁻¹.1) compat10 ∧
     (∀ φ, (∀ z, (L z).commutesWithCalc φ) →
       (∀ ξ, Commute φ (wittTorusProduct L D ξ).1) ∧ ∀ I, Commute φ (co I) ∧ Commute φ (compat10 I)) ∧

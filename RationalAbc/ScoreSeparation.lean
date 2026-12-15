@@ -77,7 +77,7 @@ private theorem localScore_pair_le (a : ℕ) (v : OnePoint k)
       omega
     · omega
 
--- Project 11 · P.M60514 · lines 39–48
+-- Project 11 · P.M60514 · lines 39–49
 /-- A nonzero determinant prevents a second positive score. -/
 theorem score_add_nonpos (a : OnePoint k → ℕ) (N : Finset (OnePoint k))
     (hne : f * g' - f' * g ≠ 0) : score a N f g + score a N f' g' ≤ 0 := by
@@ -92,7 +92,7 @@ theorem score_add_nonpos (a : OnePoint k → ℕ) (N : Finset (OnePoint k))
   simp only [score, totalScore, id]
   omega
 
--- Project 11 · P.M21141 · lines 56–59, 102–112
+-- Project 11 · P.M21141 · lines 102–112
 theorem ratio_mul {u : k} (hu : u ≠ 0) (s t : k) : ratio (u * s) (u * t) = ratio s t := by
   unfold ratio
   by_cases hs : s = 0
@@ -106,7 +106,7 @@ theorem projectiveMap_mul {u : k} (hu : u ≠ 0) (f g : k[X]) :
   | infty => simp [projectiveMap, pairDegree, natDegree_C_mul hu, ratio_mul hu]
   | coe v => simp [projectiveMap, ratio_mul hu]
 
--- Project 11 · P.M01257 · lines 73–77
+-- Project 11 · P.M01257 · lines 73–77 using P.M21141 · lines 56–59
 theorem projectiveMap_of_cross_eq (h : IsCoprime f g) (h' : IsCoprime f' g')
     (e : f * g' = f' * g) : projectiveMap f g = projectiveMap f' g' := by
   obtain ⟨c, rfl, rfl⟩ : ∃ c, f' = c * f ∧ g' = c * g := by
@@ -116,7 +116,7 @@ theorem projectiveMap_of_cross_eq (h : IsCoprime f g) (h' : IsCoprime f' g')
   obtain ⟨u, hu, rfl⟩ := Polynomial.isUnit_iff.1 (h'.isUnit_of_dvd' (dvd_mul_right c f) (dvd_mul_right c g))
   exact (projectiveMap_mul hu.ne_zero f g).symm
 
--- Project 11 · P.M60514 · lines 39–48
+-- Project 11 · P.M60514 · lines 39–49
 theorem score_add_nonpos_of_map_ne (a : OnePoint k → ℕ) (N : Finset (OnePoint k))
     (h : IsCoprime f g) (h' : IsCoprime f' g') (hne : projectiveMap f g ≠ projectiveMap f' g') :
     score a N f g + score a N f' g' ≤ 0 :=

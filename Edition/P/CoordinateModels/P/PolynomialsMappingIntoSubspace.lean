@@ -67,7 +67,7 @@ theorem relative_gain_add (d w : WittPolynomials.CoordIndex dep → ℕ) (β : W
     S.relativeDimensionGain (d + w) β = S.relativeDimensionGain d β + w β / (S.p : ℝ) ^ (S.linearSubstitution + β.1.2) := by
   simp [AffineWeightedSystem.relativeDimensionGain, AuxiliaryEstimate.relativeDimensionGain, add_div]
 theorem card_mul_delta_le_hundredth : Fintype.card (WittPolynomials.CoordIndex dep) * S.P.Δ ≤ S.P.N / 100 := by
-  have h := mul_le_mul_of_nonneg_right S.ok.epsilon_le_one_div_hundred S.N_pos.le
+  have h := mul_le_mul_of_nonneg_right S.ok.scaled_card_mul_epsilon_le_one S.N_pos.le
   have := mul_pos S.ok.ε_pos S.N_pos
   rw [S.ok.delta_eq_eps_mul_N]
   nlinarith

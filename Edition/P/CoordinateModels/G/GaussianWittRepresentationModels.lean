@@ -48,7 +48,7 @@ def secondCoordSlice (G : Set (B → ℝ)) : Set (logT B) := P.sumStrip ∩ {ω 
 def reflectedCoordSlice (G : Set (B → ℝ)) : Set (logT B) := P.sumStrip ∩ {ω | P.y ω ∈ G}
 structure withinBounds (j : B → ℕ) (κ : ℝ) : Prop where
   ε_pos : 0 < P.ε
-  epsilon_le_one_div_hundred : 100 * (Fintype.card B + 1) * P.ε ≤ 1
+  scaled_card_mul_epsilon_le_one : 100 * (Fintype.card B + 1) * P.ε ≤ 1
   delta_eq_eps_mul_N : P.Δ = P.ε * P.N
   hundred_le_lam : 8 ≤ P.ε * P.Δ
   A_pos : 0 < P.A

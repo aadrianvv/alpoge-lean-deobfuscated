@@ -16475,6 +16475,7 @@ w059324	exists_stage_chain_of_size
 w059330	LiftFiltrationProperties
 w059338	flatten_eq_self_of_order_zero
 w059339	exists_fixed_partition_complement
+w059339	exists_wittTorusProduct_expansions
 w059340	hApproxLeft2
 w059348	optimal_count_bound_mono
 w059355	finitePlace_factorial_le_natCast

@@ -1,0 +1,7 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M61223	13	w357961.w560388.w846893.w458571.w002935	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.WeightSums.operatorDegreeSpaces	RationalAbc/LocalEstimate/CharacterLift.lean	28
+project-11	P.M61223	19	w357961.w560388.w846893.w458571.w416869	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.WeightSums.mem_operatorDegreeSpaces	RationalAbc/LocalEstimate/CharacterLift.lean	34
+project-11	P.M61223	24	w357961.w560388.w846893.w458571.w503276	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.WeightSums.exists_nilpotentParameters	RationalAbc/LocalEstimate/CharacterLift.lean	39
+project-11	P.M61223	49	w357961.w560388.w846893.w458571.w650015	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.WeightSums.map_mem_scaledDegreeSpan	RationalAbc/LocalEstimate/CharacterLift.lean	64
+project-11	P.M61223	56	w357961.w560388.w846893.w458571.w172881	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.WeightSums.lift_of_reversedFactors	RationalAbc/LocalEstimate/CharacterLift.lean	71
+project-11	P.M23357	14	w357961.w560388.w846893.v768555	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.exists_operatorLift	RationalAbc/LocalEstimate/OperatorLiftExistence.lean	21

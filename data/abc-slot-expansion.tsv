@@ -1,0 +1,15 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M71116	15	w357961.w560388.w585824	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.CharacterLaws.signProduct	RationalAbc/LocalEstimate/SlotTransport.lean	82
+project-11	P.M71116	17	w357961.w560388.w506758	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.CharacterLaws.digitAction	RationalAbc/LocalEstimate/SlotTransport.lean	86
+project-11	P.M71116	19	w357961.w560388.w472139	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.CharacterLaws.slotAction	RationalAbc/LocalEstimate/SlotTransport.lean	90
+project-11	P.M71116	22	w357961.w560388.w229724	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.CharacterLaws.digit_zero	RationalAbc/LocalEstimate/SlotTransport.lean	94
+project-11	P.M71116	24	w357961.w560388.w963566	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.SlotTransport.digit_map	RationalAbc/LocalEstimate/SlotTransport.lean	122
+project-11	P.M71116	31	w357961.w560388.w499598	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.slotAlgebra	RationalAbc/LocalEstimate/SlotExpansion.lean	52
+project-11	P.M71116	39	w357961.w560388.w052395	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.eval_mem_slotAlgebra	RationalAbc/LocalEstimate/SlotExpansion.lean	61
+project-11	P.M71116	42	w357961.w560388.w558256	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.mem_of_blocks	RationalAbc/LocalEstimate/SlotExpansion.lean	64
+project-11	P.M71116	52	w357961.w560388.w091843	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.digit_expansions	RationalAbc/LocalEstimate/SlotExpansion.lean	76
+project-11	P.M71116	98	w357961.w560388.w296833	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.slotPolynomial_of_expansion	RationalAbc/LocalEstimate/SlotExpansion.lean	122
+project-11	P.M71116	108	w357961.w560388.w841286	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.CharacterLaws.slot_zero	RationalAbc/LocalEstimate/SlotTransport.lean	97
+project-11	P.M71116	113	w357961.w560388.w951938	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.slotAction_eq_of_coeff	RationalAbc/LocalEstimate/SlotExpansion.lean	133
+project-11	P.M71116	116	w357961.w560388.w698757	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.SlotTransport.slot_map	RationalAbc/LocalEstimate/SlotTransport.lean	130
+project-11	P.M71116	120	w357961.w560388.w059339	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.exists_expansion	RationalAbc/LocalEstimate/SlotExpansion.lean	137

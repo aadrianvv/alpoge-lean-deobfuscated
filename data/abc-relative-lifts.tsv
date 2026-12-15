@@ -1,0 +1,15 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M83101	14	w439130.w873140.w635289	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.second_coordinate_bounds	RationalAbc/LocalEstimate/RelativeWeights.lean	29
+project-11	P.M83101	21	w439130.w873140.w288301	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.truncatedStrip_subset_outer	RationalAbc/LocalEstimate/RelativeWeights.lean	36
+project-11	P.M83101	26	w439130.w873140.w073283	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.measurable_near_grid_point	RationalAbc/LocalEstimate/RelativeWeights.lean	41
+project-11	P.M83101	38	w439130.w873140.w665234	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.gridWeight_one	RationalAbc/LocalEstimate/RelativeWeights.lean	53
+project-11	P.M83101	41	w439130.w873140.w658876	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.scale_absorbs_errors	RationalAbc/LocalEstimate/RelativeWeights.lean	56
+project-11	P.M83101	59	w439130.w873140.w897555	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.weight_lower_bound_of_tail	RationalAbc/LocalEstimate/RelativeWeights.lean	74
+project-11	P.M83101	74	w439130.w873140.w006023	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.liftWeightBounds	RationalAbc/LocalEstimate/RelativeWeights.lean	89
+project-11	P.M16142	17	w439130.w873140.w751150	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.outer_diff_strip	RationalAbc/LocalEstimate/RelativeThresholds.lean	30
+project-11	P.M16142	34	w439130.w873140.w193239	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.strip_subset_outer	RationalAbc/LocalEstimate/RelativeThresholds.lean	47
+project-11	P.M16142	42	w439130.w873140.w600197	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.translation_fixes_cells	RationalAbc/LocalEstimate/RelativeThresholds.lean	55
+project-11	P.M16142	63	w439130.w873140.w668826	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.cell_length_difference	RationalAbc/LocalEstimate/RelativeThresholds.lean	76
+project-11	P.M16142	74	w439130.w873140.w064260	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.translated_length_difference	RationalAbc/LocalEstimate/RelativeThresholds.lean	87
+project-11	P.M16142	82	w439130.w873140.w170257	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.injective_of_unit	RationalAbc/LocalEstimate/RelativeThresholds.lean	95
+project-11	P.M16142	90	w439130.w873140.w951539	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.liftThresholdBounds	RationalAbc/LocalEstimate/RelativeThresholds.lean	103

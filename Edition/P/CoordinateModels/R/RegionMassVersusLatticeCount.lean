@@ -22,10 +22,10 @@ def weightedVolume (τ : WittPolynomials.CoordIndex dep → ℝ) (c N' : ℝ) : 
 def left_independent_input_proof (τ : WittPolynomials.CoordIndex dep → ℝ) (c : ℝ) : ℝ := (periodPoints2 (fun β : WittPolynomials.CoordIndex dep => (S.p : ℝ) ^ β.1.2) τ c S.P.N).ncard
 def LaurentPoly (τ : WittPolynomials.CoordIndex dep → ℝ) : Prop := (∀ β, 0 ≤ τ β ∧ τ β ≤ 1) ∧ ∃ β, 1 / 2 ≤ τ β
 
-theorem hundred_card_mul_epsilon_le_one : 100 * (Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε) ≤ 1 := by linarith [S.ok.epsilon_le_one_div_hundred, S.ok.ε_pos]
+theorem hundred_card_mul_epsilon_le_one : 100 * (Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε) ≤ 1 := by linarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos]
 theorem epsilon_le_one : S.P.ε ≤ 1 := by
   have : 0 ≤ Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε := mul_nonneg (Nat.cast_nonneg _) S.ok.ε_pos.le
-  linarith [S.ok.epsilon_le_one_div_hundred, S.ok.ε_pos]
+  linarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos]
 theorem region_mass_nonneg (τ : WittPolynomials.CoordIndex dep → ℝ) (c N' : ℝ) : 0 ≤ weightedVolume S τ c N' := mul_nonneg S.ok.r_pos.le measureReal_nonneg
 theorem region_mass_mono (τ : WittPolynomials.CoordIndex dep → ℝ) {c c' N₁ N₂ : ℝ} (hc : c ≤ c') (hN : N₁ ≤ N₂) : weightedVolume S τ c N₁ ≤ weightedVolume S τ c' N₂ :=
   mul_le_mul_of_nonneg_left (weightedSimplex_volume_mono hc hN) S.ok.r_pos.le

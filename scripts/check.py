@@ -160,6 +160,45 @@ def check_reading_bindings(library):
         local = dict(source.aliases)
         return {word for word in names if local.get(word, library.inverse.get(word)) == code}
 
+    # The premise bounds 100 (card B + 1) ε. The local lemma drops
+    # the cardinality factor and proves ε ≤ 1 / 100.
+    for project, uses in [
+        ("project-11", (52, 95, 104)),
+        ("project-zilber-pink", (60, 118, 137)),
+    ]:
+        scaled = argument_names(project, "P.M31764", 45, b"w421817")
+        for line in uses:
+            check(scaled and scaled == argument_names(project, "P.M06566", line, b"w421817"),
+                  f"{project} P.M06566:{line} needs the cardinality factor")
+
+    # P.M23717 assigns a field using a private lemma with the same
+    # archive spelling. Check both sides of the assignment in order.
+    for project, lemma, assignment in [
+        ("project-11", 166, 197),
+        ("project-zeros", 198, 229),
+        ("project-zilber-pink", 198, 229),
+    ]:
+        field = argument_names(project, "P.M30832", 70, b"w871252")
+        proof = argument_names(project, "P.M23717", lemma, b"w871252")
+        module = library.lookup(project, "P.M23717")
+        _, lines = library.reading_lines(module, assignment)
+        left, _, right = b" ".join(lines).partition(b":=")
+        check(len(field) == len(proof) == 1 and left.split()[:1] == list(field)
+              and proof <= set(edition.WORD.findall(right)),
+              f"{project} P.M23717:{assignment} should use the cofinite pairing field and its proof")
+
+    # P.M41081 uses the same suffix for a lemma on lifts and a
+    # permutation of the first coordinate of a uniform pair.
+    for project, provider_line, uses in [
+        ("project-11", 27, (94, 95)),
+        ("project-zeros", 41, (107,)),
+        ("project-zilber-pink", 41, (107,)),
+    ]:
+        pair = argument_names(project, "P.M26091", provider_line, b"w381272")
+        for line in uses:
+            check(pair and pair == argument_names(project, "P.M41081", line, b"w381272"),
+                  f"{project} P.M41081:{line} should use the uniform-pair lemma")
+
     for row in rows("argument-bindings.tsv"):
         caller, provider = row["caller"], row["provider"]
         code = row["argument"].encode()
@@ -169,6 +208,37 @@ def check_reading_bindings(library):
             check(labels and labels <= binders,
                   f"{project} {caller}:{row['call_line']}: {code!r} label {labels} "
                   f"does not match {provider}:{row['binder_line']} {binders}")
+
+    # The binder is in scope in the later rewrite, but not in its own type.
+    code = b"w281695"
+    check(name("94947", 96, code, 1) == name("94947", 96, code, 2) == name("08252", 20, code),
+          "P.M94947:96 must use the interpolation function twice in the type")
+    check(name("94947", 96, code) == name("94947", 102, code) != name("08252", 20, code),
+          "P.M94947:102 must rewrite with the local equality")
+
+    # A renamed invariant vector depends on a specified finite set. Only the
+    # globally fixed vectors in the two earlier uses have empty support.
+    support = b"w658189"
+    check(name("62551", 121, support) == name("28661", 156, support),
+          "P.M62551:121 must use the invariant vector lemma from P.M28661:156")
+    check(name("62551", 62, support) == name("62551", 65, support) == name("62551", 68, support),
+          "P.M62551: the globally fixed vector uses the private empty-support lemma")
+
+    # The extremal point's private witness uses a different theorem on an
+    # opposite family. Both source declarations have the same final component.
+    for project, provider, call, private, uses in [
+        ("project-11", 97, 185, 183, (192, 244, 245)),
+        ("project-zeros", 117, 254, 251, (270, 352, 353)),
+    ]:
+        def witness(module, line):
+            return argument_names(project, module, line, b"w686374")
+
+        imported = witness("P.M79506", provider)
+        local = witness("P.M99512", private)
+        check(imported and imported == witness("P.M99512", call),
+              f"{project} P.M99512:{call} must call the opposite family witness in P.M79506:{provider}")
+        check(local and all(witness("P.M99512", line) == local for line in uses),
+              f"{project} P.M99512 must use its own extremal point witness")
 
     # Line 163 defines the public lemma and uses the private lemma in its proof.
     def limit(line, index=0):
@@ -219,7 +289,7 @@ def main():
     print(f"Checked {len(pairs)} complete-module pairs and {len(elimination)} elimination pairs")
     check_count(readme, f"declarations in {len(check_abc.WEIGHT_MODULES)} project 11 modules",
                 len(pairs), "README.md")
-    check(routes.status(library, graph, sizes) == routes.STATUS.read_text(),
+    check(routes.status(library, graph, sizes, edition_builds.read()) == routes.STATUS.read_text(),
           "Update proof coverage with python3 scripts/routes.py --update")
     recovered = len(library.by_source)
     check(f"{recovered:,} of {len(sources):,} original paths" in readme, "Update path coverage in README.md")
@@ -240,15 +310,23 @@ def main():
     checked = verification.check_records(hashes, dict(modules))
     marked = {m for m, cell in modules if "[Checked](VERIFICATION.md" in cell}
     check(marked == checked, "PROGRESS.md: checked markers differ from the verification records")
-    check(update_progress.BAR.read_text() == update_progress.bar(len(checked), total),
+    targets = verify_entry.catalog()
+    entry_checks = verify_entry.check_records(library, edition_builds.read())
+    results = Path("EntryPoints/README.md").read_text().partition("## Results\n\n")[2]
+    check(results == update_progress.entry_table(targets, entry_checks),
+          "Refresh entry results with python3 scripts/update_progress.py")
+    check(update_progress.entry_summary(targets, entry_checks) in readme,
+          "Refresh entry counts with python3 scripts/update_progress.py")
+    verified = len(checked) + len(entry_checks)
+    check(update_progress.BAR.read_text() == update_progress.bar(verified, total),
           "Refresh the teaching progress bar with python3 scripts/update_progress.py")
-    pending = total - len(checked)
+    pending = total - verified
     for name, text in [("README.md", readme), ("PROGRESS.md", progress)]:
         check_count(text, "whole-file translations", total, name)
-        check_count(text, "checked translations", len(checked), name)
+        check_count(text, "checked translations", verified, name)
         check_count(text, "drafts remaining", pending, name)
     print(f"{len(sources):,} sources, {entries} entries, {total} whole-file translations, "
-          f"{len(checked)} checked, {pending} drafts remaining, {upstream:,} upstream modules")
+          f"{verified} checked, {pending} drafts remaining, {upstream:,} upstream modules")
 
 
 if __name__ == "__main__":

@@ -132,8 +132,8 @@ def blockTorusApproximation (ζ : PrimePowerCombination W n) (ξ : WittFrameComb
     Uniform2 (fun ω α => E α ω) → ∃ b : BlockData ζ κ j E, ∀ β (z : ResidueClosureWittVectors p), ∃ c : ℝ, ∀ᶠ D in atTop,
         ∀ x : ResidueClosureWittVectors p,
       (WittVector.frobenius)^[D + j β] x = z →
-        ControlledApprox (unitAction2 (CoordinateModels.wittTorusProduct (n := j β + 1) (fun y => ((b.X β).importedPlaneHeightTheorem y).map (b.size2 β)) D x) •
-            (((b.X β).importedPlaneHeightTheorem 0).map (b.size2 β)).up)
+        ControlledApprox (unitAction2 (CoordinateModels.wittTorusProduct (n := j β + 1) (fun y => ((b.X β).slopeGrading y).map (b.size2 β)) D x) •
+            (((b.X β).slopeGrading 0).map (b.size2 β)).up)
           (ξ E (blockPairRow β z) (Pi.single ((), ⟨j β, hj β⟩) 1)) (c / (p : ℝ) ^ D)
 
 structure AuxiliaryEstimates (ζ : PrimePowerCombination W n) (ξ : WittFrameCombination W n) (κ : ℝ) (l : ℝ≥0) : Prop where

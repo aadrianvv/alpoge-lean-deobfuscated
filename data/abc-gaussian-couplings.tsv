@@ -1,0 +1,16 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M30217	14	w357961.w560388.w946560	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.gaussian_linear_combination	RationalAbc/LocalEstimate/GaussianCouplings.lean	53
+project-11	P.M30217	19	w357961.w560388.w713697	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.measure_eq_pi_gaussian_of_projections	RationalAbc/LocalEstimate/GaussianCouplings.lean	58
+project-11	P.M30217	39	w357961.w560388.v645707.w575245	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.CenteredGaussian.of_law	RationalAbc/LocalEstimate/GaussianCouplings.lean	78
+project-11	P.M30217	41	w357961.w560388.v645707.v570375	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.CenteredGaussian.no_atoms	RationalAbc/LocalEstimate/GaussianCouplings.lean	80
+project-11	P.M30217	45	w357961.w560388.v645707.v296260	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.CenteredGaussian.totalValue	RationalAbc/LocalEstimate/GaussianCouplings.lean	84
+project-11	P.M30217	47	w357961.w560388.v645707.w997410	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.CenteredGaussian.evenMomentBound	RationalAbc/LocalEstimate/GaussianCouplings.lean	86
+project-11	P.M30217	56	w357961.w560388.w603284	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.levelFiltration_sum	RationalAbc/LocalEstimate/GaussianCouplings.lean	95
+project-11	P.M30217	63	w357961.w560388.w230211	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.isProbabilityMeasure_of_totalValue	RationalAbc/LocalEstimate/GaussianCouplings.lean	102
+project-11	P.M30217	71	w357961.w560388.w723610	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.jointMeasure_of_cell_rectangles	RationalAbc/LocalEstimate/GaussianCouplings.lean	110
+project-11	P.M30217	76	w357961.w560388.w682214	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.distribution_shifted_sum	RationalAbc/LocalEstimate/GaussianCouplings.lean	115
+project-11	P.M30217	89	w357961.w560388.w314459	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.exists_weighted_coordinate	RationalAbc/LocalEstimate/GaussianCouplings.lean	128
+project-11	P.M30217	99	w357961.w560388.w658807	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.integral_mul_coordinate	RationalAbc/LocalEstimate/GaussianCouplings.lean	138
+project-11	P.M30217	105	w357961.w560388.w686169	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.exists_gaussian_coupling	RationalAbc/LocalEstimate/GaussianCouplings.lean	144
+project-11	P.M30217	140	w357961.w560388.w019764	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.measure_eq_pi_of_orthogonal	RationalAbc/LocalEstimate/GaussianCouplings.lean	179
+project-11	P.M30217	157	w357961.w560388.w286025	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.gaussian_box_smul_opposite	RationalAbc/LocalEstimate/GaussianCouplings.lean	196

@@ -149,14 +149,14 @@ theorem embedded_coord_pair_compatibility : EmbeddedCoordPairCompatibility := by
   refine ⟨coord_pair_zero_nondegenerate ι, fun z => ?_⟩
   let i : Bool ↪ ℕ := ⟨Bool.toNat, fun a b h => by cases a <;> cases b <;> simp_all⟩
   obtain ⟨N, hN, up, down2⟩ := hξ.1.2 ι i false (fun k => if k then z else 1) rfl
-  have hNX : N = (X.importedPlaneHeightTheorem z).map hφ := by
+  have hNX : N = (X.slopeGrading z).map hφ := by
     refine GradingRep.ext ?_ ?_
     · rw [up]
-      change _ = mapFilt hφ (X.importedPlaneHeightTheorem z).up
+      change _ = mapFilt hφ (X.slopeGrading z).up
       rw [TorusOrbits.slope_grading_up, mapFilt, val _ (.inl (linePoint_fg _ _)), linear_combo_pair_eq_to_family_sum]
       rfl
     · rw [down2]
-      change _ = mapFilt hφ (X.importedPlaneHeightTheorem z).down2
+      change _ = mapFilt hφ (X.slopeGrading z).down2
       rw [TorusOrbits.slope_grading_down, mapFilt, val _ (.inr (cofinite_hyp _ _))]
       rfl
   rw [← hNX, ← update_coord_pair_eq_shear ι z]
@@ -187,8 +187,8 @@ private theorem embedded_pair_zero_nondegenerate {p o : ℕ} [Fact p.Prime] (ι 
 
 theorem embedded_pair_last_digit_agreement : EmbeddedPairLastDigitAgreement := by
   intro p _ _ W _ D S U lam o hU hI ok ξ ι Ω X φ hφ hξ hX
-  have hUpEq : ((X.importedPlaneHeightTheorem 0).map hφ).up = S.G (indicatorWeight U) (o + 1) (o + 1) (coordForm ι (basisVector 0 : LevelVector p o)) := by
-    show mapFilt hφ (X.importedPlaneHeightTheorem 0).up = _
+  have hUpEq : ((X.slopeGrading 0).map hφ).up = S.G (indicatorWeight U) (o + 1) (o + 1) (coordForm ι (basisVector 0 : LevelVector p o)) := by
+    show mapFilt hφ (X.slopeGrading 0).up = _
     rw [X.slope_grading_up, zero_smul, add_zero]
     refine (hX _ (.inl (linePoint_fg _ _))).trans ?_
     rw [S.extendedRep_of_fg (linePoint_fg _ _), S.finiteBlockFiltration_linePoint ok.pf basisVector_is_basis_image le_rfl]

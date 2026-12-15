@@ -257,7 +257,7 @@ omit [IsAlgClosed K] hM in
 private theorem IsExtremal.exists_weighted_realization (h : X.IsExtremal) : ∃ w : FrobeniusProjectiveFiltration p M, SharpDegreeWitness (Finset.univ.map
     (embed2 p))
     (fun v => X.coordinateSetoid (Function.invFun (embed2 p) v)) (norm2 (X.coordinateSetoid OnePoint.infty)) w :=
-        X.opposite_projective_coordinates.exists_weighted_realization three_le_card_projective_image
+        X.opposite_projective_coordinates.exists_witness_of_norm_ge three_le_card_projective_image
     (by rw [card_projective_image_sub_two, ← projectiveStarNorm_eq_norm, ← S_eq_projectiveStarNorm]; exact h.ge)
 
 theorem extremal_of_le_S (h : (p - 1) * norm2 (X.coordinateSetoid OnePoint.infty) ≤ X.S) : X.IsExtremal :=

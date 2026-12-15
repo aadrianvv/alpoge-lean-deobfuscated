@@ -71,7 +71,7 @@ private theorem ceil_N_lt_add_one : (S.sizeCeiling : ℝ) < S.P.N + 1 := by
 private theorem eight_le_N : 8 ≤ S.P.N := by
   have := S.eight_le_delta
   rw [S.ok.delta_eq_eps_mul_N] at this
-  nlinarith [S.ok.epsilon_le_one_div_hundred, S.N_pos,
+  nlinarith [S.ok.scaled_card_mul_epsilon_le_one, S.N_pos,
     (Nat.cast_nonneg _ : (0 : ℝ) ≤ Fintype.card (WittPolynomials.CoordIndex dep))]
 private theorem measurableSet_region_y_le (c : ℝ) :
     MeasurableSet (S.P.boundedStrip ∩ {ω | ∀ β' : WittPolynomials.CoordIndex dep, S.P.y ω β' ≤ c}) := by
@@ -113,7 +113,7 @@ private theorem dim_cell_inf_shift_le (β : WittPolynomials.CoordIndex dep) :
       ⟨h.1.1, fun β => (S.second_nonneg_lt_y h.1 β).1, fun β => show (ω β).2 ≤ 3 * S.P.N by
         linarith [(S.second_nonneg_lt_y h.1 β).2, h.2 β]⟩) (Real.exp_pos _).le).trans ?_
   have hε : 10 * (Fintype.card (WittPolynomials.CoordIndex dep) : ℝ) * S.P.ε ≤ 1 := by
-    nlinarith [S.ok.epsilon_le_one_div_hundred, S.ok.ε_pos]
+    nlinarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos]
   nlinarith [mul_le_mul_of_nonneg_right hε (mul_nonneg S.ok.r_pos.le (pow_nonneg (by linarith) _ :
     0 ≤ (3 * S.P.N) ^ Fintype.card (WittPolynomials.CoordIndex dep))), S.ok.r_pos, S.ok.small,
     Real.exp_pos (-S.P.s ^ 2 / (4 * S.κ))]

@@ -1,0 +1,5 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M49463	13	w357961.w581649	theorem	RationalAbcReading.LocalGeometry.LinearSystems.integrableOn_mul_tail	RationalAbc/LocalEstimate/FiltrationCuts.lean	23
+project-11	P.M49463	44	w357961.w694147.w123700	theorem	RationalAbcReading.LocalGeometry.LinearSystems.CompleteValuedLattice.val_iSup_le_tsum	RationalAbc/LocalEstimate/FiltrationCuts.lean	54
+project-11	P.M49463	60	w357961.w560912.w880964.w516254	theorem	RationalAbcReading.LocalGeometry.LinearSystems.LatticeFiltration.IsOpposite.split_step_strict_complement	RationalAbc/LocalEstimate/FiltrationCuts.lean	70
+project-11	P.M49463	81	w357961.w560912.w832482	theorem	RationalAbcReading.LocalGeometry.LinearSystems.LatticeFiltration.summable_sq_floor_masses	RationalAbc/LocalEstimate/FiltrationCuts.lean	91

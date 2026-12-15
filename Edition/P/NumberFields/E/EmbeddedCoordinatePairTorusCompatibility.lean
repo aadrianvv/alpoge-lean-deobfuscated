@@ -43,14 +43,14 @@ theorem embedded_coord_pair_compatibility : EmbeddedCoordPairCompatibility := by
   refine ⟨coord_pair_zero_nondegenerate ι, fun z => ?_⟩
   let i : Bool ↪ ℕ := ⟨Bool.toNat, fun a b h => by cases a <;> cases b <;> simp_all⟩
   obtain ⟨N, hN, up, down2⟩ := hξ.1.2 ι i false (fun k => if k then z else 1) rfl
-  have hNX : N = (X.importedPlaneHeightTheorem z).map hφ := by
+  have hNX : N = (X.slopeGrading z).map hφ := by
     refine GradingRep.ext ?_ ?_
     · rw [up]
-      change _ = mapFilt hφ (X.importedPlaneHeightTheorem z).up
+      change _ = mapFilt hφ (X.slopeGrading z).up
       rw [TorusOrbits.slope_grading_up, mapFilt, val _ (.inl (linePoint_fg _ _)), linear_combo_pair_eq_to_family_sum]
       rfl
     · rw [down2]
-      change _ = mapFilt hφ (X.importedPlaneHeightTheorem z).down2
+      change _ = mapFilt hφ (X.slopeGrading z).down2
       rw [TorusOrbits.slope_grading_down, mapFilt, val _ (.inr (cofinite_hyp _ _))]
       rfl
   rw [← hNX, ← update_coord_pair_eq_shear ι z]

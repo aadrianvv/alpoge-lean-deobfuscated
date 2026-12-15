@@ -530,6 +530,95 @@ def score_bound_comparisons(directory):
     ])
 
 
+def score_basis_source(directory):
+    return "\n".join([
+        "open Polynomial", "open scoped NNReal",
+        original(directory, "P.M64412", (9, 41)),
+        # Fix the polynomial coefficient field before Lean looks for its Bézout instance.
+        original(directory, "P.M80790", (8, 226)).replace(
+            "irreducible_X.coprime_iff_not_dvd", "(irreducible_X (R := k)).coprime_iff_not_dvd"),
+        original(directory, "P.M15191", (8, 188)),
+        "attribute [local instance] EuclideanDomain.gcdMonoid",
+        original(directory, "P.M21141", (8, 122)),
+        original(directory, "P.M01257", (10, 84)),
+    ])
+
+
+def score_basis_comparisons(directory):
+    """Replay the local order, interpolation and optimality proofs."""
+    modules = ("P.M80790", "P.M15191", "P.M21141", "P.M01257")
+    pairs = checked_pairs(lambda module: original(directory, module), "abc-score-basis.tsv", modules)
+    # The source record is a proposition. Check both constructor maps
+    # before identifying just that carrier in the elaborated types.
+    # None of the eight definitions in the ledger uses the record.
+    bridge = """
+section
+variable {k : Type} [Field k] {ι : Type}
+example (m : ι → ℕ) (N : Finset ι) (b l : ι → OnePoint k) (D : ℕ) (x y : k[X]) :
+    w357961.w080701.w874080.w380327 m N b l D x y ↔
+      RationalAbcReading.Preliminary.Exchange.ProjectiveScore.Interpolates m N b l D x y := by
+  constructor
+  · intro h
+    exact ⟨h.w287158, h.w738747, h.w684590⟩
+  · intro h
+    exact ⟨h.left_degree, h.right_degree, h.vanishes⟩
+end
+"""
+    align = """    let sourceType := source.type.replace fun
+      | .const n us => if n == `w357961.w080701.w874080.w380327 then
+        some (.const `RationalAbcReading.Preliminary.Exchange.ProjectiveScore.Interpolates us) else none
+      | _ => none
+    unless ← same sourceType ty do"""
+    check = CHECK_PAIRS.replace("    unless ← same source.type ty do", align)
+    if check == CHECK_PAIRS:
+        raise ValueError("Missing score-basis type comparison")
+    return "\n".join([
+        score_basis_source(directory),
+        bridge, check.replace("PAIRS", ",\n    ".join(pairs)),
+    ])
+
+
+def score_limit_source(directory):
+    return "\n".join([
+        score_basis_source(directory),
+        original(directory, "P.M60514", (9, 207)),
+        original(directory, "P.M54024", (7, 180)),
+        original(directory, "P.M34018", (10, 107)),
+    ])
+
+
+def score_limit_comparisons(directory):
+    """Replay all three arbitrary-weight modules."""
+    modules = ("P.M60514", "P.M54024", "P.M34018")
+    pairs = checked_pairs(lambda module: original(directory, module), "abc-score-limit.tsv", modules)
+    return "\n".join([
+        score_limit_source(directory),
+        CHECK_PAIRS.replace("PAIRS", ",\n    ".join(pairs)),
+    ])
+
+
+def three_node_comparisons(directory):
+    """Replay all three modules and test the active response law."""
+    modules = ("P.M65112", "P.M90542", "P.M21198")
+    pairs = checked_pairs(lambda module: original(directory, module), "abc-three-node.tsv", modules)
+    # Apply the reading directly at the original constant-weight choices.
+    active = original(directory, "P.M06269", (21, 22)).strip()
+    if not active.startswith("theorem w864151 ") or not active.endswith(" := by"):
+        raise ValueError("Unexpected active response statement")
+    return "\n".join([
+        score_limit_source(directory),
+        original(directory, "P.M64846", (7, 155)),
+        original(directory, "P.M65112", (7, 99)),
+        original(directory, "P.M90542", (7, 157)),
+        original(directory, "P.M21198", (9, 172)),
+        CHECK_PAIRS.replace("PAIRS", ",\n    ".join(pairs)),
+        original(directory, "P.M06269", (12, 12), (15, 15), (20, 20)),
+        active.replace("theorem w864151", "example").removesuffix(" by") +
+        " (RationalAbcReading.Preliminary.Exchange.ProjectiveScore.response N).active ω h₁ h₂",
+        "end w357961.w080701",
+    ])
+
+
 def metric_comparisons(directory):
     """Bind the existing metric proof replay to the three whole-module ledgers."""
     from check_abc import metric_lifts_comparisons
@@ -609,4 +698,7 @@ SUITES = {
     "abc-opposite": opposite_comparisons,
     "abc-projective-score": score_comparisons,
     "abc-score-bounds": score_bound_comparisons,
+    "abc-score-basis": score_basis_comparisons,
+    "abc-score-limit": score_limit_comparisons,
+    "abc-three-node": three_node_comparisons,
 }

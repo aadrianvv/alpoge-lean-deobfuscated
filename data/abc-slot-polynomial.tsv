@@ -1,0 +1,11 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M13836	18	w357961.w560388.w779380.w704041	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.homogeneousActions	RationalAbc/LocalEstimate/SlotPolynomial.lean	44
+project-11	P.M13836	28	w357961.w560388.w779380.w248357	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.monomial_mem_homogeneousActions	RationalAbc/LocalEstimate/SlotPolynomial.lean	54
+project-11	P.M13836	34	w357961.w560388.w779380.w216629	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.one_mem_homogeneousActions	RationalAbc/LocalEstimate/SlotPolynomial.lean	60
+project-11	P.M13836	38	w357961.w560388.w779380.w263011	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.mul_mem_homogeneousActions	RationalAbc/LocalEstimate/SlotPolynomial.lean	65
+project-11	P.M13836	52	w357961.w560388.w779380.w374477	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.prod_mem_homogeneousActions	RationalAbc/LocalEstimate/SlotPolynomial.lean	79
+project-11	P.M13836	59	w357961.w560388.w779380.v782549	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.slotCoordinate	RationalAbc/LocalEstimate/SlotPolynomial.lean	86
+project-11	P.M13836	62	w357961.w560388.w779380.w816961	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.liftSlotIndex	RationalAbc/LocalEstimate/SlotPolynomial.lean	90
+project-11	P.M13836	66	w357961.w560388.w779380.w192187	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.ev_liftSlotIndex	RationalAbc/LocalEstimate/SlotPolynomial.lean	94
+project-11	P.M13836	74	w357961.w560388.w779380.w840700	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.slotDegree_liftSlotIndex	RationalAbc/LocalEstimate/SlotPolynomial.lean	102
+project-11	P.M13836	87	w357961.w560388.v897839.w312987	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.homogeneous_of_slot	RationalAbc/LocalEstimate/SlotPolynomial.lean	117

@@ -131,7 +131,7 @@ theorem exists_scaled_orthogonal_parameters {B : Type} [Fintype B] (j : B → �
     (show (ν * σ) ^ 2 ≤ ε ^ 2 * σ ^ 2 by rw [mul_pow]; gcongr) rfl
   refine ⟨P, rfl, rfl, rfl, rfl, ?_, ?_⟩
   · refine
-      { ε_pos := hε, epsilon_le_one_div_hundred := hε', delta_eq_eps_mul_N := rfl, A_pos := mul_pos hA hσ
+      { ε_pos := hε, scaled_card_mul_epsilon_le_one := hε', delta_eq_eps_mul_N := rfl, A_pos := mul_pos hA hσ
         hundred_le_lam := show 8 ≤ ε * (ε * (ν * σ)) by linarith
         five_mul_N_le_R := show 5 * (ν * σ) ≤ ρ * σ by nlinarith
         r_pos := hr₀

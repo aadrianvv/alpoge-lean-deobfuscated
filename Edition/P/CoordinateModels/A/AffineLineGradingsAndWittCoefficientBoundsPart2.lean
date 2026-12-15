@@ -28,11 +28,11 @@ theorem TorusOrbits.affine_line_opposite_hyperplane (v : LevelVector p m) :
     (.inr (SupportedCoordinates.hyp_of_cofinite 0)), c.sup_eq_top, c.inf_eq_bot, X.additionLawsExistIff.top, X.additionLawsExistIff.bot,
     box_zero]
 def TorusOrbits.affineLineGrading (v : LevelVector p m) : GradingRep Ω := ⟨_, _, X.affine_line_opposite_hyperplane v⟩
-def TorusOrbits.importedPlaneHeightTheorem (z : ZMod (p ^ (m + 1))) : GradingRep Ω := X.affineLineGrading (z • basisVector 1)
+def TorusOrbits.slopeGrading (z : ZMod (p ^ (m + 1))) : GradingRep Ω := X.affineLineGrading (z • basisVector 1)
 theorem TorusOrbits.slope_grading_up (z : ZMod (p ^ (m + 1))) :
-    (X.importedPlaneHeightTheorem z).up = X.ζ (linearCombo (basisVector 0 + z • basisVector 1) (m + 1)) := by
-  simp [TorusOrbits.importedPlaneHeightTheorem, TorusOrbits.affineLineGrading, linearCombo, Finsupp.erase_single_ne]
-theorem TorusOrbits.slope_grading_down (z : ZMod (p ^ (m + 1))) : (X.importedPlaneHeightTheorem z).down2 = X.ζ (hyp 1 0) := rfl
+    (X.slopeGrading z).up = X.ζ (linearCombo (basisVector 0 + z • basisVector 1) (m + 1)) := by
+  simp [TorusOrbits.slopeGrading, TorusOrbits.affineLineGrading, linearCombo, Finsupp.erase_single_ne]
+theorem TorusOrbits.slope_grading_down (z : ZMod (p ^ (m + 1))) : (X.slopeGrading z).down2 = X.ζ (hyp 1 0) := rfl
 end AffineLineGradings
 
 variable {p n : ℕ}

@@ -12,6 +12,77 @@ import check_local_geometry
 import check_geometry_support
 import check_measured_completion
 import check_filtrations
+import check_cone_definitions
+import check_geodesic_inequalities
+import check_geodesic_means
+import check_geodesic_orbits
+import check_geodesic_estimates
+import check_cone_pairing
+import check_filtration_cone
+import check_filtration_operations
+import check_witt_lift_data
+import check_filtration_indicators
+import check_filtration_opposition
+import check_lattice_ultraproduct
+import check_filtration_identities
+import check_filtration_approximation
+import check_cell_measures
+import check_gaussian_grid_lifts
+import check_grid_coefficients
+import check_moments_embedding
+import check_relative
+import check_relative_duality
+import check_relative_kernel
+import check_relative_projections
+import check_tensor_span
+import check_trace_cells
+import check_trace_grid
+import check_trace_limits
+import check_trace_operators
+import check_trace_polynomials
+import check_trace_products
+import check_valued_subspaces
+import check_vector_translations
+import check_pointed_shifts
+import check_witt_character
+import check_cell_filtrations
+import check_forward_grid
+import check_grid_blocks
+import check_grid_realization
+import check_grid_tensor
+import check_strip_grid
+import check_uniform_grid
+import check_weight_supports
+import check_witt_descent
+import check_residue_evaluation
+import check_gaussian_combinations
+import check_joint_cells
+import check_character_factorization
+import check_character_lift
+import check_character_reversal
+import check_dual_dimensions
+import check_quotient_metric
+import check_filtration_bounds
+import check_residue_selectors
+import check_gaussian_couplings
+import check_character_duality
+import check_pointed_action
+import check_scale_comparison
+import check_threshold_construction
+import check_combine_bounds
+import check_estimate_assembly
+import check_local_estimate_proof
+import check_slot_polynomial
+import check_slot_products
+import check_gaussian_cuts
+import check_trace_interval
+import check_grid_assembly
+import check_slot_motion
+import check_slot_series
+import check_prime_costs
+import check_slot_expansion
+import check_filtration_cuts
+import check_spectral_cells
 import check_standalone_local
 import check_mordell
 import check_classgroups
@@ -27,7 +98,89 @@ from check_abc import ROOT
 
 RECORDS = ROOT / "data/checked.tsv"
 FIELDS = ("suite", "module", "declarations", "values", "sha256")
-ABC_SUITES = check_filtrations.SUITES | check_measured_completion.SUITES | check_geometry_support.SUITES | check_local_geometry.SUITES | check_standalone_local.SUITES | check_reductions.SUITES | check_recursive.SUITES | check_elimination.SUITES | check_selection.SUITES | check_uniform.SUITES
+ABC_SUITES = (
+    check_filtrations.SUITES
+    | check_measured_completion.SUITES
+    | check_geometry_support.SUITES
+    | check_local_geometry.SUITES
+    | check_standalone_local.SUITES
+    | check_reductions.SUITES
+    | check_recursive.SUITES
+    | check_elimination.SUITES
+    | check_selection.SUITES
+    | check_uniform.SUITES
+    | check_cone_definitions.SUITES
+    | check_geodesic_inequalities.SUITES
+    | check_geodesic_means.SUITES
+    | check_geodesic_orbits.SUITES
+    | check_geodesic_estimates.SUITES
+    | check_cone_pairing.SUITES
+    | check_filtration_cone.SUITES
+    | check_filtration_operations.SUITES
+    | check_witt_lift_data.SUITES
+    | check_filtration_indicators.SUITES
+    | check_filtration_opposition.SUITES
+    | check_lattice_ultraproduct.SUITES
+    | check_filtration_identities.SUITES
+    | check_filtration_approximation.SUITES
+    | check_cell_measures.SUITES
+    | check_gaussian_grid_lifts.SUITES
+    | check_grid_coefficients.SUITES
+    | check_moments_embedding.SUITES
+    | check_relative.SUITES
+    | check_relative_duality.SUITES
+    | check_relative_kernel.SUITES
+    | check_relative_projections.SUITES
+    | check_tensor_span.SUITES
+    | check_trace_cells.SUITES
+    | check_trace_grid.SUITES
+    | check_trace_limits.SUITES
+    | check_trace_operators.SUITES
+    | check_trace_polynomials.SUITES
+    | check_trace_products.SUITES
+    | check_valued_subspaces.SUITES
+    | check_vector_translations.SUITES
+    | check_pointed_shifts.SUITES
+    | check_witt_character.SUITES
+    | check_cell_filtrations.SUITES
+    | check_forward_grid.SUITES
+    | check_grid_blocks.SUITES
+    | check_grid_realization.SUITES
+    | check_grid_tensor.SUITES
+    | check_strip_grid.SUITES
+    | check_uniform_grid.SUITES
+    | check_weight_supports.SUITES
+    | check_witt_descent.SUITES
+    | check_residue_evaluation.SUITES
+    | check_gaussian_combinations.SUITES
+    | check_joint_cells.SUITES
+    | check_character_factorization.SUITES
+    | check_character_lift.SUITES
+    | check_character_reversal.SUITES
+    | check_dual_dimensions.SUITES
+    | check_quotient_metric.SUITES
+    | check_filtration_bounds.SUITES
+    | check_residue_selectors.SUITES
+    | check_gaussian_couplings.SUITES
+    | check_character_duality.SUITES
+    | check_pointed_action.SUITES
+    | check_scale_comparison.SUITES
+    | check_threshold_construction.SUITES
+    | check_combine_bounds.SUITES
+    | check_estimate_assembly.SUITES
+    | check_local_estimate_proof.SUITES
+    | check_slot_polynomial.SUITES
+    | check_slot_products.SUITES
+    | check_gaussian_cuts.SUITES
+    | check_trace_interval.SUITES
+    | check_grid_assembly.SUITES
+    | check_slot_motion.SUITES
+    | check_slot_series.SUITES
+    | check_prime_costs.SUITES
+    | check_slot_expansion.SUITES
+    | check_filtration_cuts.SUITES
+    | check_spectral_cells.SUITES
+)
 SUITES = ("classgroups", "mordell-arithmetic", "mordell-geometry", "weighted-count", "effective-roth", "effective-subspace", *check_subspace_branches.SUITES, *ABC_SUITES)
 # Replaying a lemma may require definitions from other files. Those
 # supporting declarations do not earn additional whole-module credit.

@@ -1,0 +1,4 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M21864	16	w357961.w560388.w779380.w789014	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.card_degreeBox	RationalAbc/LocalEstimate/ForwardGrid.lean	30
+project-11	P.M21864	20	w357961.w560388.w779380.w829813	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.card_degreeBox_pos	RationalAbc/LocalEstimate/ForwardGrid.lean	34
+project-11	P.M21864	23	w357961.w560388.w779380.w835659	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.exists_forwardGridLift	RationalAbc/LocalEstimate/ForwardGrid.lean	37

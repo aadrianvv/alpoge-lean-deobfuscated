@@ -1,0 +1,9 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M43550	14	w357961.w560388.w779380.w049257.w174216	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.Selectors.levelSelector	RationalAbc/LocalEstimate/GaussianData.lean	50
+project-11	P.M43550	17	w357961.w560388.w779380.w049257.w119480	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.Selectors.levelSelector_zero	RationalAbc/LocalEstimate/GaussianData.lean	53
+project-11	P.M43550	20	w357961.w560388.w779380.w049257.w978772	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.Selectors.levelSelector_succ	RationalAbc/LocalEstimate/GaussianData.lean	56
+project-11	P.M43550	26	w357961.w560388.w779380.w049257.w483902	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.Selectors.apply_zero	RationalAbc/LocalEstimate/GaussianData.lean	62
+project-11	P.M43550	28	w357961.w560388.w779380.w049257.w338109	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.Selectors.apply_sum	RationalAbc/LocalEstimate/GaussianData.lean	64
+project-11	P.M43550	35	w357961.w560388.w779380.w049257.w604890	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.Selectors.apply_levelSelector_succ	RationalAbc/LocalEstimate/GaussianData.lean	71
+project-11	P.M43550	41	w357961.w560388.w779380.w049257.w011158	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.Selectors.coneInner_apply_add	RationalAbc/LocalEstimate/GaussianData.lean	77
+project-11	P.M43550	44	w357961.w560388.w779380.w049257.w460754	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.Selectors.coneInner_levelSelector	RationalAbc/LocalEstimate/GaussianData.lean	80

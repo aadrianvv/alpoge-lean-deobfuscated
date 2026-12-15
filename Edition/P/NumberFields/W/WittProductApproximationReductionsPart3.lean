@@ -37,13 +37,13 @@ def EmbeddedCoordPairCompatibility : Prop := ForAllAdmissibleSchemes fun {p} _ _
     (∀ N, isTame N → FiniteRankModel.mapFiltration φ (hφ Unit) (X.ζ N) = S.extendedRep (indicatorWeight U) lam ι N) →
     Uniform2 (fun ω b => shearedPair (coordForm ι (basisVector 0 : LevelVector p o)) (coordForm ι (basisVector 1 : LevelVector p o)) 0 b ω) ∧
     ∀ z, ColumnTorusCompatibility (S.trivial_of_quartic_vanish (indicatorWeight U) (o + 1)) ξ (shearedPair (coordForm ι (basisVector 0 : LevelVector p o)) (coordForm ι (basisVector 1 : LevelVector p o)) z) false
-      ((X.importedPlaneHeightTheorem z).map hφ)
+      ((X.slopeGrading z).map hφ)
 
 def EmbeddedPairLastDigitAgreement : Prop := ForAllAdmissibleSchemes fun {p} _ _ {W} _ S U lam o =>
   ∀ (ξ : WittFrameCombination W (o + 1)) (ι : ℕ ↪ ℕ) (Ω : FiniteRankModel.{0} (PrimeFieldClosure p)) (X : TorusOrbits o Ω (logInner p (indicatorWeight U) (indicatorWeight U)))
     (φ : Ω.toSubmoduleModel.Hom W.M.toSubmoduleModel) (hφ : FiniteRankModel.PreservesDim φ), IsAdmissibleFrameCombination S U lam o ξ →
     (∀ N, isTame N → FiniteRankModel.mapFiltration φ (hφ Unit) (X.ζ N) = S.extendedRep (indicatorWeight U) lam ι N) →
-    ((X.importedPlaneHeightTheorem 0).map hφ).up =
+    ((X.slopeGrading 0).map hφ).up =
       ξ (shearedPair (coordForm ι (basisVector 0 : LevelVector p o)) (coordForm ι (basisVector 1 : LevelVector p o)) 0) (pairRow 0) (Pi.single ((), Fin.last o) 1)
 
 def BlockTorusOfUniformModels : Prop := ForAllAdmissibleSchemes fun {p} _ _ _ _ S U lam m =>

@@ -223,7 +223,10 @@ run_cmd do
       ``Preliminary.RecursiveGrid.zero_of_grid,
       ``Preliminary.recursive_grid_extension,
       ``Preliminary.RecursiveGrid.elimination_witness, ``Preliminary.recursive_grid_extension_holds,
-      ``abc_and_logGap_of_local_estimates,
+      ``LocalGeometry.PrimeGeometry.Estimates.combineLocalBounds,
+      ``LocalGeometry.PrimeGeometry.Estimates.local_estimate,
+      ``LocalGeometry.PrimeGeometry.Estimates.sampled_length_estimate,
+      ``abc_and_logGap_of_local_estimates, ``abc_and_logGap_of_sampled_rules,
       ``Preliminary.Selection.IntegerFrame.IntegerPotential.encodes,
       ``Preliminary.Selection.IntegerFrame.potential_budget,
       ``Preliminary.Selection.IntegerFrame.normalize_balance,
@@ -508,6 +511,99 @@ run_cmd do
       ``Preliminary.Exchange.ScalarResponse.extra_bound,
       ``Preliminary.Exchange.ScalarResponse.split_at,
       ``Preliminary.Exchange.ProfileDirection.point_congr,
+      ``Preliminary.Exchange.ProjectiveInterpolation.dist_sq_le,
+      ``Preliminary.Exchange.ProjectiveInterpolation.tendsto_interpolate,
+      ``Preliminary.Exchange.exists_active_approximation,
+      ``Preliminary.Exchange.ProfileDirection.point_limit,
+      ``Preliminary.Exchange.split_by_approximation,
+      ``Preliminary.Exchange.ProjectiveInterpolation.split_of_indicators,
+      ``Preliminary.Exchange.IndicatorFrame.slide,
+      ``Preliminary.Exchange.DualSlice.opposite,
+      ``Preliminary.Exchange.DualSlice.midpoint_eq,
+      ``Preliminary.Exchange.DualSlice.midpoint_shift,
+      ``Preliminary.Exchange.DualSlice.midpoint_shift_inverse,
+      ``Preliminary.Exchange.DualSlice.midpoint_opposite,
+      ``Preliminary.Exchange.DualSlice.decompose,
+      ``Preliminary.Exchange.DualSlice.frame,
+      ``Preliminary.Exchange.DualSlice.frame_centered,
+      ``Preliminary.Exchange.IndicatorFrame.uncenter,
+      ``Preliminary.Exchange.IndicatorFrame.centered_opposite,
+      ``Preliminary.Exchange.IndicatorFrame.disjoint,
+      ``Preliminary.Exchange.ProjectiveInterpolation.indicator_of_centered,
+      ``Preliminary.Exchange.ProjectiveInterpolation.split_of_centered,
+      ``Preliminary.Exchange.split_by_steps,
+      ``Preliminary.Exchange.ProfileDirection.same_norm,
+      ``Preliminary.Exchange.IndicatorFrame.axis_geometry,
+      ``Preliminary.Exchange.IndicatorFrame.centered_geometry,
+      ``Preliminary.Exchange.IndicatorFrame.axis_nonneg,
+      ``Preliminary.Exchange.ProjectiveInterpolation.sharp_dist,
+      ``Preliminary.Exchange.ProjectiveInterpolation.triple_probe,
+      ``Preliminary.Exchange.ProjectiveInterpolation.weighted_probe,
+      ``Preliminary.Exchange.ProjectiveInterpolation.slice_test,
+      ``Preliminary.Exchange.ProjectiveInterpolation.profile_at_threshold,
+      ``Preliminary.Exchange.ProjectiveInterpolation.threshold_of_centered,
+      ``Preliminary.Exchange.ProjectiveInterpolation.dist_axis_le,
+      ``Preliminary.Exchange.ProjectiveInterpolation.identify_profile,
+      ``Preliminary.Exchange.ProjectiveInterpolation.test_zero,
+      ``Preliminary.Exchange.ProjectiveInterpolation.test_add,
+      ``Preliminary.Exchange.ProjectiveInterpolation.test_indicator,
+      ``Preliminary.Exchange.ProjectiveInterpolation.split_of_threshold,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferLaw,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferError,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferLaw.of_errors,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferLaw.approx,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferError.descend,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferLaw.restrict,
+      ``Preliminary.Exchange.ProjectiveInterpolation.response_mul_prime_pow,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferLaw.rescale,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferLaw.of_scaled_families,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferError.of_extension,
+      ``Preliminary.Exchange.ProjectiveInterpolation.tripleBackground,
+      ``Preliminary.Exchange.ProjectiveInterpolation.mem_tripleBackground,
+      ``Preliminary.Exchange.ProjectiveInterpolation.centered_of_errors,
+      ``Preliminary.Exchange.ProjectiveInterpolation.half_mesh_error,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferLaw.three_fixed,
+      ``Preliminary.Exchange.ProjectiveInterpolation.TransferLaw.of_reference_steps,
+      ``Preliminary.Exchange.ProjectiveInterpolation.inner_le_left,
+      ``Preliminary.Exchange.ProjectiveInterpolation.interpolate_firstMoment,
+      ``Preliminary.Exchange.ProjectiveInterpolation.indicator_of_pairing,
+      ``Preliminary.Exchange.ProjectiveInterpolation.PreservesSteps,
+      ``Preliminary.Exchange.ProjectiveInterpolation.interpolate_const,
+      ``Preliminary.Exchange.ProjectiveInterpolation.interpolate_bounded,
+      ``Preliminary.Exchange.ProjectiveInterpolation.quotient_bounded,
+      ``Preliminary.Exchange.ProjectiveInterpolation.QuotientOrder,
+      ``Preliminary.Exchange.ProjectiveInterpolation.quotient_interpolate_sq,
+      ``Preliminary.Exchange.ProjectiveInterpolation.exists_truncate_sum,
+      ``Preliminary.Exchange.ProjectiveInterpolation.quotient_contract,
+      ``Preliminary.Exchange.ProjectiveInterpolation.quotient_interpolate,
+      ``Preliminary.Exchange.ProjectiveInterpolation.quotient_zero,
+      ``Preliminary.Exchange.ProjectiveInterpolation.quotient_smul,
+      ``Preliminary.Exchange.ProjectiveInterpolation.quotient_box,
+      ``Preliminary.Exchange.ProjectiveInterpolation.quotient_pairing_limit,
+      ``Preliminary.Exchange.ProjectiveInterpolation.interpolate_eq_of_quotients,
+      ``Preliminary.Exchange.ProjectiveInterpolation.transfer_of_quotients,
+      ``Preliminary.Exchange.HasProfileSplit.transport,
+      ``Preliminary.Exchange.HasProfileSplit.of_threshold,
+      ``Preliminary.Exchange.ProjectiveInterpolation.four_point_of_dense,
+      ``Preliminary.Exchange.ProjectiveInterpolation.four_point_at_stage,
+      ``Preliminary.Exchange.ProjectiveInterpolation.IntegralLevels,
+      ``Preliminary.Exchange.ProjectiveInterpolation.step_of_offsets,
+      ``Preliminary.Exchange.ProjectiveInterpolation.pair_at_stage,
+      ``Preliminary.Exchange.ProjectiveInterpolation.pair_limit,
+      ``Preliminary.Exchange.ProjectiveInterpolation.HasPairStages,
+      ``Preliminary.Exchange.ProjectiveInterpolation.interpolate_pair,
+      ``Preliminary.Exchange.ProjectiveInterpolation.pair_formula_of_stages,
+      ``Preliminary.Exchange.ProjectiveInterpolation.clipRound,
+      ``Preliminary.Exchange.ProjectiveInterpolation.integral_clipRound,
+      ``Preliminary.Exchange.ProjectiveInterpolation.integerInput,
+      ``Preliminary.Exchange.ProjectiveInterpolation.scaledInput,
+      ``Preliminary.Exchange.ProjectiveInterpolation.scaledInput_error,
+      ``Preliminary.Exchange.ProjectiveInterpolation.scaledInput_tendsto,
+      ``Preliminary.Exchange.ProjectiveInterpolation.pair_stages_of_integer,
+      ``Preliminary.Exchange.ProjectiveInterpolation.IntegralLevels.bounded,
+      ``Preliminary.Exchange.ProjectiveInterpolation.IntegralLevels.firstMoment_sum,
+      ``Preliminary.Exchange.ProjectiveInterpolation.moment_of_dimensions,
+      ``Preliminary.Exchange.ProjectiveInterpolation.moment_of_hermite,
       ``Preliminary.Exchange.ScalarResponse.responseField,
       ``Preliminary.Exchange.ScalarResponse.split_of_field,
       ``Preliminary.Exchange.ProjectiveScore.score_frobenius,
@@ -518,6 +614,24 @@ run_cmd do
       ``Preliminary.Exchange.ProjectiveScore.projectiveMap_of_cross_eq,
       ``Preliminary.Exchange.ProjectiveScore.score_add_nonpos_of_map_ne,
       ``Preliminary.Exchange.ProjectiveScore.score_lipschitz,
+      ``Preliminary.Exchange.ProjectiveScore.exists_basis,
+      ``Preliminary.Exchange.ProjectiveScore.exists_nonnegative_maximizer,
+      ``Preliminary.Exchange.ProjectiveScore.maxScore_scaled,
+      ``Preliminary.Exchange.ProjectiveScore.exists_score_limit,
+      ``Preliminary.Exchange.ProjectiveScore.exists_stable_map,
+      ``Preliminary.Exchange.ProjectiveScore.exists_response,
+      ``Preliminary.Exchange.ProjectiveScore.limitingGain_lipschitz,
+      ``Preliminary.Exchange.ProjectiveScore.limitingMap_switch,
+      ``Preliminary.Exchange.ProjectiveScore.response_mul_prime,
+      ``Preliminary.Exchange.ProjectiveScore.positive_frobenius,
+      ``Preliminary.Exchange.ProjectiveScore.gain_active,
+      ``Preliminary.Exchange.ProjectiveScore.response,
+      ``Preliminary.Exchange.ProjectiveScore.sum_agreement_le,
+      ``Preliminary.Exchange.ProjectiveScore.extract_frobenius,
+      ``Preliminary.Exchange.ProjectiveScore.score_le_or_frobenius,
+      ``Preliminary.Exchange.ProjectiveScore.gain_three_upper_interval,
+      ``Preliminary.Exchange.ProjectiveScore.gain_outside_windows,
+      ``Preliminary.Exchange.ProjectiveScore.exists_positive_representative,
       ``Preliminary.Selection.shearMap_surjective, ``Preliminary.Selection.depthOf_lt,
       ``Preliminary.Selection.shearMap_apply_shift,
       ``Preliminary.chosen_relation_transfer, ``Preliminary.chosen_factor_transfer,
@@ -2904,6 +3018,175 @@ def single_exchange_comparisons(directory):
         ("B.F (fun μ", "(D s).point (fun μ"), ("B.F ({μ", "(D t).point ({μ"),
         (" (w990774 p d d' s)", ""), (" (w990774 p d d' t)", ""),
     ])
+    # DualSlice keeps just the points and hyperplanes at one profile.
+    dual = [("w803705 B γ", "A.midpoint"), ("w560912.w880964", "(fun x y : Z => x ⊞₂ y = 0)")]
+    center_eq = example("P.M47207", 81, 82, "theorem w354287",
+        "⟨A.midpoint_shift hγ ort s, A.midpoint_shift_inverse hγ s⟩", [
+        ("theorem w354287", "example"), dual[0], ("V' B γ", "A.inverse"), ("V B γ", "A.axis"),
+        ("v957874 B γ s", "(D s).point γ"), ("hyp B γ s", "A.hyperplane s"),
+    ])
+    center_opp = example("P.M47207", 78, 78, "theorem w297946",
+        "A.midpoint_opposite hγ ort h", [("theorem w297946", "example"), *dual])
+    slide = example("P.M47207", 175, 176, "theorem w064070", "IndicatorFrame.slide hn hy hy' c", [
+        ("theorem w064070", "example"), ("M.F", "Z"), ("w560912.w880964 n n'", "n ⊞₂ n' = 0"),
+        ("w478944", "IsConeOrthogonal"),
+    ])
+    # Keep the active condition and both profiles. Here the projective
+    # family, its frames and the centered interpolation law replace B.
+    centered_split = example("P.M68397", 159, 163, "theorem w224904",
+        "J.split_of_centered e N D s t hst orth frames center hγ h", [
+        ("theorem w224904 (N : Finset (OnePoint (ZMod p)))", "example"),
+        ("{s t}", "{s t} (center : J.CenteredInterpolation e N s)"),
+        ("v812354 p N (fun v => B.F γ (w990774 p d d' v)) s",
+         "J.interpolate (N.map e) (fun v => (D (invFun e v)).point γ) (e s)"),
+        ("B.F (fun μ", "(D s).point (fun μ"), ("B.F ({μ", "(D t).point ({μ"),
+        (" (w990774 p d d' s)", ""), (" (w990774 p d d' t)", ""),
+    ])
+    threshold_split = project(centered_split, [
+        ("(center : J.CenteredInterpolation e N s)", "(critical : ∀ I : Set ℝ, MeasurableSet I → "
+         "∃ F : IndicatorFrame D (I.indicator Real.toNNReal), J.ThreeNodeFixed e F.centered ∧ (3 ≤ N.card → J.ZeroAtThreshold e N s F))"),
+        ("J.split_of_centered e N D s t hst orth frames center", "J.split_of_threshold e N D s t hst orth four pair critical"),
+    ])
+    sharp = example("P.M12300", 51, 51, "theorem w228926", "J.sharp_dist four M z z' u", [
+        ("theorem w228926", "example (M : Finset (OnePoint K)) (z z' : OnePoint K → Z) (u : OnePoint K)"),
+        ("w926984 p N", "J.interpolate M"), (" s)", " u)"), ("v ∈ N", "v ∈ M"),
+    ])
+    # Read the variable-weight conclusion before restricting to a
+    # constant weight. The geometric approximation is a separate input.
+    half_mesh = example("P.M93192", 70, 71, "theorem w065423",
+        "ProjectiveInterpolation.half_mesh_error hQ h", [
+        ("theorem w065423", "example"), ("w694147", "CompleteValuedLattice"),
+        ("w560912", "LatticeFiltration"), ("v296260", "totalValue"),
+    ])
+    # Only the size of the reference triple is needed for these formulas.
+    fixed_rules = [("(S : w366606 M)", "(law : J.TransferLaw e S B) (zero : (0 : Z) ∈ B) (card : T.card = 3)"),
+                   ("w926984 p", "J.interpolate"), ("v259673 p", "T"),
+                   ("v343061 p", "e"), ("S.w132972", "S")]
+    fixed_three = example("P.M93192", 93, 94, "theorem w513787",
+        "law.three_fixed zero card s", [("theorem w513787", "example"), *fixed_rules])
+    fixed_scaled = example("P.M93192", 101, 103, "theorem w756036",
+        "(law.rescale j).three_fixed zero card s", [("theorem w756036", "example"), *fixed_rules])
+    # Work in the native interval [O, ⊤]. Use I O for the quotient operator and J
+    # upstairs. In the archive the interval carries the isomorphic module model.
+    first_moment = example("P.M12300", 62, 62, "theorem w931324", "J.interpolate_firstMoment N z s", [
+        ("theorem w931324", "example"), ("w926984 p", "J.interpolate"), ("v463997", "firstMoment"),
+    ])
+    indicator_pair = example("P.M83911", 17, 18, "theorem w610285", "J.indicator_of_pairing N z s h a", [
+        ("theorem w610285", "example"), ("w559729 M", "LatticeFiltration A"), ("w530770", "coneInner"),
+        ("w926984 p", "J.interpolate"), ("w560912.v777704", "indicatorFiltration"),
+    ])
+    bounded_output = example("P.M34577", 67, 67, "theorem w659963", "J.interpolate_bounded N z s mono hz", [
+        ("theorem w659963", "example"), ("v804745", "BoundedLevels"), ("w926984 p", "J.interpolate"),
+    ])
+    truncate_sum = example("P.M34577", 99, 99, "theorem w866923",
+        "ProjectiveInterpolation.exists_truncate_sum N z hε", [
+        ("theorem w866923", "example"), ("v311397", "truncate"),
+    ])
+    quotient_rules = [
+        ("v885827 M", "A"), ("w926984 p N (fun v =>", "(I O).interpolate N (fun v =>"),
+        ("w926984 p", "J.interpolate"), ("w346158 ⊤ O le_top", "restrictInterval O ⊤"),
+        ("w322504.w553964", "ValuedLattice.val"),
+    ]
+    quotient_sq = example("P.M34577", 77, 79, "theorem w171602",
+        "J.quotient_interpolate_sq N z s I mono mono' lax hR hz O", [
+        ("theorem w171602", "example"), ("v804745", "BoundedLevels"), ("w225675", "coneNorm"), *quotient_rules,
+    ])
+    quotient_small = example("P.M83911", 27, 28, "theorem w737360",
+        "J.quotient_interpolate N z s I mono mono' lax four four' hε", [
+        ("theorem w737360", "example"), *quotient_rules,
+    ])
+    top_quotient = [("M.F", "LatticeFiltration A"), ("w346158 A B h", "restrictInterval O ⊤")]
+    quotient_contract = example("P.M66984", 98, 99, "theorem w628005",
+        "ProjectiveInterpolation.quotient_contract O x y", [
+        ("theorem w628005 (A B : M.Sub Unit) (h : B ≤ A)", "example (O : A)"), *top_quotient,
+    ])
+    quotient_smul = example("P.M66984", 140, 140, "theorem w627705",
+        "ProjectiveInterpolation.quotient_smul O c x", [
+        ("theorem w627705 (A B : M.Sub Unit) (h : B ≤ A)", "example (O : A)"), *top_quotient,
+    ])
+    quotient_box = example("P.M66984", 146, 147, "theorem w501572",
+        "ProjectiveInterpolation.quotient_box x y hε", [
+        ("theorem w501572", "example"), ("M.F", "LatticeFiltration A"), ("M.Sub Unit", "A"),
+        ("w322504.w553964", "ValuedLattice.val"), ("w346158 ⊤ O le_top", "restrictInterval O ⊤"),
+    ])
+    # The construction of suitable bounded families remains an explicit input.
+    quotient_fibre = example("P.M34042", 33, 37, "theorem w366606.w133974",
+        "(J.transfer_of_quotients I mono mono' lax four four' e L B small).fibre C y hy ω w hw s", [
+        ("theorem w366606.w133974 (S : w366606 M)", "example"), ("w559729 M", "LatticeFiltration A"),
+        ("∀ a, S.v240138 ((y (v343061 p v)).step a)", "y (e v) ∈ B"), ("v343061 p", "e"),
+        ("w926984 p", "J.interpolate"), ("S.w132972", "L"), ("w322081", "limitingGain"),
+        ("w827764", "limitingMap"),
+    ])
+    transfer_rescale = example("P.M65763", 72, 74, "theorem w356510",
+        "ProjectiveInterpolation.response_mul_prime_pow C ω j", [
+        ("theorem w356510", "example"), ("w322081", "limitingGain"),
+        ("w827764", "limitingMap"),
+    ])
+    transfer_approx = project(original(directory, "P.M65763", (40, 41)), [
+        ("ε where", "ε := h.approx four w305471"), ("Y", "B"),
+        ("theorem w648293.approx", "example (four : J.FourPointProbe)"),
+        ("w559729 M", "Z"), ("w648293 p", "J.TransferLaw e"),
+        ("v090508 p", "J.TransferError e"), ("v343061 p", "e"),
+    ])
+    transfer_full = example("P.M35418", 46, 50, "theorem w332306",
+        "h.fibre C y hy ω w hw s", [
+        ("theorem w332306 (hM : M.v296260 = 1)", "example {B : Set Z}"),
+        ("w559729 M", "Z"), ("(hL : w182691 p L)", "(h : J.TransferLaw e L B)"),
+        ("w105516 L (y (v343061 p v))", "y (e v) ∈ B"),
+        ("w926984 p", "J.interpolate"), ("v343061 p", "e"),
+        ("w322081", "limitingGain"), ("w827764", "limitingMap"),
+    ])
+    four_point = project(original(directory, "P.M77331", (33, 33)).strip(), [
+        ("theorem w169465 :", "example : J.FourPointProbe ↔ ∀ (s : OnePoint K) (z z' : Z) (ξ η : Y),"),
+        ("v748064", "J.probe"), (":=", ":= Iff.rfl"),
+    ])
+    # The arithmetic construction is represented by its finite-stage tests
+    # and limits. Compare the full pair formula, before specializing to zero.
+    levels = project(original(directory, "P.M75980", (22, 23)), [
+        ("M.F", "LatticeFiltration L"),
+    ])
+    clip = project(original(directory, "P.M75980", (24, 24)), [
+        ("M.F", "LatticeFiltration L"), ("v311397", "truncate"), ("v189190", "discretize"),
+    ])
+    integral_clip = example("P.M19127", 82, 82, "theorem w179018",
+        "ProjectiveInterpolation.integral_clipRound R z", [
+        ("theorem w179018", "example"), ("M.F", "LatticeFiltration L"),
+    ])
+    integral_moment = example("P.M19127", 105, 106, "theorem w327685.w499633",
+        "ProjectiveInterpolation.IntegralLevels.firstMoment_sum h", [
+        ("theorem w327685.w499633", "example"), ("M.F", "LatticeFiltration L"),
+        ("v463997", "firstMoment"), ("M.v296260", "totalValue L"), ("w322504.w553964", "val"),
+    ])
+    # The Frobenius data in the input approximation use just the base
+    # q and Q(f) = q^f. The sequence converges for every integer q > 1.
+    scaled = project(original(directory, "P.M02811", (34, 34)), [
+        ("def w501155", "def scaled (q : ℕ)"), ("w559729 M", "LatticeFiltration L"),
+        ("Λ.Q f", "(q : ℝ≥0) ^ f"), ("Λ.q", "q"),
+    ])
+    scaled_error = example("P.M02811", 48, 48, "theorem w324433",
+        "ProjectiveInterpolation.scaledInput_error hq f x", [
+        ("theorem w324433", "example"), ("w559729 M", "LatticeFiltration L"),
+        ("w501155 Λ", "scaled q"), ("M.v296260", "(totalValue L)"), ("Λ.Q f", "(q : ℝ) ^ f"),
+        ("v311397", "truncate"),
+    ])
+    scaled_lim = example("P.M02811", 94, 94, "theorem w293448",
+        "ProjectiveInterpolation.scaledInput_tendsto hq x", [
+        ("theorem w293448", "example"), ("w559729 M", "LatticeFiltration L"),
+        ("w501155 Λ", "scaled q"),
+    ])
+    finite_pair = example("P.M07097", 188, 188, "theorem w304244",
+        "ProjectiveInterpolation.pair_at_stage x R hx y products moment", [
+        ("theorem w304244 (D : v999155 M 2) (p : K × K) (hp : p ≠ 0)", "example"),
+        ("D.v565840.v892529 p", "y"), ("D.z", "x"),
+    ])
+    full_pair = example("P.M12300", 76, 76, "theorem w357515", "J.interpolate_pair stages h z s", [
+        ("theorem w357515", "example"), ("w926984 p", "J.interpolate"),
+    ])
+    dense_four = example("P.M77331", 33, 33, "theorem w169465",
+        "J.four_point_of_dense realize right dense finite s z z' ξ η", [
+        ("theorem w169465", "example (s : OnePoint K) (z z' : Z) (ξ η : Y)"),
+        ("v748064", "J.probe"),
+    ])
     frobenius = example("P.M90542", 136, 137, "theorem w551972", "score_frobenius a e N", [
         ("theorem w551972", "example"), ("w203314", "score"),
         ("(X ^ p ^ e)", "(Polynomial.X ^ p ^ e)"),
@@ -3176,6 +3459,141 @@ include hγ orth field_eq in
 """,
         field_split,
         "end Response",
+        """
+section
+variable [Fact p.Prime] {K Z Y : Type} [MetricSpace Z] [MetricCone Z] [HadamardSpace Z]
+  [MetricSpace Y] [MetricCone Y] {y y' : Z}
+""",
+        slide,
+        """
+section
+variable {S : Type} {D : S → ProfileDirection p Z} {γ : ℝ → ℝ≥0} (A : DualSlice D γ)
+  (hγ : ValidProfile p γ) (ort : OrthogonalDirections D)
+include hγ ort
+""",
+        center_eq,
+        "variable {s t : S}",
+        center_opp,
+        "end",
+        """
+variable (J : ProjectiveInterpolation K Z Y) (e : OnePoint (ZMod p) ↪ OnePoint K)
+  (N : Finset (OnePoint (ZMod p))) (D : OnePoint (ZMod p) → ProfileDirection p Z)
+  {γ : ℝ → ℝ≥0} (hγ : ValidProfile p γ) (orth : OrthogonalDirections D)
+  (frames : ∀ I : Set ℝ, MeasurableSet I →
+    ∃ F : IndicatorFrame D (I.indicator Real.toNNReal), J.ThreeNodeFixed e F.centered)
+include hγ orth frames in
+""",
+        centered_split,
+        "variable (four : J.FourPointProbe) (pair : J.PairFormula)",
+        four_point,
+        "include four in",
+        sharp,
+        "include hγ orth four pair in",
+        threshold_split,
+        "end",
+        """
+section
+open Filter Topology
+open RationalAbcReading.LocalGeometry.LinearSystems RationalAbcReading.Lifts.MetricCone
+variable {L : Type} [CompleteValuedLattice L]
+""",
+        levels,
+        clip,
+        integral_clip,
+        integral_moment,
+        scaled,
+        """
+example : w381057 (L := L) = ProjectiveInterpolation.clipRound := rfl
+example : scaled (L := L) = ProjectiveInterpolation.scaledInput := rfl
+variable {q : ℕ} (hq : 1 < q)
+include hq in
+""",
+        scaled_error,
+        "include hq in",
+        scaled_lim,
+        """
+example : w327685 (L := L) = ProjectiveInterpolation.IntegralLevels := rfl
+variable (x : Fin 2 → LatticeFiltration L) (R : Fin 2 → ℕ)
+  (hx : ∀ v, w327685 (x v) (R v)) (y : LatticeFiltration L)
+  (products : ∀ j : Fin 2 → ℕ, (⨅ v, (x v).step (R v - j v)) ≤ y.step (∑ v, (R v - j v : ℝ)))
+  (moment : y.firstMoment ≤ ∑ v, (x v).firstMoment)
+include hx products moment in
+""",
+        finite_pair,
+        """
+variable {K Y : Type} [MetricSpace Y] [MetricCone Y]
+  (J : ProjectiveInterpolation K (LatticeFiltration L) Y) (stages : J.HasPairStages)
+  (z : OnePoint K → LatticeFiltration L) (s : OnePoint K)
+include stages in
+""",
+        full_pair,
+        "end",
+        """
+section
+open RationalAbcReading.Lifts.MetricCone
+variable {K Z Y C : Type} [MetricSpace Z] [MetricCone Z] [HadamardSpace Z]
+  [MetricSpace Y] [MetricCone Y] (J : ProjectiveInterpolation K Z Y) (realize : ℕ → C → Y)
+  (right : ∀ v x y y', J.probe v x y - J.probe v x y' ≤ coneNorm x * dist y y')
+  (dense : ∀ y y', ∀ ε : ℝ, 0 < ε → ∃ f c c',
+    dist y (realize f c) ≤ ε ∧ dist y' (realize f c') ≤ ε)
+  (finite : ∀ v z z' f c c',
+    (J.probe v z (realize f c) - J.probe v z' (realize f c)) -
+      (J.probe v z (realize f c') - J.probe v z' (realize f c')) ≤
+        dist z z' * dist (realize f c) (realize f c'))
+include right dense finite in
+""",
+        dense_four,
+        "end",
+        """
+section
+open RationalAbcReading.Preliminary.Exchange.ProjectiveScore
+variable {p : ℕ} [Fact p.Prime] {K Z Y : Type} [MetricSpace Z] [MetricCone Z] [HadamardSpace Z]
+  [MetricSpace Y] [MetricCone Y] (J : ProjectiveInterpolation K Z Y) (e : OnePoint (ZMod p) ↪ OnePoint K)
+""",
+        transfer_rescale,
+        transfer_approx,
+        transfer_full,
+        """
+open RationalAbcReading.LocalGeometry.LinearSystems
+variable {T : Finset (OnePoint (ZMod p))} {S : OnePoint K → Z} {B : Set Z}
+""",
+        half_mesh,
+        fixed_three,
+        fixed_scaled,
+        "end",
+        """
+section
+open RationalAbcReading.Lifts.MetricCone RationalAbcReading.LocalGeometry.LinearSystems
+open RationalAbcReading.Preliminary.Exchange.ProjectiveScore LatticeFiltration
+variable {A K Y : Type} [CompleteValuedLattice A] [MetricSpace Y] [MetricCone Y]
+  {Y' : A → Type} [∀ O, MetricSpace (Y' O)] [∀ O, MetricCone (Y' O)]
+  (J : ProjectiveInterpolation K (LatticeFiltration A) Y)
+  (I : ∀ O : A, ProjectiveInterpolation K (LatticeFiltration (Set.Icc O ⊤)) (Y' O))
+  (N : Finset (OnePoint K)) (z : OnePoint K → LatticeFiltration A) (s : OnePoint K)
+  (mono : J.PreservesSteps) (mono' : ∀ O, (I O).PreservesSteps)
+  (lax : J.QuotientOrder I) (four : J.FourPointProbe) (four' : ∀ O, (I O).FourPointProbe)
+""",
+        first_moment,
+        indicator_pair,
+        truncate_sum,
+        quotient_contract,
+        quotient_smul,
+        quotient_box,
+        "include mono in",
+        bounded_output,
+        "include mono mono' lax in",
+        quotient_sq,
+        "include mono mono' lax four four' in",
+        quotient_small,
+        """
+variable {p : ℕ} [Fact p.Prime] (e : OnePoint (ZMod p) ↪ OnePoint K)
+  (L : OnePoint K → LatticeFiltration A) (B : Set (LatticeFiltration A))
+  (small : ∀ ε > 0, ∃ O : A, ValuedLattice.val O ≤ ε ∧
+    (I O).TransferLaw e (fun v => restrictInterval O ⊤ (L v)) (restrictInterval O ⊤ '' B))
+include mono mono' lax four four' small in
+""",
+        quotient_fibre,
+        "end",
         """
 namespace Scores
 open Polynomial Filter Topology RationalAbcReading.Preliminary.Exchange.ProjectiveScore

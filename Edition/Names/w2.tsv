@@ -23386,6 +23386,8 @@ w284270	syzygy_step_of_division
 w284278	hPhiMLower
 w284281	generic_point_mem_chart_zero
 w284285	importedPlaneHeightTheorem
+w284285	slopeGrading
+w284285	hPairTameAtEverySlot
 w284288	hMapAlgSize
 w284294	trace_companion_pow_eq_power_sum
 w284301	complexDegreeBound_matrix_mul

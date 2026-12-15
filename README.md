@@ -6,21 +6,23 @@ This independent reading edition gives the Alpöge–Anonymous–Claude proofs d
 
 **All-source goal** · [100,481 Lean files across 15 projects](PROGRESS.md) · 39,600 distinct file contents
 
-**[Teaching progress](PROGRESS.md#teaching-translations-by-source-module)** · 452 whole-file translations · [378 checked translations](VERIFICATION.md) · 74 drafts remaining
+**[Teaching progress](PROGRESS.md#teaching-translations-by-source-module)** · 587 whole-file translations · [530 checked translations](VERIFICATION.md) · 57 drafts remaining
 
 ![Checked teaching translations](.github/teaching-progress.svg)
 
 The checks cover [Mordell arithmetic](VERIFICATION.md#mordell-arithmetic), [rational abc](VERIFICATION.md#rational-abc-and-local-estimates), [Effective Roth](VERIFICATION.md#effective-roth), [Effective Subspace](VERIFICATION.md#effective-subspace) and [counting number fields](VERIFICATION.md#counting-number-fields). Each checked module has a Lean build, a comparison with the archive, an axiom audit and a review of the explanation. A checked proof can still depend on an explicit hypothesis.
 
 <!-- edition-coverage -->
-**[Proof library drafts](Edition/)** · 100,481 of 100,481 original paths (100.00%) · 44,128 reading modules · 282,390 proposed names
-
-![100.00% of archived paths recoverable from the reading drafts](.github/edition-progress.svg)
+**[Proof library drafts](Edition/)** · 100,481 of 100,481 original paths (100.00%) · 44,128 reading modules · 282,394 proposed names
 
 Coverage measures byte-for-byte source recovery. It includes the 41 unchanged statement files. Lean checks and mathematical review are tracked separately.
 <!-- /edition-coverage -->
 
-**Lean builds** · [407 of 44,128 library modules](Edition/README.md#lean-build-records) compiled with their renamed imports.
+**Lean builds** · [1,893 of 44,128 library modules](Edition/README.md#lean-build-records) compiled with their renamed imports (4.29%). [See each proof](Edition/STATUS.md#proofs)
+
+![Renamed proof library compiled with Lean](.github/edition-progress.svg)
+
+**Entry checks** · [0 of 56 entries](EntryPoints/README.md#results) checked against the published claims in Lean. All parts checked for 0 of 41 statements.
 
 [Walk through rational abc](RATIONAL_ABC.md) · [Read the guides to all 41 statements](Guides/) · [Browse all 56 proof entry points](EntryPoints/) · [Read the final argument](RationalAbc.lean) · [Start with the cutoff](RationalAbc/Reduction.lean) · [Contribute](CONTRIBUTING.md) · [Open tasks](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/issues)
 
@@ -42,7 +44,7 @@ Coverage measures byte-for-byte source recovery. It includes the 41 unchanged st
 
 ![Eight of ten rational abc milestones checked in Lean](.github/abc-progress.svg)
 
-Each segment represents one row below. Lean checked the first eight steps together in a [conditional theorem](RationalAbc.lean#L228-L232). Its proof uses only the three standard axioms. The remaining selection bound may account for much of the work. See [verification](VERIFICATION.md) for the separate source comparisons on individual modules.
+Each segment represents one row below. Lean checked the first eight steps together in a [conditional theorem](RationalAbc.lean#L288-L292). Its proof uses only the three standard axioms. The remaining selection bound may account for much of the work. See [verification](VERIFICATION.md) for the separate source comparisons on individual modules.
 
 | Milestone | Status | Read or contribute |
 | --- | --- | --- |
@@ -54,10 +56,10 @@ Each segment represents one row below. Lean checked the first eight steps togeth
 | 6. Combine the inputs using the same cutoff for both conclusions | Lean-checked | [Large case](RationalAbc/LargeCase.lean) · [Prime selection](RationalAbc/PrimeSelection.lean) · [Final step](RationalAbc.lean) |
 | 7. Construct the homogeneous polynomial certificate | Lean-checked | The [auxiliary polynomial](RationalAbc/Auxiliary.lean) satisfies the three vanishing conditions. [Elimination](RationalAbc/Elimination/Assembly.lean#L83) supplies the remaining argument to the [certificate construction](RationalAbc/Certificates.lean#L26-L28). |
 | 8. Derive the radical bound from the certificate and prime selection | Lean-checked | [Both membership stages](RationalAbc/Membership.lean) and the [contradiction at the selected prime](RationalAbc/WeightedPoint.lean) |
-| 9. Prove uniform prime selection with the original vanishing condition | Open | [The outer square](RationalAbc/UniformTransfer.md) follows from a preliminary prime estimate and a pointwise transfer. The [preliminary estimate](RationalAbc/PreliminarySelection.md) uses [both grid extensions](RationalAbc/FullTransfers.md#what-remains). The remaining inputs are [two bounds for the same local length model](RationalAbc/RuleRescaling.md). The [integer frame](RationalAbc/IntegerSupply.md) explains how one prime serves all the rules. The arithmetic model and local bounds remain open. The [pointwise transfer](RationalAbc/UniformTransfer/Pointwise.md) is proved and used in the [combined reduction](RationalAbc.lean#L246-L250). The local argument now has [height and scale bounds](RationalAbc/LocalEstimate.md), [Gaussian slab and box estimates](RationalAbc/LocalEstimate/Gaussian.md), [local division and congruence transfer](RationalAbc/LocalEstimate/Division.md) and the [translated span](RationalAbc/LocalEstimate/TranslatedSpan.md). The [lift and projection argument](RationalAbc/LocalEstimate/Projection.md) then rules out low-weight coefficients. [Grid shifts and units](RationalAbc/LocalEstimate/GridShifts.md) explains how the finite grid forces nilpotence. The single-pair input [`SingleExchange`](RationalAbc/SingleExchange.md) of the [common level model](RationalAbc/ExchangeLaw.lean#L84-L92) uses three further hypotheses on a Hadamard fibre with the [sampling laws](RationalAbc/ExchangeUniformity.lean#L119-L134). The [projective construction](RationalAbc/ProjectiveExchange.md) gives the disjoint-set test and reduces the affine identity to the pair identity on the projective line. The projective laws, that pair identity and agreement with the cone operations remain inputs. |
+| 9. Prove uniform prime selection with the original vanishing condition | Open | [The outer square](RationalAbc/UniformTransfer.md) follows from a preliminary prime estimate and a pointwise transfer. The [preliminary estimate](RationalAbc/PreliminarySelection.md) uses [both grid extensions](RationalAbc/FullTransfers.md#what-remains). The [length bound](RationalAbc/LocalEstimate/LengthBridge.lean#L116) is proved for supplied samples. The [rule estimate](RationalAbc/RuleRescaling.md#two-estimates-must-use-the-same-lengths) still needs to produce suitable samples. The [integer frame](RationalAbc/IntegerSupply.md) explains how one prime serves all the rules. The [pointwise transfer](RationalAbc/UniformTransfer/Pointwise.md) is proved and used in the [combined reduction](RationalAbc.lean#L306-L310). The local argument now has [height and scale bounds](RationalAbc/LocalEstimate.md), [Gaussian slab and box estimates](RationalAbc/LocalEstimate/Gaussian.md), [local division and congruence transfer](RationalAbc/LocalEstimate/Division.md) and the [translated span](RationalAbc/LocalEstimate/TranslatedSpan.md). The [lift and projection argument](RationalAbc/LocalEstimate/Projection.md) then rules out low-weight coefficients. [Grid shifts and units](RationalAbc/LocalEstimate/GridShifts.md) explains how the finite grid forces nilpotence. The single-pair input [`SingleExchange`](RationalAbc/SingleExchange.md) of the [common level model](RationalAbc/ExchangeLaw.lean#L84-L92) uses three further hypotheses on a Hadamard fibre with the [sampling laws](RationalAbc/ExchangeUniformity.lean#L119-L134). The [projective construction](RationalAbc/ProjectiveExchange.md) gives the disjoint-set test and reduces the affine identity to the pair identity on the projective line. The projective laws, that pair identity and agreement with the cone operations remain inputs. |
 | 10. Check the complete translated result against the public statement | Open | Compile, compare the statement and audit the axioms |
 
-The [entry theorem](RationalAbc.lean#L228-L232) `abc_and_logGap_of_selection` uses the original [homogeneous certificate](RationalAbc/Certificates/Construction.lean#L60-L67) and [vanishing test](RationalAbc/WeightedPoint/Vanishing.lean#L57-L65). Its only hypothesis is uniform prime selection. The [local estimate theorem](RationalAbc.lean#L246-L250) supplies both grid extensions. The [recursive grid argument](RationalAbc/RecursiveGrid.md) shows how the second extension follows from a translated polynomial. To use it, construct a local length model and prove its length and rule estimates.
+The [entry theorem](RationalAbc.lean#L288-L292) `abc_and_logGap_of_selection` uses the original [homogeneous certificate](RationalAbc/Certificates/Construction.lean#L60-L67) and [vanishing test](RationalAbc/WeightedPoint/Vanishing.lean#L57-L65). Its only hypothesis is uniform prime selection. The [local estimate theorem](RationalAbc.lean#L306-L310) supplies both grid extensions. The [recursive grid argument](RationalAbc/RecursiveGrid.md) shows how the second extension follows from a translated polynomial. The [sampled rule theorem](RationalAbc.lean#L315-L318) uses the [local length proof](RationalAbc/LocalEstimate/LocalEstimateProof.lean#L54). It leaves one hypothesis, `RawRuleEstimate sampledLengthModel explicitGrowth`. This hypothesis must produce samples satisfying all the arithmetic rules together. Both conclusions remain conditional.
 
 The [optional integration draft](Integration/) connects elimination and uniform selection to original project 11 lemmas. It still depends on 2,334 upstream modules. Its full build is pending. [Constructing the coefficient projections](Integration/CoefficientProjections.md) follows the grid argument through [110 declarations](data/coefficient-projections.tsv).
 
@@ -85,7 +87,7 @@ The lift has exact weight $\delta$, so [projecting the ideal expression](Rationa
 
 In [stage one](RationalAbc/Membership/FirstStage.lean), substitute coordinates for each factor and [expand in Taylor terms](RationalAbc/Membership/FactorMembership.lean). Above the degree bound $N$, the derivative vanishes. For weights between $1$ and $N$, the evaluated monomial lies in the relation space. Below weight one, the vanishing condition supplies the required power of the factor. The bounds on the remaining multipliers put the embedded certificate space in the first stage.
 
-To see exactly where stage one enters, read [the intermediate theorem](RationalAbc.lean#L204-L211). It takes first-stage membership as a hypothesis and uses weight transfer to reach stage two. [The combined theorem](RationalAbc.lean#L193-L199) supplies the proof of that hypothesis.
+To see exactly where stage one enters, read [the intermediate theorem](RationalAbc.lean#L264-L271). It takes first-stage membership as a hypothesis and uses weight transfer to reach stage two. [The combined theorem](RationalAbc.lean#L253-L259) supplies the proof of that hypothesis.
 
 In [stage two](RationalAbc/Membership/SecondStage.lean), let $h$ be the certificate of degree $\delta\le\kappa$. We need [two decompositions](RationalAbc/Membership/BinaryForms.lean) of the same polynomial, one for each $\ell\in\{Y,X+Y\}$.
 

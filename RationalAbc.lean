@@ -4,6 +4,7 @@ import RationalAbc.Cutoff
 import RationalAbc.LogGap
 import RationalAbc.PrimeSelection
 import RationalAbc.LocalEstimate.Choice
+import RationalAbc.LocalEstimate.LengthBridge
 import RationalAbc.LocalEstimate.ConstraintSpaces
 import RationalAbc.LocalEstimate.Normalization
 import RationalAbc.LocalEstimate.ShiftCost
@@ -19,9 +20,55 @@ import RationalAbc.LocalEstimate.Pairing
 import RationalAbc.LocalEstimate.GridShifts
 import RationalAbc.LocalEstimate.LiftLength
 import RationalAbc.LocalEstimate.FiltrationMetric
+import RationalAbc.LocalEstimate.FiltrationApproximation
+import RationalAbc.LocalEstimate.WittLiftData
 import RationalAbc.LocalEstimate.GeometryLifts
 import RationalAbc.LocalEstimate.MeasuredCompletion
 import RationalAbc.LocalEstimate.LowWeightProjection
+import RationalAbc.LocalEstimate.CellMeasures
+import RationalAbc.LocalEstimate.ConeEmbedding
+import RationalAbc.LocalEstimate.GaussianGridLifts
+import RationalAbc.LocalEstimate.GridCoefficients
+import RationalAbc.LocalEstimate.MomentBounds
+import RationalAbc.LocalEstimate.RelativeBounds
+import RationalAbc.LocalEstimate.TensorSpan
+import RationalAbc.LocalEstimate.TraceApproximation
+import RationalAbc.LocalEstimate.TraceCells
+import RationalAbc.LocalEstimate.TraceLimits
+import RationalAbc.LocalEstimate.TraceProducts
+import RationalAbc.LocalEstimate.FiltrationCuts
+import RationalAbc.LocalEstimate.SpectralCells
+import RationalAbc.LocalEstimate.SlotExpansion
+import RationalAbc.LocalEstimate.PrimeCosts
+import RationalAbc.LocalEstimate.SlotSeries
+import RationalAbc.LocalEstimate.BlockMotion
+import RationalAbc.LocalEstimate.GridSampling
+import RationalAbc.LocalEstimate.TraceInterval
+import RationalAbc.LocalEstimate.GaussianCuts
+import RationalAbc.LocalEstimate.SlotProducts
+import RationalAbc.LocalEstimate.LocalEstimateProof
+import RationalAbc.LocalEstimate.ThresholdBlocks
+import RationalAbc.LocalEstimate.ThresholdConstruction
+import RationalAbc.LocalEstimate.ScaleComparison
+import RationalAbc.LocalEstimate.PointedLift
+import RationalAbc.LocalEstimate.GaussianCouplings
+import RationalAbc.LocalEstimate.GaussianData
+import RationalAbc.LocalEstimate.FiltrationBounds
+import RationalAbc.LocalEstimate.QuotientMetric
+import RationalAbc.LocalEstimate.DualCoefficients
+import RationalAbc.LocalEstimate.OperatorLiftExistence
+import RationalAbc.LocalEstimate.GaussianCombinations
+import RationalAbc.LocalEstimate.JointCells
+import RationalAbc.LocalEstimate.ResidueEvaluation
+import RationalAbc.LocalEstimate.CharacterValues
+import RationalAbc.LocalEstimate.FrobeniusDescent
+import RationalAbc.LocalEstimate.GradedCoefficients
+import RationalAbc.LocalEstimate.WeightSupports
+import RationalAbc.LocalEstimate.CellFiltrations
+import RationalAbc.LocalEstimate.StripGrid
+import RationalAbc.LocalEstimate.UniformGrid
+import RationalAbc.LocalEstimate.WittCharacter
+import RationalAbc.LocalEstimate.PointedAction
 import RationalAbc.Certificates
 import RationalAbc.Elimination.Support
 import RationalAbc.Elimination.IdealPowerDerivative
@@ -131,10 +178,23 @@ import RationalAbc.LevelSegments
 import RationalAbc.OffNodes
 import RationalAbc.ExternalLevels
 import RationalAbc.ProfileDirections
+import RationalAbc.InterpolationTransfer
+import RationalAbc.CenteredLimit
+import RationalAbc.TripleApproximation
+import RationalAbc.LocalEstimate.QuotientInterpolation
+import RationalAbc.LocalEstimate.QuotientTransfer
+import RationalAbc.DualSlice
+import RationalAbc.ThresholdBase
+import RationalAbc.FourPointLimit
+import RationalAbc.PairLimit
+import RationalAbc.PairApproximation
+import RationalAbc.IntegralMoment
 import RationalAbc.ProfileBase
 import RationalAbc.ProfileField
 import RationalAbc.FrobeniusScore
 import RationalAbc.ScoreSeparation
+import RationalAbc.NodeResponse
+import RationalAbc.ThreeNodeResponse
 
 /-!
 # Rational abc and the logarithmic gap
@@ -248,5 +308,13 @@ theorem abc_and_logGap_of_local_estimates
     (rules : Preliminary.RawRuleEstimate D explicitGrowth) :
     AbcInequality ∧ LogGap 12 78 :=
   abc_and_logGap_of_recursive_grid_and_rules D lengths rules Preliminary.recursive_grid_extension_holds
+
+-- P.M02305 supplies the lengths. The missing rule estimate must use the
+-- same family of sampled witnesses, including their sampling hypotheses.
+open LocalGeometry.PrimeGeometry.Estimates in
+theorem abc_and_logGap_of_sampled_rules
+    (rules : Preliminary.RawRuleEstimate sampledLengthModel explicitGrowth) :
+    AbcInequality ∧ LogGap 12 78 :=
+  abc_and_logGap_of_local_estimates sampledLengthModel sampled_length_estimate rules
 
 end RationalAbcReading

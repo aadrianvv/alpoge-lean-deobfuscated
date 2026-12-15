@@ -50,7 +50,7 @@ def targets():
         yield from sorted(csv.DictReader(stream, delimiter="\t"), key=lambda r: r["wrapper"])
 
 
-def status(library, graph, sizes):
+def status(library, graph, sizes, builds):
     ready = library.by_source
     projects = Counter(p for p, m in graph)
     represented = Counter(p for p, m in ready)
@@ -66,6 +66,7 @@ def status(library, graph, sizes):
         require(len(modules) == int(row["reachableModules"]), f"Import count mismatch for {key}")
         require(sum(sizes[k] for k in modules) == int(row["newlines"]), f"Line count mismatch for {key}")
         covered = sum(k in ready for k in modules)
+        compiled = sum(k in ready and ready[k].reading in builds for k in modules)
         available = key in ready
         require(available == (covered == len(modules)), f"Incomplete import tree for {key}")
         totals[statement] += 1
@@ -78,7 +79,7 @@ def status(library, graph, sizes):
         elif (ROOT / "Guides" / (guide + ".md")).is_file():
             label = f"[{label}](../Guides/{guide}.md)"
         link = f"[Read Lean]({path})" if available else "In progress"
-        paths.append(f"| {label} | {project} | {covered:,} / {len(modules):,} | {link} |")
+        paths.append(f"| {label} | {project} | {covered:,} / {len(modules):,} | {compiled:,} / {len(modules):,} | {link} |")
     complete = sum(done[k] == v for k, v in totals.items())
     project_rows = [
         f"| {p} | {represented[p]:,} | {projects[p]:,} | {represented[p] / projects[p]:.2%} |"
@@ -91,11 +92,13 @@ The [verification script](../scripts/edition.py) checks recovery of the original
 
 ## Proofs
 
-Each row counts one entry point, including the wrapper and its full import tree. Rows overlap.
+Each row includes the wrapper and its entire import tree. **Paths covered** counts files that recover the original bytes.
+**Lean builds** counts [successful compilations](README.md#lean-build-records) with those exact imports. The same module can occur in many rows.
+The [entry checks](../EntryPoints/README.md#checking-an-entry) compare conclusions with published statements separately.
 A statement split across several projects needs every part. Follow a statement link for the mathematical walkthrough.
 
-| Statement and part | Project | Paths covered | Library draft |
-| --- | --- | ---: | --- |
+| Statement and part | Project | Paths covered | Lean builds | Library draft |
+| --- | --- | ---: | ---: | --- |
 """ + "\n".join(paths) + f"""
 
 ## All archived files
@@ -127,7 +130,8 @@ def main():
                 module = library.by_source.get(key)
                 print(key[1], module.path.relative_to(ROOT) if module else "(pending)", sep="\t")
         else:
-            STATUS.write_text(status(library, graph, sizes))
+            import edition_builds
+            STATUS.write_text(status(library, graph, sizes, edition_builds.read()))
     except ValueError as exc:
         parser.error(str(exc))
 

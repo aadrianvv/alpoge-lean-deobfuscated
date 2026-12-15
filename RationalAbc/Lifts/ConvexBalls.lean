@@ -4,7 +4,7 @@ import Mathlib.Topology.MetricSpace.Isometry
 /-!
 # Geodesic convexity and isometric preimages of closed balls
 
-Reading edition of Alpöge–Anonymous–Claude, project 11, `P.M08252` (lines 26–32),
+Reading edition of Alpöge–Anonymous–Claude, project 11, `P.M08252` (lines 25–31),
 `P.M03765` (lines 18–20, 24–26, 51–53), and `P.M44186` (lines 13–28).
 
 The CAT(0) inequality controls the distance between two geodesics that share
@@ -31,13 +31,13 @@ namespace HadamardSpace
 
 variable {X : Type*} [MetricSpace X] [HadamardSpace X]
 
--- Project 11 · P.M08252 · lines 26–27
+-- Project 11 · P.M08252 · lines 25–25
 /-- A set is geodesically convex if it contains the entire geodesic segment
 between any two of its points. The parameter includes both endpoints. -/
 def GeodesicallyConvex (K : Set X) : Prop :=
   ∀ x ∈ K, ∀ y ∈ K, ∀ t ∈ Icc (0 : ℝ) 1, geodesic x y t ∈ K
 
--- Project 11 · P.M08252 · lines 29–32
+-- Project 11 · P.M08252 · lines 28–31
 /-- A nonempty closed geodesically convex set.
 
 The nonemptiness field supplies a point from which a distance minimization
@@ -50,7 +50,7 @@ structure ClosedConvex (K : Set X) : Prop where
 
 section DistanceConvexity
 
--- Project 11 · P.M03765 · lines 18–20
+-- Helper for Project 11 · P.M03765 · lines 18–20
 /-- Geodesics with a common initial point separate at most linearly.
 
 Apply the CN inequality first to the second geodesic and then to the
@@ -69,7 +69,7 @@ private theorem dist_geodesic_common_left_le (x y z : X) {t : ℝ}
   have h₃ := mul_le_mul_of_nonneg_left h₂ ht.1
   nlinarith
 
--- Project 11 · P.M03765 · lines 18–20
+-- Helper for Project 11 · P.M03765 · lines 18–20
 /-- Geodesics with a common final point approach each other at least as
 fast as the linear comparison bound predicts.
 

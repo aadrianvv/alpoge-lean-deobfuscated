@@ -76,8 +76,8 @@ private theorem toFinsupp_wittShearWord [CharP (ι → PrimeFieldClosure p) p] [
     _).symm
 
 namespace TorusOrbits
-private theorem pencil_zero_eq_coordinate_grading : X.importedPlaneHeightTheorem 0 = X.coordGrading 0 := by
-  rw [TorusOrbits.importedPlaneHeightTheorem, zero_smul, X.base_grading_zero]
+private theorem pencil_zero_eq_coordinate_grading : X.slopeGrading 0 = X.coordGrading 0 := by
+  rw [TorusOrbits.slopeGrading, zero_smul, X.base_grading_zero]
 
 private theorem shear_conjugate_torus (u : LevelVector p m) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     X.a (transvectionElem 0 u) * unitAction2 ((X.coordGrading 0).tor p D t) * X.a (transvectionElem 0 (-u)) =
@@ -85,13 +85,13 @@ private theorem shear_conjugate_torus (u : LevelVector p m) (D : ℕ) (t : (Prim
   rw [X.action_mul_torus, X.limitSmul_shear, mul_assoc, ← map_mul, ← transvectionElem_add, add_neg_cancel, transvectionElem_zero, map_one,
     mul_one]
 
-theorem torusPair_eq_signed_shears (D : ℕ) (w : ZMod (p ^ (m + 1))) (τ : PrimeFieldClosure p) : unitAction2 (conjugatedTorusPair X.importedPlaneHeightTheorem D w τ) =
+theorem torusPair_eq_signed_shears (D : ℕ) (w : ZMod (p ^ (m + 1))) (τ : PrimeFieldClosure p) : unitAction2 (conjugatedTorusPair X.slopeGrading D w τ) =
     X.indicatorWeight 0 ((w * 2⁻¹) • basisVector 1) D τ * X.indicatorWeight 0 (-((w * 2⁻¹) • basisVector 1)) D (-τ) := by
   rcases GroupWithZero.eq_zero_or_unit τ with rfl | ⟨t, rfl⟩
   · simp [conjugatedTorusPair_zero, torusConjugate_zero]
   have hn : -(t : PrimeFieldClosure p) = ((-1 * t : (PrimeFieldClosure p)ˣ) : PrimeFieldClosure p) := by simp
   have key : X.a (transvectionElem 0 ((w * 2⁻¹) • basisVector 1)) * (unitAction2 ((X.coordGrading 0).tor p D (-1)))⁻¹ *
-      X.a (transvectionElem 0 (-((w * 2⁻¹) • basisVector 1))) = unitAction2 ((X.importedPlaneHeightTheorem (w * 2⁻¹)).tor p D (-1)) := by
+      X.a (transvectionElem 0 (-((w * 2⁻¹) • basisVector 1))) = unitAction2 ((X.slopeGrading (w * 2⁻¹)).tor p D (-1)) := by
     rw [← map_inv, ← map_inv, inv_neg_one]
     exact X.shear_conjugate_torus _ D (-1)
   rw [hn, indicatorWeight, indicatorWeight, dite_eq_right t.ne_zero, dite_eq_right (Units.ne_zero _),
@@ -102,7 +102,7 @@ theorem torusPair_eq_signed_shears (D : ℕ) (w : ZMod (p ^ (m + 1))) (τ : Prim
 
 private theorem signedShearPair_action {c : ℤ} {w : ZMod (p ^ (m + 1))} (hc : w * 2⁻¹ = c)
     (τ : ι → PrimeFieldClosure p) (D : ℕ) (i : ι) :
-    X.orbitAt (signedShearPair p m c τ) D i = unitAction2 (conjugatedTorusPair X.importedPlaneHeightTheorem D w (τ i)) := by
+    X.orbitAt (signedShearPair p m c τ) D i = unitAction2 (conjugatedTorusPair X.slopeGrading D w (τ i)) := by
   rw [torusPair_eq_signed_shears, hc, Int.cast_smul_eq_zsmul]
   simp [orbitAt, levelProduct, IndexedLevelList.at, signedShearPair]
 
@@ -116,7 +116,7 @@ variable {h : ℤ} (hh : 2 * h ≡ 1 [ZMOD (p : ℤ) ^ (m + 1)])
 
 include hh in
 private theorem wittShearWord_action (ξ : WittVector p (ι → PrimeFieldClosure p)) (D : ℕ) (i : ι) :
-    X.orbitAt (wittShearWord m h ξ) D i = unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D (evalWittVector ξ i)) := by
+    X.orbitAt (wittShearWord m h ξ) D i = unitAction2 (wittTorusProduct X.slopeGrading D (evalWittVector ξ i)) := by
   rw [wittShearWord, flatten_action_eq_prod, wittTorusProduct, map_list_prod, List.map_ofFn, List.map_ofFn]
   refine congrArg (fun f => (List.ofFn f).prod) (funext fun j => ?_)
   simp only [Function.comp_apply]
@@ -128,30 +128,30 @@ variable [CharP (ι → PrimeFieldClosure p) p] [PerfectRing (ι → PrimeFieldC
 include hh
 
 private theorem witt_action_add_coeff_approx (ξ : WittVector p (ι → PrimeFieldClosure p)) (χ : MulGroupRing (ι → PrimeFieldClosure p)) :
-    UniformGeometricApprox p (fun D i => unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D (evalWittVector ξ i)) • X.projectiveNumerator (scaleChain χ (basisVector 1)) D i)
+    UniformGeometricApprox p (fun D i => unitAction2 (wittTorusProduct X.slopeGrading D (evalWittVector ξ i)) • X.projectiveNumerator (scaleChain χ (basisVector 1)) D i)
       (X.projectiveNumerator (scaleChain (wittLift (m + 1) h ξ + χ) (basisVector 1))) := by
   simpa only [X.wittShearWord_action hh, toFinsupp_wittShearWord, scaleChain_add] using X.stable_action_add (wittShearWord m h ξ) (scaleChain χ (basisVector 1))
 
 private theorem witt_action_up_approx (ξ : WittVector p (ι → PrimeFieldClosure p)) :
-    UniformGeometricApprox p (fun D i => unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D (evalWittVector ξ i)) • (X.importedPlaneHeightTheorem 0).up)
+    UniformGeometricApprox p (fun D i => unitAction2 (wittTorusProduct X.slopeGrading D (evalWittVector ξ i)) • (X.slopeGrading 0).up)
       (X.projectiveNumerator (scaleChain (wittLift (m + 1) h ξ) (basisVector 1))) := by
   simpa [scaleChain_zero, projectiveNumerator_zero, X.pencil_zero_eq_coordinate_grading, coordGrading_up] using X.witt_action_add_coeff_approx hh ξ 0
 
 private theorem witt_sum_action_approx (hp : p ≠ 2) (ξ ε : WittVector p (ι → PrimeFieldClosure p)) :
-    UniformGeometricApprox p (fun D i => unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D (evalWittVector (ξ + ε) i)) • (X.importedPlaneHeightTheorem 0).up)
-      fun D i => unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D (evalWittVector ξ i)) • unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D (evalWittVector ε i)) •
-        (X.importedPlaneHeightTheorem 0).up := by
+    UniformGeometricApprox p (fun D i => unitAction2 (wittTorusProduct X.slopeGrading D (evalWittVector (ξ + ε) i)) • (X.slopeGrading 0).up)
+      fun D i => unitAction2 (wittTorusProduct X.slopeGrading D (evalWittVector ξ i)) • unitAction2 (wittTorusProduct X.slopeGrading D (evalWittVector ε i)) •
+        (X.slopeGrading 0).up := by
   exact (X.witt_action_up_approx hh (ξ + ε)).trans <| (X.packed_of_sub_mem_pow (wittLift_add_mem_pow hp hh ξ ε)).trans <|
     (X.witt_action_add_coeff_approx hh ξ _).symm.trans
-      ((X.witt_action_up_approx hh ε).smul fun D i => unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D (evalWittVector ξ i))).symm
+      ((X.witt_action_up_approx hh ε).smul fun D i => unitAction2 (wittTorusProduct X.slopeGrading D (evalWittVector ξ i))).symm
 end PerfectResidueFunctions
 
 variable (hp : p ≠ 2)
 include hp
 theorem witt_add_defect_approx : UniformGeometricApprox p (ι := WittVector p (PrimeFieldClosure p) × WittVector p (PrimeFieldClosure p))
-    (fun D q => unitAction2 ((wittTorusProduct X.importedPlaneHeightTheorem D q.2)⁻¹ * (wittTorusProduct X.importedPlaneHeightTheorem D q.1)⁻¹ * wittTorusProduct X.importedPlaneHeightTheorem D (q.1 + q.2)) •
-      (X.importedPlaneHeightTheorem 0).up)
-    fun _ _ => (X.importedPlaneHeightTheorem 0).up := by
+    (fun D q => unitAction2 ((wittTorusProduct X.slopeGrading D q.2)⁻¹ * (wittTorusProduct X.slopeGrading D q.1)⁻¹ * wittTorusProduct X.slopeGrading D (q.1 + q.2)) •
+      (X.slopeGrading 0).up)
+    fun _ _ => (X.slopeGrading 0).up := by
   obtain ⟨h, hh⟩ := exists_two_mul_mod_eq_one hp (m + 1)
   haveI := perfectRingFunctionResidueClosure (p := p) (WittVector p (PrimeFieldClosure p) × WittVector p (PrimeFieldClosure p))
   let ξ : WittVector p (WittVector p (PrimeFieldClosure p) × WittVector p (PrimeFieldClosure p) → PrimeFieldClosure p) :=
@@ -163,30 +163,30 @@ theorem witt_add_defect_approx : UniformGeometricApprox p (ι := WittVector p (P
   have hExpEqPow2 : ∀ q, evalWittVector (ξ + ε) q = q.1 + q.2 := fun q =>
     (map_add (WittVector.map _) ξ ε).trans (by rw [← evalWittVector, ← evalWittVector, e1, e2])
   refine (UniformGeometricApprox.of_eq2 fun D q => ?_).trans ((((X.witt_sum_action_approx hh hp ξ ε).smul fun D q =>
-    unitAction2 ((wittTorusProduct X.importedPlaneHeightTheorem D q.2)⁻¹ * (wittTorusProduct X.importedPlaneHeightTheorem D q.1)⁻¹))).trans (UniformGeometricApprox.of_eq2 fun D q => ?_))
+    unitAction2 ((wittTorusProduct X.slopeGrading D q.2)⁻¹ * (wittTorusProduct X.slopeGrading D q.1)⁻¹))).trans (UniformGeometricApprox.of_eq2 fun D q => ?_))
   · simp only [hExpEqPow2, map_mul, mul_smul]
   · simp only [e1, e2, map_mul, map_inv, mul_smul, inv_smul_smul]
 
 private theorem witt_int_action_approx_single (r : ℤ) :
-    UniformGeometricApprox p (ι := Unit) (fun D _ => unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D r) • (X.importedPlaneHeightTheorem 0).up)
-      fun _ _ => (X.importedPlaneHeightTheorem r).up := by
+    UniformGeometricApprox p (ι := Unit) (fun D _ => unitAction2 (wittTorusProduct X.slopeGrading D r) • (X.slopeGrading 0).up)
+      fun _ _ => (X.slopeGrading r).up := by
   obtain ⟨h, hh⟩ := exists_two_mul_mod_eq_one hp (m + 1)
   haveI := perfectRingFunctionResidueClosure (p := p) Unit
   have e : ∀ i : Unit, evalWittVector (r : WittVector p (Unit → PrimeFieldClosure p)) i = r := fun _ => map_intCast _ _
-  have hExpEqPow2 : UniformGeometricApprox p (X.projectiveNumerator (scaleChain (r • monoElt 1) (basisVector 1))) fun _ (_ : Unit) => (X.importedPlaneHeightTheorem r).up := by
+  have hExpEqPow2 : UniformGeometricApprox p (X.projectiveNumerator (scaleChain (r • monoElt 1) (basisVector 1))) fun _ (_ : Unit) => (X.slopeGrading r).up := by
     rw [scaleChain_single]
-    exact (X.stable_projectiveNumerator_single _).trans (UniformGeometricApprox.of_eq2 fun _ _ => by rw [TorusOrbits.importedPlaneHeightTheorem, Int.cast_smul_eq_zsmul])
+    exact (X.stable_projectiveNumerator_single _).trans (UniformGeometricApprox.of_eq2 fun _ _ => by rw [TorusOrbits.slopeGrading, Int.cast_smul_eq_zsmul])
   simpa only [e] using (X.witt_action_up_approx hh _).trans ((X.packed_of_sub_mem_pow (wittLift_intCast_mem_pow hp hh r)).trans hExpEqPow2)
 
-theorem witt_int_action_approx_uniform : UniformGeometricApprox p (ι := ℤ) (fun D z => unitAction2 (wittTorusProduct X.importedPlaneHeightTheorem D z) • (X.importedPlaneHeightTheorem 0).up)
-    fun _ z => (X.importedPlaneHeightTheorem z).up := by
+theorem witt_int_action_approx_uniform : UniformGeometricApprox p (ι := ℤ) (fun D z => unitAction2 (wittTorusProduct X.slopeGrading D z) • (X.slopeGrading 0).up)
+    fun _ z => (X.slopeGrading z).up := by
   haveI : NeZero (p ^ (m + 1)) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
   refine UniformGeometricApprox.of_finite_fibers2 (fun z : ℤ => (z : ZMod (p ^ (m + 1)))) fun j => ?_
   have hj : ((j.val : ℤ) : ZMod (p ^ (m + 1))) = j := by simp
   refine (UniformGeometricApprox.of_eq2 fun D z => ?_).trans (((X.witt_int_action_approx_single hp j.val).comp fun _ _ => ()).trans
     (UniformGeometricApprox.of_eq2 fun D z => ?_)) <;> have hz : ((z : ℤ) : ZMod (p ^ (m + 1))) = j := z.2
   · rw [wittTorusProduct_eq_of_coeff_eq _ _ (witt_coeff_eq_of_cast_eq (hz.trans hj.symm))]
-  · exact congrArg (fun w => (X.importedPlaneHeightTheorem w).up) (hj.trans hz.symm)
+  · exact congrArg (fun w => (X.slopeGrading w).up) (hj.trans hz.symm)
 end TorusOrbits
 
 end AuxiliaryTheory.CoordinateModels

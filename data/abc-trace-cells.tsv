@@ -1,0 +1,16 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M54727	16	w357961.w904066.w356107	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Endomorphisms.exists_cell_projectors	RationalAbc/LocalEstimate/CellProjectors.lean	26
+project-11	P.M54727	22	w357961.w904066.w739431	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Endomorphisms.ext_on_refined_cells	RationalAbc/LocalEstimate/CellProjectors.lean	32
+project-11	P.M54727	41	w357961.w904066.w814934	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Endomorphisms.fixes_cell	RationalAbc/LocalEstimate/CellProjectors.lean	51
+project-11	P.M54727	45	w357961.w904066.w356027	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Endomorphisms.kills_cell	RationalAbc/LocalEstimate/CellProjectors.lean	55
+project-11	P.M54727	50	w357961.w904066.w752735	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Endomorphisms.projector_univ	RationalAbc/LocalEstimate/CellProjectors.lean	60
+project-11	P.M54727	53	w357961.w904066.w106372	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Endomorphisms.projector_inter	RationalAbc/LocalEstimate/CellProjectors.lean	63
+project-11	P.M54727	65	w357961.w904066.w963592	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Endomorphisms.projector_union	RationalAbc/LocalEstimate/CellProjectors.lean	75
+project-11	P.M54727	76	w357961.w904066.w762596	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Endomorphisms.respectsCells_iff_stable	RationalAbc/LocalEstimate/CellProjectors.lean	86
+project-11	P.M55470	13	w439130.w873140.w671544	def	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.samplesWithIndexIn	RationalAbc/LocalEstimate/TraceCells.lean	27
+project-11	P.M55470	17	w439130.w873140.w813108	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.exists_nat_index	RationalAbc/LocalEstimate/TraceCells.lean	31
+project-11	P.M55470	28	w439130.w873140.w980039	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.projection_preserves_pair	RationalAbc/LocalEstimate/TraceCells.lean	42
+project-11	P.M55470	34	w439130.w873140.w949714	def	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.traceProjection	RationalAbc/LocalEstimate/TraceCells.lean	48
+project-11	P.M55470	37	w439130.w873140.w794420	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.traceProjection_image	RationalAbc/LocalEstimate/TraceCells.lean	51
+project-11	P.M55470	47	w439130.w873140.w248439	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.trace_stable	RationalAbc/LocalEstimate/TraceCells.lean	61
+project-11	P.M55470	64	w439130.w873140.w150068	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.traceOfCellSets	RationalAbc/LocalEstimate/TraceCells.lean	78

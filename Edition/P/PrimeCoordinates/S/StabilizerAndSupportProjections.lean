@@ -98,7 +98,7 @@ theorem closed_convex_box_gram_superlevel {x y : W.M.F} (hN : InFixedPolar x) (h
   refine ⟨closed.inter (isClosed_le continuous_const cont), ?_, y, hy, le_rfl⟩
   intro w hw w' hw' t ht
   have mem := (cone.closed_convex_nonempty closed).convex w hw.1 w' hw'.1 t ht
-  have hTranslateInterp : x ⊞₂ hTranslateInterp w w' t = hTranslateInterp (x ⊞₂ w) (x ⊞₂ w') t := by
+  have hTranslateInterp : x ⊞₂ interp w w' t = interp (x ⊞₂ w) (x ⊞₂ w') t := by
     refine eq_geodesic_of_dist_le ht ?_ ?_
     · rw [dist_box_left_of_disjoint_steps hN hx hw.1 mem, dist_box_left_of_disjoint_steps hN hx hw.1 hw'.1, dist_left_geodesic w w' ht]
     · rw [dist_box_left_of_disjoint_steps hN hx mem hw'.1, dist_box_left_of_disjoint_steps hN hx hw.1 hw'.1, dist_geodesic_right w w' ht]

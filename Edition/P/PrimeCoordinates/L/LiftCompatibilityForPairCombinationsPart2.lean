@@ -110,7 +110,7 @@ private theorem Lift.box_eq_of_unit_det (hq : O.Lift ϱ γ q) (E₁ E₂ : Sampl
     exact right_ne_zero_of_mul hd)
   have hSmulImage := hE.pair_add_function_of_snd (m • ·)
   have hW : Uniform2 (pair2 (fun ω => (w : ZMod (p ^ (j + 1))) * E₂ ω) fun ω => E₁ ω + m • E₂ ω) :=
-    hSmulImage.swap.box_add_shear_eq_of_weight_invariance fun _ => Units.mulLeft w
+    hSmulImage.swap.shearMatrix fun _ => Units.mulLeft w
   have e₁ : F₁ = fun ω => ↑u * (E₁ ω + m • E₂ ω) := h₁.trans (funext fun ω => by
     rw [nsmul_eq_mul, hm]
     linear_combination (-(b * E₂ ω)) * u.mul_inv)

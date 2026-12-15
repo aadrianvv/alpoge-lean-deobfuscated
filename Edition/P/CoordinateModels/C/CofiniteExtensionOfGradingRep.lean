@@ -200,7 +200,7 @@ theorem extendedRep_valid : IsModularEmbedding m (logInner p γ γ) (S.extendedR
     · exact S.mod_cofinite ok hN hN'
   gram_fg_fg N N' hN hN' := by rw [S.extendedRep_of_fg hN, S.extendedRep_of_fg hN', S.gram_finiteBlock_eq_inf ok.pf hN hN']
   gram_fg_cofinite N C hN hC := S.gram_fg_cofinite ok hN hC
-  gram_cofinite C C' hC hC' := S.gram_cofinite ok hC hC'
+  gram_cofinite_cofinite C C' hC hC' := S.gram_cofinite ok hC hC'
 
 end Scheme2
 end AuxiliaryTheory.CoordinateModels

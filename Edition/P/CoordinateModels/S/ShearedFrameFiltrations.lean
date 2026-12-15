@@ -58,7 +58,7 @@ end ShearComplementarity
 
 namespace GaussianFiltrationData
 variable (d : GaussianFiltrationData ζ κ j E)
-def shearedGrading (β : σ) (z : ZMod (p ^ (j β + 1))) : GradingRep W.M := ((d.b.X β).importedPlaneHeightTheorem z).map (d.b.size2 β)
+def shearedGrading (β : σ) (z : ZMod (p ^ (j β + 1))) : GradingRep W.M := ((d.b.X β).slopeGrading z).map (d.b.size2 β)
 def secondGrading (β : σ) : GradingRep W.M := GradingRep.map (d.b.size2 β) ⟨_, _, second_line_hyp_opposite (d.b.X β)⟩
 structure RoundedOppositePair (C : MeasureLattice (logT σ) (W.M.Sub Unit)) : Prop where
   cell_up_fst : ∀ β a, C.cell {ω | a ≤ (ω β).1} = (d.shearedGrading β 0).up.step a
@@ -265,14 +265,14 @@ private theorem coord_sum_cells (β : σ) (a : ℝ) :
 
 theorem sheared_split_coord_sum_cell (β : σ) (w : ZMod (p ^ (j β + 1))) {F : Set (σ → ℝ)} (hF : MeasurableSet F) :
     (d.shearedGrading β w).IsCellSplit (d.C.cell (lowerUnit ⁻¹' F)) := by
-  have importedPlaneHeightTheorem : ∀ β', isTame (.span _ {basisVector 0} ⊔ .span _ {basisVector 1} : Condition p (j β')) := fun _ => (admissible_span_singleton _).sup2 (admissible_span_singleton _)
+  have hPairTameAtEverySlot : ∀ β', isTame (.span _ {basisVector 0} ⊔ .span _ {basisVector 1} : Condition p (j β')) := fun _ => (admissible_span_singleton _).sup2 (admissible_span_singleton _)
   have hHypInf : ∀ β', isTame (hyp 1 0 ⊓ hyp 1 1 : Condition p (j β')) := fun _ => (admissible_hyp 0).inf2 (admissible_hyp 1)
   refine (d.shearedGrading β w).of_equiv2.isCellSplit_family.cell_preimage_mem d.C measurable_coordSum (fun β' a => ?_) (fun β' a => ?_) hF
   · rw [(d.coord_sum_cells β' a).1]
     rcases eq_or_ne β β' with rfl | ne
-    · exact d.sheared_cancels_of_hyp_or_mem β w (importedPlaneHeightTheorem β) (.inr (Submodule.add_mem_sup (Submodule.mem_span_singleton_self _)
+    · exact d.sheared_cancels_of_hyp_or_mem β w (hPairTameAtEverySlot β) (.inr (Submodule.add_mem_sup (Submodule.mem_span_singleton_self _)
         (Submodule.smul_mem _ w (Submodule.mem_span_singleton_self _)))) a
-    · exact d.sheared_cancels_other_block ne w (importedPlaneHeightTheorem β') a
+    · exact d.sheared_cancels_other_block ne w (hPairTameAtEverySlot β') a
   · rw [(d.coord_sum_cells β' a).2]
     rcases eq_or_ne β β' with rfl | ne
     · exact d.sheared_cancels_of_hyp_or_mem β w (hHypInf β) (.inl inf_le_left) a

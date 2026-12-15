@@ -187,7 +187,7 @@ theorem S_le_scaled_coordinate_dist (X : EquivariantFiltrationPair a) (h : L.IsE
 omit [IsAlgClosed K] hM in
 private theorem IsExtremal.exists_weighted_realization (h : X.IsExtremal) : ∃ w : FrobeniusProjectiveFiltration p M, SharpDegreeWitness (Finset.univ.map (embed2 p))
     (fun v => X.coordinateSetoid (Function.invFun (embed2 p) v)) (norm2 (X.coordinateSetoid OnePoint.infty)) w :=
-  X.opposite_projective_coordinates.exists_weighted_realization three_le_card_projective_image (by rw [card_projective_image_sub_two, ← projectiveStarNorm_eq_norm, ← S_eq_projectiveStarNorm]; exact ((extremal_iff_S_eq X).1 h).ge)
+  X.opposite_projective_coordinates.exists_witness_of_norm_ge three_le_card_projective_image (by rw [card_projective_image_sub_two, ← projectiveStarNorm_eq_norm, ← S_eq_projectiveStarNorm]; exact ((extremal_iff_S_eq X).1 h).ge)
 theorem extremal_of_le_S (h : (p - 1) * norm2 (X.coordinateSetoid OnePoint.infty) ≤ X.S) : X.IsExtremal := le_antisymm (S_le_sub_one_mul_norm hM X) h
 theorem extremal_of_le_S_sq (h : (p - 1) ^ 2 * norm2 (X.coordinateSetoid OnePoint.infty) ^ 2 ≤ X.S ^ 2) : X.IsExtremal :=
   extremal_of_le_S hM (le_of_sq_le_sq (by rwa [mul_pow]) (normOf_nonneg _))

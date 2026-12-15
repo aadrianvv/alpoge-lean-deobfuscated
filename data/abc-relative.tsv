@@ -1,0 +1,12 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M68730	14	w439130.w873140.w337722	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.image_inf_le_image_preimage	RationalAbc/LocalEstimate/RelativeLower.lean	29
+project-11	P.M68730	19	w439130.w873140.w418289	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.length_sub_preimage_le_relative	RationalAbc/LocalEstimate/RelativeLower.lean	34
+project-11	P.M68730	32	w439130.w873140.w309904	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.lowerRelativeBound	RationalAbc/LocalEstimate/RelativeLower.lean	47
+project-11	P.M76110	14	w439130.w873140.w520281	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.atom_le_thresholdJoin	RationalAbc/LocalEstimate/RelativeUpper.lean	30
+project-11	P.M76110	32	w439130.w873140.w837784	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.thresholdJoin_all	RationalAbc/LocalEstimate/RelativeUpper.lean	48
+project-11	P.M76110	45	w439130.w873140.w080531	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.image_le_of_block_support	RationalAbc/LocalEstimate/RelativeUpper.lean	61
+project-11	P.M76110	67	w439130.w873140.w766450	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.image_le_of_weight_shift	RationalAbc/LocalEstimate/RelativeUpper.lean	83
+project-11	P.M76110	88	w439130.w873140.w843908	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.gridWeight_indicator	RationalAbc/LocalEstimate/RelativeUpper.lean	104
+project-11	P.M76110	93	w439130.w873140.w792762	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.coordinateWeight_nonneg	RationalAbc/LocalEstimate/RelativeUpper.lean	109
+project-11	P.M76110	97	w439130.w873140.w005429	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.gridWeight_one_nonneg	RationalAbc/LocalEstimate/RelativeUpper.lean	113
+project-11	P.M76110	104	w439130.w873140.w468892	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.upperRelativeBound	RationalAbc/LocalEstimate/RelativeUpper.lean	120

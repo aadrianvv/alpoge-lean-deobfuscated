@@ -1,0 +1,10 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M77216	16	w439130.w873140.w816255	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.closedWeight_le_open	RationalAbc/LocalEstimate/CombineLocalBounds.lean	34
+project-11	P.M77216	20	w439130.w873140.w376082	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.openWeight_mono	RationalAbc/LocalEstimate/CombineLocalBounds.lean	38
+project-11	P.M77216	24	w439130.w873140.w592518	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.vanishing_antitone	RationalAbc/LocalEstimate/CombineLocalBounds.lean	42
+project-11	P.M77216	29	w439130.w873140.w417832	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.evaluation_mod_prime_power	RationalAbc/LocalEstimate/CombineLocalBounds.lean	47
+project-11	P.M77216	35	w439130.w873140.w344028	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.constraint_le_weightBelow	RationalAbc/LocalEstimate/CombineLocalBounds.lean	56
+project-11	P.M77216	46	w439130.w873140.w315453	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.map_threshold_join	RationalAbc/LocalEstimate/CombineLocalBounds.lean	74
+project-11	P.M77216	56	w439130.w873140.w139220	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.mapped_word_admissible	RationalAbc/LocalEstimate/CombineLocalBounds.lean	84
+project-11	P.M77216	71	w439130.w873140.w671823	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.word_value_eq_level_eval	RationalAbc/LocalEstimate/CombineLocalBounds.lean	99
+project-11	P.M77216	86	w439130.w873140.w081014	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.combineLocalBounds	RationalAbc/LocalEstimate/CombineLocalBounds.lean	114

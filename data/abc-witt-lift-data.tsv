@@ -1,0 +1,13 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M62496	12	w357961.w560388.w846893.w088082	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.coordinateDepth	RationalAbc/LocalEstimate/WittLiftData.lean	34
+project-11	P.M62496	14	w357961.w560388.w846893.w935783	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.dualIndexWeight	RationalAbc/LocalEstimate/GeometryModel.lean	345
+project-11	P.M62496	16	w357961.w560388.w846893.v818239	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.levelMoment	RationalAbc/LocalEstimate/WittLiftData.lean	36
+project-11	P.M62496	20	w357961.w560388.w846893.w582451	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.dualWeightLE	RationalAbc/LocalEstimate/GeometryModel.lean	348
+project-11	P.M62496	21	w357961.w560388.w846893.w679824	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.dualWeightLT	RationalAbc/LocalEstimate/GeometryModel.lean	349
+project-11	P.M62496	22	w357961.w560388.w846893.w807993	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.dualWeightGE	RationalAbc/LocalEstimate/GeometryModel.lean	350
+project-11	P.M62496	27	w357961.w560388.w846893.val	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.operatorValue	RationalAbc/LocalEstimate/WittLiftData.lean	40
+project-11	P.M62496	30	w357961.w560388.w846893.w710721	structure	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.OperatorRepresentation	RationalAbc/LocalEstimate/WittLiftData.lean	43
+project-11	P.M62496	37	w357961.w560388.w846893.w189907	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.operatorDegreeSpan	RationalAbc/LocalEstimate/WittLiftData.lean	50
+project-11	P.M62496	41	w357961.w560388.w846893.w406730	def	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.scaledDegreeSpan	RationalAbc/LocalEstimate/WittLiftData.lean	54
+project-11	P.M62496	45	w357961.w560388.w846893.v411299	structure	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.WittDualityData	RationalAbc/LocalEstimate/GeometryModel.lean	356
+project-11	P.M62496	56	w357961.w560388.w846893.Lift	structure	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.WittCoordinates.OperatorLift	RationalAbc/LocalEstimate/WittLiftData.lean	59

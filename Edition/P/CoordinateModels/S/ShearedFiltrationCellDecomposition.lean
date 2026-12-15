@@ -70,7 +70,7 @@ end ShearComplementarity
 
 namespace GaussianFiltrationData
 variable (d : GaussianFiltrationData ζ κ j E)
-def shearedGrading (β : σ) (z : ZMod (p ^ (j β + 1))) : GradingRep W.M := ((d.b.X β).importedPlaneHeightTheorem z).map (d.b.size2 β)
+def shearedGrading (β : σ) (z : ZMod (p ^ (j β + 1))) : GradingRep W.M := ((d.b.X β).slopeGrading z).map (d.b.size2 β)
 def secondGrading (β : σ) : GradingRep W.M := GradingRep.map (d.b.size2 β) ⟨_, _, second_line_hyp_opposite (d.b.X β)⟩
 structure RoundedOppositePair (C : MeasureLattice (logT σ) (W.M.Sub Unit)) : Prop where
   cell_up_fst : ∀ β a, C.cell {ω | a ≤ (ω β).1} = (d.shearedGrading β 0).up.step a
@@ -83,7 +83,7 @@ private abbrev Z (β : σ) (N : Condition p (j β)) : W.M.F := mapFilt (d.b.size
 
 private theorem sheared_grading_up (β : σ) (w : ZMod (p ^ (j β + 1))) :
     (d.shearedGrading β w).up = d.Z β (.span _ {basisVector 0 + w • basisVector 1}) := by
-  change mapFilt (d.b.size2 β) ((d.b.X β).importedPlaneHeightTheorem w).up = _
+  change mapFilt (d.b.size2 β) ((d.b.X β).slopeGrading w).up = _
   rw [TorusOrbits.slope_grading_up, linePoint_full]
 private theorem sheared_grading_zero_up (β : σ) : (d.shearedGrading β 0).up = d.Z β (.span _ {basisVector 0}) := by
   simp [sheared_grading_up]

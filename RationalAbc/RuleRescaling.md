@@ -10,12 +10,14 @@ The local estimate uses the same bound $L(n,m)$ for its lower threshold on $J$ a
 
 ## Two estimates must use the same lengths
 
-[The interface](RuleRescaling.lean#L154-L191) groups the source data $W,\zeta,X$ and the two conditions on $\zeta,X$ into one witness. The witness determines a length function for every choice of integer representatives. Its construction remains open here.
+[The interface](RuleRescaling.lean#L154-L191) groups the source data $W,\zeta,X$ and the two conditions on $\zeta,X$ into one witness. The witness determines a length function for every choice of integer representatives. The [sampled model](LocalEstimate/LengthBridge.lean#L98-L114) makes this choice explicit.
 
-* **Length estimate**, P.M67108 lines 54–61. Given the depths and $n,c,E$, choose $s$ before the prime and the scale. The bounds include $1/F\le s.N\le1$. Every admissible witness at $\sigma\ge m$ and $\sigma^3\le p$ must supply the length bounds after rescaling. P.M02305 lines 28–31 assemble the source proof from the local arithmetic estimates.
+* **Length estimate**, P.M67108 lines 54–61. Given the depths and $n,c,E$, choose $s$ before the prime and the scale. The bounds include $1/F\le s.N\le1$. Every admissible witness at $\sigma\ge m$ and $\sigma^3\le p$ must supply the length bounds after rescaling. The [local proof](LocalEstimate/LocalEstimateProof.lean#L54) supplies all 24 inputs of P.M02305. Its [length bound](LocalEstimate/LengthBridge.lean#L116) holds for each supplied witness.
 * **Raw rule estimate**, P.M67108 lines 69–76 and 86–87. For each nonzero $M$ of allowed height choose $q\le 2J^{10}$ avoiding $M$. For each admissible datum choose $p$ avoiding $qM$, the scale $\sigma$, and a witness **before** the representatives $y'$ are specified. The same witness must yield the raw rule inequalities for all compatible $y'$.
 
-The witness type in this translation is abstract. The two inputs share its length function, so they cannot choose unrelated lengths after seeing $y'$. The comparison checks the resulting original uniform conclusion and the rescaling calculation. It does not identify the abstract witness with the source arithmetic model.
+The distinction is the order of the quantifiers. A length estimate says what follows **for each** witness. It cannot prove **there exists** a witness. In particular it would be true for an empty witness type. The raw rule estimate has to choose the prime, the data and compatible representatives so that the inequalities hold together.
+
+A [witness](LocalEstimate/LengthBridge.lean#L98-L104) includes a valued space, a residue family, sampled labels, uniformity and the [sampling hypothesis](LocalEstimate/LocalComparison.lean). This hypothesis supplies Gaussian data for admissible labels and eventual grid approximations at odd primes. The [comparison of word evaluations](LocalEstimate/LengthBridge.lean#L25-L94) preserves the polynomial constraints and the number of leaves. Thus both bounds use the same length function even when the integer representatives change.
 
 ## Rescale the rule first
 

@@ -72,7 +72,7 @@ private theorem ceil_N_lt_add_one : (S.sizeCeiling : ℝ) < S.P.N + 1 := Nat.cei
 
 private theorem eight_le_N : 8 ≤ S.P.N := by
   have h₁ := S.eight_le_delta
-  have h₂ := S.ok.epsilon_le_one_div_hundred
+  have h₂ := S.ok.scaled_card_mul_epsilon_le_one
   have h₃ := S.ok.ε_pos
   have h₄ : (0 : ℝ) ≤ Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε := by positivity
   rw [S.ok.delta_eq_eps_mul_N] at h₁
@@ -103,7 +103,7 @@ private theorem measure_region_y_le_bound : (coordinateFamily (coordLevel dep) S
   have flat := S.ok.hBoxMeasLo G measurableSet_Icc fun x hx β => ⟨hx.1 β, by linarith [hx.2 β]⟩
   rw [hVolumeG] at flat
   have pos : 0 ≤ S.P.r * (3 * S.P.N) ^ Fintype.card (WittPolynomials.CoordIndex dep) := by have := S.ok.r_pos; positivity
-  have small : 10 * Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε ≤ 1 := by nlinarith [S.ok.epsilon_le_one_div_hundred, S.ok.ε_pos]
+  have small : 10 * Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε ≤ 1 := by nlinarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos]
   refine (measureReal_mono sub).trans ?_
   nlinarith [(abs_le.1 flat).2, mul_le_mul_of_nonneg_right small pos]
 

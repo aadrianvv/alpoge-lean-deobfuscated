@@ -1,0 +1,26 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M78890	12	w357961.w383932	theorem	RationalAbcReading.LocalGeometry.LinearSystems.le_measureReal_Ici_of_lt	RationalAbc/LocalEstimate/GaussianCombinations.lean	37
+project-11	P.M78890	25	w357961.w165012	theorem	RationalAbcReading.LocalGeometry.LinearSystems.measure_ext_of_tail_sandwich	RationalAbc/LocalEstimate/GaussianCombinations.lean	50
+project-11	P.M78890	31	w357961.w863170	theorem	RationalAbcReading.LocalGeometry.LinearSystems.map_eq_of_mgf	RationalAbc/LocalEstimate/GaussianCombinations.lean	56
+project-11	P.M78890	38	w357961.w953428	def	RationalAbcReading.LocalGeometry.LinearSystems.pairMGF	RationalAbc/LocalEstimate/GaussianCombinations.lean	63
+project-11	P.M78890	40	w357961.w774012	def	RationalAbcReading.LocalGeometry.LinearSystems.HasExponentialMoments	RationalAbc/LocalEstimate/GaussianCombinations.lean	65
+project-11	P.M78890	42	w357961.w536217	theorem	RationalAbcReading.LocalGeometry.LinearSystems.hasExponentialMoments_of_marginals	RationalAbc/LocalEstimate/GaussianCombinations.lean	67
+project-11	P.M78890	50	w357961.w774012.w578876	theorem	RationalAbcReading.LocalGeometry.LinearSystems.HasExponentialMoments.analyticOnNhd_pairMGF_line	RationalAbc/LocalEstimate/GaussianCombinations.lean	75
+project-11	P.M78890	67	w357961.w613506	theorem	RationalAbcReading.LocalGeometry.LinearSystems.pairMGF_eq_of_positive_quadrant	RationalAbc/LocalEstimate/GaussianCombinations.lean	92
+project-11	P.M78890	75	w357961.w551483	theorem	RationalAbcReading.LocalGeometry.LinearSystems.measure_ext_of_pairMGF_pos	RationalAbc/LocalEstimate/GaussianCombinations.lean	100
+project-11	P.M78890	88	w357961.w010032	def	RationalAbcReading.LocalGeometry.LinearSystems.triangularGaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	113
+project-11	P.M78890	91	w357961.<anonymous:91>	theorem instance	RationalAbcReading.LocalGeometry.LinearSystems.instTriangularGaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	116
+project-11	P.M78890	94	w357961.w688907	theorem	RationalAbcReading.LocalGeometry.LinearSystems.integral_exp_mul_standardGaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	119
+project-11	P.M78890	97	w357961.w135658	theorem	RationalAbcReading.LocalGeometry.LinearSystems.exp_triangular	RationalAbc/LocalEstimate/GaussianCombinations.lean	122
+project-11	P.M78890	101	w357961.w709638	theorem	RationalAbcReading.LocalGeometry.LinearSystems.hasExponentialMoments_triangularGaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	126
+project-11	P.M78890	106	w357961.w921586	theorem	RationalAbcReading.LocalGeometry.LinearSystems.pairMGF_triangularGaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	131
+project-11	P.M01807	11	w357961.w560388.v878938.w404325	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.integral_sq_gaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	147
+project-11	P.M01807	16	w357961.w560388.v878938.w144996	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.gaussian_map_scale	RationalAbc/LocalEstimate/GaussianCombinations.lean	152
+project-11	P.M01807	27	w357961.w560388.v878938.v554432	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.memLp_of_gaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	163
+project-11	P.M01807	32	w357961.w560388.v878938.w691042	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.integral_sq_of_gaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	168
+project-11	P.M01807	35	w357961.w560388.v878938.w413691	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.integrable_exp_mul_of_gaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	171
+project-11	P.M01807	40	w357961.w560388.v878938.v300845	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.integral_exp_of_gaussian	RationalAbc/LocalEstimate/GaussianCombinations.lean	176
+project-11	P.M01807	47	w357961.w560388.v878938.w950330	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.integral_sq_sum	RationalAbc/LocalEstimate/GaussianCombinations.lean	183
+project-11	P.M01807	58	w357961.w560388.v878938.w821310	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.gaussian_pair_of_nonnegative	RationalAbc/LocalEstimate/GaussianCombinations.lean	194
+project-11	P.M01807	106	w357961.w560388.v878938.w776436	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.exists_gaussian_of_nonnegative	RationalAbc/LocalEstimate/GaussianCombinations.lean	242
+project-11	P.M01807	126	w357961.w560388.v878938.w946560	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianLaws.gaussian_linear_combination	RationalAbc/LocalEstimate/GaussianCombinations.lean	262

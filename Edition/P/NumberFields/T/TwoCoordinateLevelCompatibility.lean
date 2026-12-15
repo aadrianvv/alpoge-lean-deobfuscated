@@ -44,7 +44,7 @@ def WittProductLineApproximation {D : WeightedSupportSystem W} (S : Scheme2 D) (
     (∀ N, isTame N → FiniteRankModel.mapFiltration φ (hφ Unit) (X.ζ N) = S.extendedRep (indicatorWeight U) lam ι N) → ∀ z : ResidueClosureWittVectors p, ∃ c : ℝ,
         ∀ᶠ D in atTop,
       ∀ x : ResidueClosureWittVectors p, (WittVector.frobenius)^[D + o] x = z →
-        ControlledApprox (unitAction2 (wittTorusProduct (fun y => (X.importedPlaneHeightTheorem y).map hφ) D x) • ((X.importedPlaneHeightTheorem 0).map hφ).up)
+        ControlledApprox (unitAction2 (wittTorusProduct (fun y => (X.slopeGrading y).map hφ) D x) • ((X.slopeGrading 0).map hφ).up)
           (ξ (shearedPair (coordForm ι (basisVector 0 : LevelVector p o)) (coordForm ι (basisVector 1 : LevelVector p o)) 0) (pairRow z)
               (Pi.single ((), Fin.last o) 1))
           (c / (p : ℝ) ^ D)

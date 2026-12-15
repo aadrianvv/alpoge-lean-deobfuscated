@@ -1,0 +1,8 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M83693	15	w357961.w860702.w728865	theorem	RationalAbcReading.LocalGeometry.LinearSystems.QuotientMetric.shiftedRelativeIntegral_le_add	RationalAbc/LocalEstimate/QuotientMetric.lean	35
+project-11	P.M83693	41	w357961.w860702.w655465	theorem	RationalAbcReading.LocalGeometry.LinearSystems.QuotientMetric.integral_le_add	RationalAbc/LocalEstimate/QuotientMetric.lean	62
+project-11	P.M83693	54	w357961.w860702.w214442	theorem	RationalAbcReading.LocalGeometry.LinearSystems.QuotientMetric.dist_sq_eq_both_integrals	RationalAbc/LocalEstimate/QuotientMetric.lean	76
+project-11	P.M83693	61	w357961.w860702.w160574	theorem	RationalAbcReading.LocalGeometry.LinearSystems.QuotientMetric.dist_sq_le_of_relative_bounds	RationalAbc/LocalEstimate/QuotientMetric.lean	84
+project-11	P.M83693	68	w357961.w860702.w586418	theorem	RationalAbcReading.LocalGeometry.LinearSystems.QuotientMetric.relative_le_quotient_add	RationalAbc/LocalEstimate/QuotientMetric.lean	93
+project-11	P.M83693	81	w357961.w860702.w137764	theorem	RationalAbcReading.LocalGeometry.LinearSystems.QuotientMetric.dist_le_quotient_add	RationalAbc/LocalEstimate/QuotientMetric.lean	108
+project-11	P.M83693	105	w357961.w860702.w169560	theorem	RationalAbcReading.LocalGeometry.LinearSystems.QuotientMetric.box_defect_sq_le	RationalAbc/LocalEstimate/QuotientMetric.lean	135

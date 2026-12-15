@@ -1,0 +1,5 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M75652	14	w439130.w873140.v410400	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.card_degreeBox	RationalAbc/LocalEstimate/UniformGrid.lean	29
+project-11	P.M75652	19	w439130.w873140.w094161	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.card_degreeBox_pos	RationalAbc/LocalEstimate/UniformGrid.lean	34
+project-11	P.M75652	22	w439130.w873140.w841902	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.project_preserves_stable	RationalAbc/LocalEstimate/UniformGrid.lean	37
+project-11	P.M75652	34	w439130.w873140.w298438	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.uniformFiniteGridLift	RationalAbc/LocalEstimate/UniformGrid.lean	49

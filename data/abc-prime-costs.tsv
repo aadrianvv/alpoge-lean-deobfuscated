@@ -1,0 +1,11 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M22911	12	w403962.w683092.w892853	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.log_factorization	RationalAbc/LocalEstimate/PrimeCosts.lean	113
+project-11	P.M22911	20	w403962.w683092.w582265	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.weighted_sum_mono	RationalAbc/LocalEstimate/PrimeCosts.lean	121
+project-11	P.M22911	24	w403962.w683092.w696349	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.scaled_exponent_nonneg	RationalAbc/LocalEstimate/PrimeCosts.lean	125
+project-11	P.M22911	28	w403962.w683092.w574378	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.cost_bound	RationalAbc/LocalEstimate/PrimeCosts.lean	129
+project-11	P.M22911	36	w403962.w683092.w210938	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.cost_triangle	RationalAbc/LocalEstimate/PrimeCosts.lean	137
+project-11	P.M87996	15	w403962.w620020.w634788	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.sum_le_away	RationalAbc/LocalEstimate/PrimeCosts.lean	144
+project-11	P.M87996	25	w403962.w620020.w166451	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.notMem_support	RationalAbc/LocalEstimate/PrimeCosts.lean	154
+project-11	P.M87996	28	w403962.w620020.w780119	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.cost_error_le_sum	RationalAbc/LocalEstimate/PrimeCosts.lean	157
+project-11	P.M87996	37	w403962.w620020.w082030	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.potential_lattice	RationalAbc/LocalEstimate/PrimeCosts.lean	166
+project-11	P.M87996	46	w403962.w620020.w738696	theorem	RationalAbcReading.LocalGeometry.PrimeCosts.integer_costs	RationalAbc/LocalEstimate/PrimeCosts.lean	175

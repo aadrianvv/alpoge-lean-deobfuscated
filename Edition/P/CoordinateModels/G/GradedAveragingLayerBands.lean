@@ -41,7 +41,7 @@ theorem one_le_level_weight (β : WittPolynomials.CoordIndex dep) : 1 ≤ clippe
   one_le_pow₀ (by exact_mod_cast S.hp.out.one_lt.le)
 
 theorem hundred_card_eps_add_le_one : 100 * Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε + 100 * S.P.ε ≤ 1 := by
-  linarith [S.ok.epsilon_le_one_div_hundred]
+  linarith [S.ok.scaled_card_mul_epsilon_le_one]
 
 theorem card_mul_epsilon_nonneg : 0 ≤ Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε := by
   have := S.ok.ε_pos; positivity

@@ -79,7 +79,7 @@ theorem lt_roundedWeight_add_two (p : ℕ) (ω : ℝ≥0) (e : ℕ) : (p : ℝ) 
   push_cast at h ⊢
   linarith
 
--- Project 11 · P.M21198 · lines 36–48
+-- Project 11 · P.M21198 · lines 36–48 and P.M54024 · lines 47, 97–99
 theorem scale_pos (e : ℕ) : (0 : ℝ) < (p : ℝ) ^ e := pow_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) e
 
 theorem tendsto_div_scale (c : ℝ) : Tendsto (fun e : ℕ => c / (p : ℝ) ^ e) atTop (𝓝 0) :=

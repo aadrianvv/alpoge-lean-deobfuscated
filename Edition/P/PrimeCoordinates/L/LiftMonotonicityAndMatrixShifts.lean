@@ -97,8 +97,8 @@ private theorem Lift.box_invariant_upper_right_mod_zero (hq : O.Lift ϱ γ q) {E
   · simpa [linearCombination_fin_two] using hE
   · simp only [Fin.forall_fin_two, Matrix.updateRow_self, Matrix.updateRow_ne zero_ne_one,
       Matrix.updateRow_ne one_ne_zero, smul]
-    refine fun g => ⟨fun β ⟨u, e⟩ => ⟨u.box_add_shear_eq_of_weight_invariance fun _ => β.mulLeft, ?_⟩,
-      fun β ⟨u, e⟩ => ⟨(u.swap.box_add_shear_eq_of_weight_invariance fun _ => β.mulLeft).swap, ?_⟩⟩
+    refine fun g => ⟨fun β ⟨u, e⟩ => ⟨u.shearMatrix fun _ => β.mulLeft, ?_⟩,
+      fun β ⟨u, e⟩ => ⟨(u.swap.shearMatrix fun _ => β.mulLeft).swap, ?_⟩⟩
     · rw [hq.scaleParameter h hG β u.toPaired, e]
     · rw [← e]
       exact congrArg _ (hy.scaleParameter h hG β u.snd)

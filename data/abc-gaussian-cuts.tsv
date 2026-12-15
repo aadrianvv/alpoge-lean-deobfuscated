@@ -1,0 +1,7 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M72871	15	w403962.w683092.w965462	theorem	RationalAbcReading.LocalGeometry.GaussianCuts.gaussian_interval_bound	RationalAbc/LocalEstimate/GaussianCuts.lean	68
+project-11	P.M72871	28	w403962.w683092.w033803	theorem	RationalAbcReading.LocalGeometry.GaussianCuts.tail_difference_of_le	RationalAbc/LocalEstimate/GaussianCuts.lean	81
+project-11	P.M72871	48	w403962.w683092.w628358	theorem	RationalAbcReading.LocalGeometry.GaussianCuts.tail_lipschitz	RationalAbc/LocalEstimate/GaussianCuts.lean	101
+project-11	P.M72871	56	w403962.w683092.w057476	theorem	RationalAbcReading.LocalGeometry.GaussianCuts.gaussian_step	RationalAbc/LocalEstimate/GaussianCuts.lean	109
+project-11	P.M72871	67	w403962.w683092.w272364	theorem	RationalAbcReading.LocalGeometry.GaussianCuts.gaussian_cut_bound	RationalAbc/LocalEstimate/GaussianCuts.lean	120
+project-11	P.M72871	94	w403962.w683092.w536628	theorem	RationalAbcReading.LocalGeometry.GaussianCuts.reduced_cut_bound	RationalAbc/LocalEstimate/GaussianCuts.lean	149

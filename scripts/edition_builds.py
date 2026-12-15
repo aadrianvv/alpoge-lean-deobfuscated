@@ -8,8 +8,10 @@ import subprocess
 
 from edition import Library, ROOT, require
 import routes
+from update_progress import bar
 
 RECORDS = ROOT / "data/edition-builds.tsv"
+BUILD_BAR = ROOT / ".github/edition-progress.svg"
 CONFIG = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
 
 
@@ -63,7 +65,8 @@ def current(library, graph, records):
 
 def summary(count, total):
     return (f"**Lean builds** · [{count:,} of {total:,} library modules]"
-            "(Edition/README.md#lean-build-records) compiled with their renamed imports.")
+            f"(Edition/README.md#lean-build-records) compiled with their renamed imports ({count / total:.2%}). "
+            "[See each proof](Edition/STATUS.md#proofs)")
 
 
 def check(library, graph, readme):
@@ -72,10 +75,13 @@ def check(library, graph, readme):
     stale = records.keys() - valid.keys()
     require(not stale, f"{len(stale)} stale builds. Run python3 scripts/edition_builds.py --prune")
     require(summary(len(records), len(library.by_name)) in readme, "Refresh Lean build count in README.md")
+    require(BUILD_BAR.read_text() == bar(len(records), len(library.by_name), "reading modules compiled"),
+            "Refresh the build progress bar with python3 scripts/edition_builds.py --prune")
     return len(records)
 
 
-def save(records, total):
+def save(records, library, graph, sizes):
+    total = len(library.by_name)
     file = ROOT / "README.md"
     text, matches = re.subn(r"^\*\*Lean builds\*\* · .+$", summary(len(records), total),
                             file.read_text(encoding="utf-8"), flags=re.M)
@@ -85,6 +91,8 @@ def save(records, total):
         writer.writerow(("module", "inputs_sha256"))
         writer.writerows(sorted(records.items()))
     file.write_text(text, encoding="utf-8")
+    BUILD_BAR.write_text(bar(len(records), total, "reading modules compiled"), encoding="utf-8")
+    routes.STATUS.write_text(routes.status(library, graph, sizes, records), encoding="utf-8")
 
 
 def main():
@@ -94,7 +102,7 @@ def main():
     action.add_argument("--build", nargs="+", metavar="MODULE", help="build and record reading modules")
     args = parser.parse_args()
     library = Library()
-    graph, _ = routes.inputs()
+    graph, sizes = routes.inputs()
     valid = current(library, graph, read())
     if args.build:
         unknown = set(args.build) - library.by_name.keys()
@@ -105,7 +113,7 @@ def main():
         subprocess.run(["lake", "build", *("+" + name for name in args.build)], cwd=ROOT, check=True)
         require(before == fingerprints(library, graph, args.build), "Build inputs changed. Run the build again.")
         valid.update(before)
-    save(valid, len(library.by_name))
+    save(valid, library, graph, sizes)
     print(summary(len(valid), len(library.by_name)))
 
 

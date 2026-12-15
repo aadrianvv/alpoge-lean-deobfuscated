@@ -115,7 +115,7 @@ variable {K : Type} [Field K] {M : ValuedSpace.{0} K}
 structure GridProjections (M : ValuedSpace.{0} K) (ι : Type) where
   π : ι →₀ M.toSubmoduleModel.endomorphismAlgebra
   idem : ∀ i, π i * π i = π i
-  trace_zero_on_real_span : ∀ i i', i ≠ i' → π i * π i' = 0
+  orthogonal : ∀ i i', i ≠ i' → π i * π i' = 0
   total : π.sum (fun _ f => f) = 1
 
 namespace GridProjections

@@ -42,12 +42,12 @@ theorem one_le_prime_pow (β : WittPolynomials.CoordIndex dep) : (1 : ℝ) ≤ (
   one_le_pow₀ (Nat.one_le_cast.2 S.hp.out.pos)
 
 theorem epsilon_le_one : S.P.ε ≤ 1 := by
-  have h := S.ok.epsilon_le_one_div_hundred
+  have h := S.ok.scaled_card_mul_epsilon_le_one
   have hb : (0 : ℝ) ≤ Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε := mul_nonneg (Nat.cast_nonneg _) S.ok.ε_pos.le
   nlinarith [S.ok.ε_pos]
 
 theorem card_mul_epsilon_le_hundredth : Fintype.card (WittPolynomials.CoordIndex dep) * S.P.ε ≤ 1 / 100 := by
-  nlinarith [S.ok.epsilon_le_one_div_hundred, S.ok.ε_pos]
+  nlinarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos]
 
 theorem base_volume_mass_le_two_rel : S.P.r * volume.real (simplex (WittPolynomials.CoordIndex dep) S.P.N) ≤
     2 * S.X.relativeMass S.P := by

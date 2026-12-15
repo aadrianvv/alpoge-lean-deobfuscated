@@ -5,11 +5,11 @@ import Mathlib.Topology.MetricSpace.Lipschitz
 /-!
 # Geodesic rays and Busemann functions in metric cones
 
-Reading edition of MIT Project 11.
+Reading edition of Alpöge–Anonymous–Claude, project 11.
 
-The Busemann function uses the distance normalization. The squared-distance
-functional of the original source agrees with the negative Busemann
-function times the speed on every constant-speed geodesic ray.
+P.M08252 defines the ray and the squared-distance limit. We introduce
+the distance-normalized Busemann function here and show that the limit
+on a geodesic ray is its negative multiplied by the speed.
 
 For a nonzero radial direction, the Busemann function is the negative
 polar pairing divided by the radial norm.
@@ -31,7 +31,7 @@ variable {X : Type*} [MetricSpace X]
 def IsGeodesicRay (γ : ℝ≥0 → X) (c : ℝ) : Prop :=
   ∀ s t : ℝ≥0, dist (γ s) (γ t) = c * |(s : ℝ) - t|
 
--- Project 11 · P.M08252 · lines 36–37
+-- Auxiliary normalization for Project 11 · P.M08252 · lines 36–37
 /-- The Busemann function in the distance normalization. -/
 def busemann (γ : ℝ≥0 → X) (c : ℝ) (n : X) : ℝ :=
   sInf (Set.range fun t : ℝ≥0 => dist (γ t) n - c * (t : ℝ))
@@ -40,19 +40,19 @@ variable {γ : ℝ≥0 → X} {c : ℝ}
 
 namespace IsGeodesicRay
 
--- Project 11 · P.M08252 · lines 35–35
+-- Derived from Project 11 · P.M08252 · lines 35–35
 theorem dist_zero (h : IsGeodesicRay γ c) (t : ℝ≥0) :
     dist (γ 0) (γ t) = c * (t : ℝ) := by
   have ht : (0 : ℝ) ≤ (t : ℝ) := t.property
   rw [h 0 t, NNReal.coe_zero, zero_sub, abs_neg, abs_of_nonneg ht]
 
--- Project 11 · P.M08252 · lines 35–35
+-- Derived from Project 11 · P.M08252 · lines 35–35
 theorem speed_nonneg (h : IsGeodesicRay γ c) : 0 ≤ c := by
   have hd : 0 ≤ dist (γ 0) (γ 1) := dist_nonneg
   rw [h.dist_zero, NNReal.coe_one, mul_one] at hd
   exact hd
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 /-- The triangle inequality makes the normalized distance antitone. -/
 theorem antitone (h : IsGeodesicRay γ c) (n : X) :
     Antitone (fun t : ℝ≥0 => dist (γ t) n - c * (t : ℝ)) := by
@@ -66,7 +66,7 @@ theorem antitone (h : IsGeodesicRay γ c) (n : X) :
       sub_le_sub_right hd _
     _ = dist (γ s) n - c * (s : ℝ) := by ring
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 /-- The distance from the initial point gives a uniform lower bound. -/
 theorem lower_bound (h : IsGeodesicRay γ c) (n : X) (t : ℝ≥0) :
     -dist (γ 0) n ≤ dist (γ t) n - c * (t : ℝ) := by
@@ -79,19 +79,19 @@ theorem lower_bound (h : IsGeodesicRay γ c) (n : X) (t : ℝ≥0) :
       add_le_add le_rfl hd
     _ = dist (γ t) n := by ring
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 theorem bddBelow (h : IsGeodesicRay γ c) (n : X) :
     BddBelow (Set.range fun t : ℝ≥0 => dist (γ t) n - c * (t : ℝ)) := by
   refine ⟨-dist (γ 0) n, ?_⟩
   rintro _ ⟨t, rfl⟩
   exact h.lower_bound n t
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 theorem busemann_le (h : IsGeodesicRay γ c) (n : X) (t : ℝ≥0) :
     busemann γ c n ≤ dist (γ t) n - c * (t : ℝ) :=
   csInf_le (h.bddBelow n) ⟨t, rfl⟩
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 theorem neg_dist_le_busemann (h : IsGeodesicRay γ c) (n : X) :
     -dist (γ 0) n ≤ busemann γ c n := by
   unfold busemann
@@ -99,12 +99,12 @@ theorem neg_dist_le_busemann (h : IsGeodesicRay γ c) (n : X) :
   rintro _ ⟨t, rfl⟩
   exact h.lower_bound n t
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 theorem busemann_le_dist (h : IsGeodesicRay γ c) (n : X) :
     busemann γ c n ≤ dist (γ 0) n := by
   simpa using h.busemann_le n 0
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 /-- The normalized distances converge to their infimum. -/
 theorem tendsto_busemann (h : IsGeodesicRay γ c) (n : X) :
     Tendsto (fun t : ℝ≥0 => dist (γ t) n - c * (t : ℝ))
@@ -125,7 +125,7 @@ theorem tendsto_busemann (h : IsGeodesicRay γ c) (n : X) :
     filter_upwards [eventually_ge_atTop t] with s hs
     exact lt_of_le_of_lt (h.antitone n hs) ht
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 theorem busemann_sub_le_dist (h : IsGeodesicRay γ c) (n m : X) :
     busemann γ c n - busemann γ c m ≤ dist n m := by
   rw [sub_le_iff_le_add, add_comm]
@@ -144,14 +144,14 @@ theorem busemann_sub_le_dist (h : IsGeodesicRay γ c) (n m : X) :
       _ = dist (γ t) m - c * (t : ℝ) := by ring
   exact sub_le_iff_le_add.mp hbound
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 theorem abs_busemann_sub_le_dist (h : IsGeodesicRay γ c) (n m : X) :
     |busemann γ c n - busemann γ c m| ≤ dist n m := by
   apply abs_sub_le_iff.mpr
   exact ⟨h.busemann_sub_le_dist n m,
     by simpa only [dist_comm m n] using h.busemann_sub_le_dist m n⟩
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 /-- The Busemann function is 1-Lipschitz in its spatial argument. -/
 theorem lipschitzWith_busemann (h : IsGeodesicRay γ c) :
     LipschitzWith 1 (busemann γ c) := by
@@ -160,7 +160,7 @@ theorem lipschitzWith_busemann (h : IsGeodesicRay γ c) :
   simpa only [Real.dist_eq, NNReal.coe_one, one_mul] using
     h.abs_busemann_sub_le_dist n m
 
--- Project 11 · P.M08252 · lines 35–37
+-- Derived from Project 11 · P.M08252 · lines 35–37
 /-- The Busemann function vanishes at the initial point. -/
 theorem busemann_zero (h : IsGeodesicRay γ c) :
     busemann γ c (γ 0) = 0 := by
@@ -170,7 +170,7 @@ theorem busemann_zero (h : IsGeodesicRay γ c) :
 
 end IsGeodesicRay
 
--- Project 11 · P.M08252 · lines 36–37
+-- Derived from Project 11 · P.M08252 · lines 36–37
 private theorem tendsto_inv_two_mul_nnreal :
     Tendsto (fun t : ℝ≥0 => (2 * (t : ℝ))⁻¹) atTop (𝓝 0) := by
   have ht : Tendsto (fun t : ℝ≥0 => 2 * (t : ℝ)) atTop atTop := by
@@ -182,7 +182,7 @@ private theorem tendsto_inv_two_mul_nnreal :
     exact (div_le_iff₀' (by norm_num : (0 : ℝ) < 2)).mp hb
   exact tendsto_inv_atTop_zero.comp ht
 
--- Project 11 · P.M08252 · lines 36–37
+-- Derived from Project 11 · P.M08252 · lines 36–37
 /-- The original squared-distance functional converges to `-c * b`,
 where `b` is the distance-normalized Busemann function. -/
 theorem IsGeodesicRay.tendsto_sq_dist_quotient
@@ -206,7 +206,7 @@ theorem IsGeodesicRay.tendsto_sq_dist_quotient
 
 -- Project 11 · P.M08252 · lines 36–37
 /-- The archive uses this squared-distance normalization, without a speed
-argument. The next lemma identifies its value on a geodesic ray. -/
+argument. See `IsGeodesicRay.squaredDistanceLimit_eq` for the ray formula. -/
 def squaredDistanceLimit (γ : ℝ≥0 → X) (n : X) : ℝ :=
   limUnder atTop fun t : ℝ≥0 => (dist (γ 0) (γ t) ^ 2 - dist n (γ t) ^ 2) / (2 * t)
 
@@ -223,7 +223,7 @@ open HadamardSpace
 variable {X : Type*} [MetricSpace X] [hc : MetricCone X]
 
 -- Project 11 · P.M70436 · lines 13–16
--- Project 11 · P.M08252 · lines 35–35
+-- Uses Project 11 · P.M08252 · lines 35–35
 /-- Radial scaling traces a geodesic ray with speed `coneNorm x`. -/
 theorem isGeodesicRay_smul (x : X) :
     IsGeodesicRay (fun t : ℝ≥0 => t • x) (coneNorm x) := by
@@ -281,7 +281,7 @@ theorem IsConeOrthogonal.smul (h : IsConeOrthogonal n n' z)
     (a b : ℝ≥0) : IsConeOrthogonal (a • n) (a • n') (b • z) :=
   (h.smul_left a).smul_right b
 
--- Project 11 · P.M08252 · lines 36–37
+-- Uses Project 11 · P.M08252 · lines 36–37
 -- Project 11 · P.M10674 · lines 26–32
 -- Project 11 · P.M10674 · lines 70–73
 /-- The squared-distance quotient for a radial ray converges to the
@@ -307,7 +307,7 @@ theorem tendsto_radial_sq_dist_quotient (x n : X) :
   rw [hd, dist_sq_eq n (t • x), coneNorm_smul, coneInner_smul_second]
   field_simp [ht'.ne']; ring
 
--- Project 11 · P.M08252 · lines 35–37
+-- Uses Project 11 · P.M08252 · lines 35–37
 -- Project 11 · P.M10674 · lines 26–32
 /-- The radial Busemann identity before division by the speed.
 This form also holds at the vertex. -/
@@ -319,7 +319,7 @@ theorem coneNorm_mul_busemann_smul (x n : X) :
     (tendsto_radial_sq_dist_quotient x n)
   exact neg_eq_iff_eq_neg.mp heq
 
--- Project 11 · P.M08252 · lines 35–37
+-- Uses Project 11 · P.M08252 · lines 35–37
 -- Project 11 · P.M10674 · lines 23–32
 /-- A nonzero radial direction gives the normalized negative polar pairing. -/
 theorem busemann_smul {x : X} (hx : x ≠ 0) (n : X) :
@@ -331,7 +331,7 @@ theorem busemann_smul {x : X} (hx : x ≠ 0) (n : X) :
   exact coneNorm_mul_busemann_smul x n
 
 -- Project 11 · P.M70436 · lines 30–30
--- Project 11 · P.M08252 · lines 35–37
+-- Uses Project 11 · P.M08252 · lines 35–37
 /-- Orthogonal pairs have opposite Busemann values along a nonzero
 radial direction. -/
 theorem IsConeOrthogonal.busemann_add_eq_zero

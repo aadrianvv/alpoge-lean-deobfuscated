@@ -63,7 +63,7 @@ abbrev relativeDimensionGain (d : WittPolynomials.CoordIndex dep → ℕ) (β : 
 
 private theorem epsilon_le_one_hundredth : S.P.ε ≤ 1 / 100 := by
   have h0 : (0 : ℝ) ≤ Fintype.card (WittPolynomials.CoordIndex dep) := Nat.cast_nonneg _
-  nlinarith [S.ok.epsilon_le_one_hundredth, S.ok.ε_pos, mul_nonneg h0 S.ok.ε_pos.le]
+  nlinarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos, mul_nonneg h0 S.ok.ε_pos.le]
 private theorem delta_pos : 0 < S.P.Δ := by
   by_contra h
   nlinarith [S.ok.hundred_le_lam, S.ok.ε_pos]
@@ -121,7 +121,7 @@ private theorem rank_mul_delta_pow_card_le :
   have h0 : (0 : ℝ) ≤ Fintype.card (WittPolynomials.CoordIndex dep) := Nat.cast_nonneg _
   have hb : (Fintype.card (WittPolynomials.CoordIndex dep) : ℝ) * S.P.Δ < S.P.N := by
     rw [S.ok.delta_eq_eps_mul_N]
-    nlinarith [S.ok.epsilon_le_one_hundredth, S.ok.ε_pos, S.N_pos, mul_nonneg h0 S.ok.ε_pos.le]
+    nlinarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos, S.N_pos, mul_nonneg h0 S.ok.ε_pos.le]
   have hG : Set.pi Set.univ (fun _ => Set.Ico (0 : ℝ) S.P.Δ) ⊆
       simplex (WittPolynomials.CoordIndex dep) S.P.N := fun x hx => by
     simp at hx
@@ -140,7 +140,7 @@ private theorem rank_mul_delta_pow_card_le :
       S.X.relativeMass S.P := by
     rw [S.relativeMass_eq_simplex_measure]
     exact measureReal_mono (Set.inter_subset_inter_right _ fun ω h => hG h)
-  nlinarith [S.ok.epsilon_le_one_hundredth, S.ok.ε_pos, mul_nonneg h0 S.ok.ε_pos.le,
+  nlinarith [S.ok.scaled_card_mul_epsilon_le_one, S.ok.ε_pos, mul_nonneg h0 S.ok.ε_pos.le,
     mul_pos S.ok.r_pos (pow_pos S.delta_pos (Fintype.card (WittPolynomials.CoordIndex dep)))]
 theorem relativeMass_pos : 0 < S.X.relativeMass S.P := by
   linarith [S.rank_mul_delta_pow_card_le,

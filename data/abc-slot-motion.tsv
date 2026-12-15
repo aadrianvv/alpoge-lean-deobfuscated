@@ -1,0 +1,3 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M64368	15	w357961.w560388.w494212	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.SlotTransport.approximation_of_bounds	RationalAbc/LocalEstimate/SlotMotion.lean	52
+project-11	P.M64368	29	w357961.w560388.w811536	theorem	RationalAbcReading.LocalGeometry.LinearSystems.Coordinates.GaussianGrid.SlotTransport.eventual_slot	RationalAbc/LocalEstimate/SlotMotion.lean	67

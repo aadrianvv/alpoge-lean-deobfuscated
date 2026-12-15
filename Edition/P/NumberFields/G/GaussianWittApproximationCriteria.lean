@@ -14,8 +14,8 @@ open AuxiliaryTheory AuxiliaryTheory.EffectiveMixedShimuraModelForm AuxiliaryThe
 
 def TorusOperatorExpansion : Prop := ∀ (p : ℕ) [Fact p.Prime] {m : ℕ} {Ω M : FiniteRankModel.{0} (PrimeCoordinates.PrimeFieldClosure p)} {κ : ℝ}
   (X : TorusOrbits m Ω κ) {Φ : Ω.toSubmoduleModel.Hom M.toSubmoduleModel} (h : FiniteRankModel.PreservesDim Φ), p ≠ 2 →
-    ∃ c : ℝ, ∀ᶠ D in atTop, ∃ u : WittOperatorExpansion (n := m + 1) (fun z => (X.importedPlaneHeightTheorem z).map h) D c,
-      ∀ ξ, u.U ξ = wittTorusProduct (fun z => (X.importedPlaneHeightTheorem z).map h) D ξ
+    ∃ c : ℝ, ∀ᶠ D in atTop, ∃ u : WittOperatorExpansion (n := m + 1) (fun z => (X.slopeGrading z).map h) D c,
+      ∀ ξ, u.U ξ = wittTorusProduct (fun z => (X.slopeGrading z).map h) D ξ
 
 def WittProductActionConstruction : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : PrimeCoordinates.ResidueClosureModel p) (n : ℕ) (ζ : PrimePowerCombination W n)
   (κ : ℝ) {σ : Type} [Fintype σ] [DecidableEq σ] (j : σ → ℕ) (E : σ × Bool → SampleDomain → ZMod (p ^ n)) (d : GaussianFiltrationData ζ κ j E)

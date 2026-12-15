@@ -1,0 +1,2 @@
+project	source_module	source_line	source_name	kind	reading_name	reading_file	reading_line
+project-11	P.M02305	28	w439130.w873140.w457980	theorem	RationalAbcReading.LocalGeometry.PrimeGeometry.Estimates.local_estimate	RationalAbc/LocalEstimate/LocalEstimateProof.lean	54
