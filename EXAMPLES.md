@@ -58,6 +58,16 @@ Use the name in the first column in place of `Doubling`.
 | `ArtinHolomorphy` | [When can a product with negative powers be extended across its singularities?](ArtinHolomorphy/README.md) |
 | `SkolemZero` | [Remove a trailing zero](SkolemZero/README.md), [evaluate a padded recurrence](SkolemZero/ComputePaddedRecurrenceTerms.md) and [describe periodic zeros](SkolemZero/DescribePeriodicZeros.md). [Combine all three under explicit arithmetic bounds](SkolemZero/ReadableZeroSetRoute.md), or [decide whether any zero exists by bounded search](SkolemZero/ReadableBoundedDecisionRoute.md). For the inputs, see the [exponent bound from height estimates](SkolemZero/ExponentialZeroHeightBound.md) and [computability of the cubic coefficient](SkolemZero/CubicDiscriminantCoefficient.md). |
 | `Notes/SkolemOrderInduction` | [How can a periodic zero-set bound survive a drop in recurrence order?](Notes/SkolemOrderInduction/README.md) |
+| `Notes/ComplexGaussianFourier` | [The Fourier transform of a Gaussian on the complex plane](Notes/ComplexGaussianFourier/README.md) |
+| `Notes/GaussianFourierFirstMoment` | [How does the Gaussian's first Fourier moment follow from its derivative?](Notes/GaussianFourierFirstMoment/README.md) |
+| `Notes/HolomorphicAreaMultiplicity` | [How does a fibre bound give a holomorphic area bound?](Notes/HolomorphicAreaMultiplicity/README.md) |
+| `Notes/ComplexAutomorphismOrbits` | [Why a finite orbit forces membership in the embedded algebraic closure](Notes/ComplexAutomorphismOrbits/README.md) |
+| `Notes/LaurentSeriesIntegralClosure` | [Why a finite separable Laurent extension is again a Laurent-series field](Notes/LaurentSeriesIntegralClosure/README.md) |
+| `Notes/CyclotomicFrobeniusCongruence` | [Why the cyclotomic automorphism becomes a power map modulo a prime](Notes/CyclotomicFrobeniusCongruence/README.md) |
+| `Notes/AnalyticPicardSelection` | [Why does the selected Picard fixed point depend analytically on the parameters?](Notes/AnalyticPicardSelection/README.md) |
+| `Notes/RationalPrimeIdealNorm` | [Why the norm labels rational prime ideals](Notes/RationalPrimeIdealNorm/README.md) |
+| `Notes/PrimePowerDirichletWeight` | [Why the logarithmic weight survives a change of prime-power base](Notes/PrimePowerDirichletWeight/README.md) |
+| `Notes/PrimeToPUnity` | [Why does a p-adic unit exponent separate nearby roots of unity?](Notes/PrimeToPUnity/README.md) |
 | `Notes/SkolemCutoffComputability` | [How can the Skolem period and both cutoffs be computed from A and C?](Notes/SkolemCutoffComputability/README.md) |
 | `Notes/ExplicitSkolemTowerCutoff` | [How do both internal Skolem cutoffs fit under the published tower bound?](Notes/ExplicitSkolemTowerCutoff/README.md) |
 | `Notes/SkolemClassIndexCutoff` | [Why can neither kind of late zero survive in a residue class?](Notes/SkolemClassIndexCutoff/README.md) |
